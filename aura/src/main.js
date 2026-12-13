@@ -595,7 +595,9 @@ async function snapshotViews(full = false) {
     try {
       const img = await v.webContents.capturePage();
       const bb = v.getBounds();
-      shots.push({ ...bb, data: (full ? img : img.resize({ width: Math.max(1, Math.round(bb.width / 2)) })).toDataURL() });
+      const target = full ? img : img.resize({ width: Math.max(1, Math.round(bb.width / 2)), quality: 'good' });
+      const jpg = target.toJPEG(full ? 86 : 72);
+      shots.push({ ...bb, data: 'data:image/jpeg;base64,' + jpg.toString('base64') });
     } catch {}
   }
   return shots;
@@ -1616,6 +1618,11 @@ const commands = {
   split: id => toggleSplit(id),
   splitRatio: r => { if (split) { split.ratio = Math.max(0.2, Math.min(0.8, r)); layout(); } },
   swapSplit: () => { if (split) { [split.a, split.b] = [split.b, split.a]; animateNext = true; layout(); push(); } },
+  modalSnap: async (opts = {}) => snapshotViews(!!opts.sharp),
+  modalHide: open => {
+    modalOpen = !!open; layout();
+    if (!modalOpen) { const v = rt.get(activeTabId())?.view; v?.webContents.focus(); }
+  },
   modal: async (open, opts = {}) => {
     if (open) { const shots = await snapshotViews(!!opts.sharp); modalOpen = true; layout(); return shots; }
     modalOpen = false; layout();

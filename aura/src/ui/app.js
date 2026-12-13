@@ -429,7 +429,10 @@ function renderSplit() {
 
 function renderShots(shots) {
   const r0 = $('#content').getBoundingClientRect();
-  $('#shots').innerHTML = (shots || []).map(s => `<img src="${s.data}" style="left:${s.x - r0.x}px;top:${s.y - r0.y}px;width:${s.width}px;height:${s.height}px">`).join('');
+  const host = $('#shots');
+  host.innerHTML = (shots || []).map(s => `<img src="${s.data}" decoding="sync" style="left:${s.x - r0.x}px;top:${s.y - r0.y}px;width:${s.width}px;height:${s.height}px">`).join('');
+  const imgs = [...host.querySelectorAll('img')];
+  return Promise.all(imgs.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
 }
 
 function renderPeek() {
@@ -612,17 +615,30 @@ async function showOverlay(kind, html, { center = false, cls = '', sharp = false
   const swapping = !!overlay;
   overlay = { kind };
   const o = $('#overlay');
-  o.className = (center ? 'center ' : '') + cls + (swapping ? ' swap' : '');
+  const needModal = !modalActive;
+  o.className = (center ? 'center ' : '') + cls + (swapping ? ' swap' : '') + (needModal ? ' preparing' : '');
   o.innerHTML = html;
   o.hidden = false;
   $('#shots').classList.remove('unblur');
   $('#shots').classList.toggle('sharp', sharp);
   hoverUrl = '';
   renderSplit();
-  if (!modalActive) {
+  if (needModal) {
     modalActive = true;
-    const shots = await cmd('modal', true, { sharp });
-    if (token === overlayToken && overlay) renderShots(shots);
+    const shots = await cmd('modalSnap', { sharp });
+    if (token !== overlayToken || !overlay) return o;
+    await renderShots(shots);
+    if (token !== overlayToken || !overlay) return o;
+    await new Promise(r => requestAnimationFrame(r));
+    if (token !== overlayToken || !overlay) return o;
+    await cmd('modalHide', true);
+    if (token !== overlayToken || !overlay) return o;
+    requestAnimationFrame(() => {
+      if (token !== overlayToken || !overlay) return;
+      o.classList.remove('preparing');
+      const pq = $('#pq');
+      if (pq) { pq.focus(); pq.select(); }
+    });
   }
   return o;
 }

@@ -514,14 +514,15 @@ body.peeking #shots img { animation: dimIn .3s ease both; }
 body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 
 /* address dropdown anchored to the address field */
+#overlay.preparing, #overlay.preparing .sheet, #overlay.preparing .palette { opacity: 0 !important; animation: none !important; transition: none !important; pointer-events: none; }
 #overlay.anchored { background: transparent; padding: 0; display: block; animation: none; }
-#overlay.anchored .palette { position: absolute; max-height: min(560px, 80vh); border-radius: 12px; transform-origin: top center; animation: dropIn .2s var(--ease); }
-@keyframes dropIn { from { opacity: 0; transform: scaleY(.96) translateY(-4px); } }
-#overlay.anchored.closing .palette { transform: scaleY(.97) translateY(-3px); opacity: 0; transition: transform .14s ease, opacity .14s ease; }
+#overlay.anchored .palette { position: absolute; max-height: min(560px, 80vh); border-radius: 12px; transform-origin: top center; will-change: transform, opacity; animation: dropIn .18s cubic-bezier(.22, 1, .36, 1); }
+@keyframes dropIn { from { opacity: 0; transform: translate3d(0, -6px, 0) scale(.985); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+#overlay.anchored.closing .palette { transform: translate3d(0, -4px, 0) scale(.985); opacity: 0; transition: transform .13s ease, opacity .13s ease; }
 .palette .field { height: 40px; padding: 0 12px; gap: 9px; border-bottom: 1px solid var(--popup-line); }
 .palette .field .ic { width: 15px; height: 15px; }
 .palette input { font-size: 14px; }
-.palette .results { padding: 4px 6px 8px; }
+.palette .results { padding: 4px 6px 8px; animation: none; }
 .res-head { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 10px 5px; }
 .res { height: 40px; padding: 0 10px; gap: 10px; border-radius: 8px; animation: none; }
 .res .fav { width: 24px; height: 24px; border-radius: 6px; align-items: center; }
