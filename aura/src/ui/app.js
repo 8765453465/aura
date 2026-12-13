@@ -340,6 +340,7 @@ function renderStart() {
   const wall = s.wallpaper || { type: 'gradient', value: 'graphite' };
   const key = JSON.stringify([wall, st.bookmarks.length, !!startData, !!t?.private, sp().id, s.startFavourites, s.startFrequent, s.startReport, s.startClock, s.startRecent, s.searchEngine, Math.floor(st.blockedTotal / 10)]);
   if (key === startKey) return;
+  if (document.activeElement?.closest?.('[data-start-search]')) return;
   if (!startData && startKey !== 'loading') {
     startKey = 'loading';
     cmd('startData', st.bookmarks.slice(0, 16).map(b => b.url)).then(d => { startData = d || { top: [], recent: [], favs: [] }; startKey = ''; renderStart(); });
@@ -351,7 +352,20 @@ function renderStart() {
   const wallHTML = wall.type === 'image' ? `<div class="wall" style="background-image:url('${esc(wall.value)}')"></div>`
     : wall.type === 'color' ? `<div class="wall" style="background:${esc(wall.value)}"></div>` : `<div class="wall ${esc(wall.value)}"></div>`;
   const engine = st.engines[s.searchEngine] || 'the web';
-  const search = `<button class="start-search" data-a="palette">${icon('search')}<span>Search ${esc(engine)} or enter website</span><span class="grow"></span><kbd>Ctrl L</kbd></button>`;
+  const search = `<form class="start-search" data-start-search>${icon('search')}<input type="search" name="q" placeholder="Search ${esc(engine)} or enter website" autocomplete="off" spellcheck="false" aria-label="Search ${esc(engine)} or enter website"><kbd>Ctrl L</kbd></form>`;
+  const wireStartSearch = () => {
+    const form = el.querySelector('[data-start-search]');
+    if (!form) return;
+    const inp = form.querySelector('input');
+    form.addEventListener('mousedown', e => { if (e.target !== inp) { e.preventDefault(); inp.focus(); } });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = inp.value.trim();
+      if (!q) return;
+      const cur = activeTab();
+      cmd('navigate', q, cur ? { tabId: cur.id } : {});
+    });
+  };
   if (t?.private) {
     el.innerHTML = `${wallHTML}<div class="start-inner">
       <div class="private-mark">${icon('glasses')}</div><h1 class="private-h">Private Browsing</h1>${search}
@@ -360,6 +374,7 @@ function renderStart() {
         <div>${icon('check')}<span>Separate from your normal tabs and sign-ins</span></div>
         <div>${icon('check')}<span>Everything is wiped when the last private tab closes</span></div>
       </div></div>`;
+    wireStartSearch();
     return;
   }
   const favs = st.bookmarks.slice(0, 16);
@@ -378,6 +393,7 @@ function renderStart() {
   </div>
   <button class="ib start-custom" data-a="startMenu" title="Customise start page">${icon('sliders')}</button>`;
   renderClock();
+  wireStartSearch();
   el.querySelectorAll('.tile img').forEach(img => img.onerror = () => { img.replaceWith(Object.assign(document.createElement('b'), { textContent: img.dataset.letter })); });
 }
 
@@ -396,7 +412,11 @@ function renderSplit() {
       const id = empty === 0 ? st.split.a : st.split.b;
       const x = empty === 0 ? c.x : c.x + wa + gap, w = empty === 0 ? wa : c.width - wa - gap;
       Object.assign(se.style, { left: `${x - r0.x}px`, top: `${c.y - r0.y}px`, width: `${w}px`, height: `${c.height}px` });
-      se.innerHTML = `<button class="start-search" data-a="splitEmpty" data-id="${id}">${icon('search')}<span>Search or enter website</span></button>`;
+      se.innerHTML = `<form class="start-search" data-split-search>${icon('search')}<input type="search" name="q" placeholder="Search or enter website" autocomplete="off" spellcheck="false" aria-label="Search or enter website"></form>`;
+      const sfForm = se.querySelector('[data-split-search]');
+      const sfInp = sfForm.querySelector('input');
+      sfForm.addEventListener('mousedown', e => { if (e.target !== sfInp) { e.preventDefault(); sfInp.focus(); } });
+      sfForm.addEventListener('submit', e => { e.preventDefault(); const q = sfInp.value.trim(); if (q) cmd('navigate', q, { tabId: id }); });
     }
   }
   const c = $('#viewport').getBoundingClientRect(), r0 = $('#content').getBoundingClientRect();
