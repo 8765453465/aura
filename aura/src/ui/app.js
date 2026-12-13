@@ -73,6 +73,7 @@ window.aura.on('ui', e => {
     }
     case 'ambient': setAmbient(e.data); break;
     case 'active': document.body.classList.toggle('inactive', !e.on); break;
+    case 'winMode': handleWinResize(); break;
     default: if (typeof uiExtra === 'function') uiExtra(e);
   }
 });
@@ -134,7 +135,15 @@ function followLayout(ms = 360) {
   requestAnimationFrame(tick);
 }
 document.addEventListener('transitionrun', e => { if (e.target.closest?.('#sidebar, .bar, .bmbar, .tabstrip, #main')) followLayout(); });
-window.addEventListener('resize', () => requestAnimationFrame(reportLayout));
+function handleWinResize() {
+  if (overlay && (overlay.kind === 'palette' || overlay.kind === 'tabs')) {
+    closeOverlay(true);
+  } else if (overlay) {
+    $$('#shots img').forEach(img => Object.assign(img.style, { left: '0px', top: '0px', width: '100%', height: '100%', objectFit: 'cover' }));
+  }
+  requestAnimationFrame(reportLayout);
+}
+window.addEventListener('resize', handleWinResize);
 
 function tabHTML(t, { strip = false } = {}) {
   const internal = t.url?.startsWith('aura:');
@@ -642,21 +651,23 @@ async function showOverlay(kind, html, { center = false, cls = '', sharp = false
   }
   return o;
 }
-function closeOverlay() {
+function closeOverlay(instant = false) {
   if (!overlay) return;
   overlay = null; overlayToken++;
   const o = $('#overlay');
-  o.classList.add('closing');
-  $('#shots').classList.add('unblur');   // the page comes back into focus
   clearTimeout(closeTimer);
-  closeTimer = setTimeout(() => {
-    o.hidden = true; o.innerHTML = ''; o.classList.remove('closing');
+  const finish = () => {
+    o.hidden = true; o.innerHTML = ''; o.classList.remove('closing', 'preparing');
     $('#shots').classList.remove('unblur');
     renderShots(st?.peek ? peekShots : []);
     modalActive = false;
     if (!pageKind) cmd('modal', false);
     render();
-  }, 160);
+  };
+  if (instant) return finish();
+  o.classList.add('closing');
+  $('#shots').classList.add('unblur');   // the page comes back into focus
+  closeTimer = setTimeout(finish, 160);
 }
 $('#overlay').addEventListener('mousedown', e => { if (e.target.id === 'overlay') closeOverlay(); });
 document.addEventListener('keydown', e => {

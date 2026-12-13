@@ -1972,9 +1972,10 @@ function createWindow() {
   win.on('resize', () => { hideMenu(); layout(); saveBounds(); });
   win.on('blur', hideMenu);
   win.on('move', saveBounds);
-  win.on('maximize', push); win.on('unmaximize', push);
-  win.on('enter-full-screen', () => { layout(); push(); });
-  win.on('leave-full-screen', () => { layout(); push(); });
+  win.on('maximize', () => { ui('winMode'); layout(); push(); });
+  win.on('unmaximize', () => { ui('winMode'); layout(); push(); });
+  win.on('enter-full-screen', () => { ui('winMode'); layout(); push(); });
+  win.on('leave-full-screen', () => { ui('winMode'); layout(); push(); });
   win.on('app-command', (e, cmd) => {
     const wc = rt.get(activeTabId())?.view?.webContents;
     if (cmd === 'browser-backward') wc?.navigationHistory.goBack();
