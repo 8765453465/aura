@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: Aura.Aura
+PackageVersion: 0.1.0
+InstallerType: nullsoft
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+UpgradeBehavior: install
+Protocols:
+  - http
+  - https
+FileExtensions:
+  - htm
+  - html
+  - xhtml
+ReleaseDate: 2026-12-13
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/YOUR-GITHUB-USER/aura/releases/download/v0.1.0/Aura-Setup-0.1.0.exe
+    InstallerSha256: REPLACE-WITH-SHA256-OF-THE-SETUP-EXE
+ManifestType: installer
+ManifestVersion: 1.9.0

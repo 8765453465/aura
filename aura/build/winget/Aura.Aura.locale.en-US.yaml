@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: Aura.Aura
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: Aura
+PackageName: Aura
+License: GPL-3.0-or-later
+ShortDescription: A calm, private, Chromium-based browser for Windows.
+Description: Aura blocks ads and trackers by default, sends no telemetry, sleeps idle tabs to save memory, steps aside for games, and has spaces, split view, encrypted DNS and Windows Hello passwords.
+Tags:
+  - browser
+  - chromium
+  - privacy
+  - adblock
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

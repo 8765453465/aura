@@ -1,0 +1,117 @@
+{
+  "name": "aura-browser",
+  "version": "0.1.0",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "set AURA_DEBUG=1&& electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "license": "MIT",
+  "homepage": "https://aura.itsmello.cloud",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/8765453465/aura.git"
+  },
+  "bugs": {
+    "url": "https://github.com/8765453465/aura/issues"
+  },
+  "description": "A calm, private, Chromium-based browser for Windows",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "@mozilla/readability": "^0.6.0",
+    "electron-chrome-extensions": "^4.10.0",
+    "electron-chrome-web-store": "^0.13.0",
+    "electron-updater": "^6.8.11"
+  },
+  "productName": "Aura",
+  "build": {
+    "appId": "app.aura.browser",
+    "productName": "Aura",
+    "executableName": "Aura",
+    "copyright": "Aura",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/**/{test,tests,__tests__,docs,example,examples}/**",
+      "!**/*.{md,map,ts}",
+      "!src/**/*.psd"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Aura-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aura",
+      "include": "build/installer.nsh",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Aura-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Aura-Portable-${version}.${ext}"
+    },
+    "protocols": [
+      {
+        "name": "Web page",
+        "schemes": [
+          "http",
+          "https"
+        ]
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "htm",
+          "html",
+          "xhtml"
+        ],
+        "name": "Aura Document",
+        "role": "Viewer"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "8765453465",
+        "repo": "aura",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "author": {
+    "name": "Aura"
+  }
+}

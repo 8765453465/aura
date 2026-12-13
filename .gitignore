@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+aura/dist/
+aura/dist-latest/
+aura/dist-release/
+*.log
+
+# Wrangler & secrets
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# Local scratch / old drafts
+.claude/
+aura-site-old/
+aura-site-chalk/
+chk.js
+uikinds.txt
+used_cmds.txt
+.DS_Store
+Thumbs.db

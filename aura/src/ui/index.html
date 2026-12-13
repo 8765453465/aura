@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: file: crx:; frame-src 'self' about: data:; connect-src 'none'">
+<title>Aura</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-side">
+  <div id="ambient"><img alt=""><img alt=""></div>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sb-head drag">
+        <button class="ib nodrag" data-a="toggleSidebar" title="Hide sidebar  Ctrl+\"><i data-i="sidebar"></i></button>
+        <span class="grow"></span>
+        <button class="ib nodrag" data-a="back" id="sbBack" title="Back  Alt+←"><i data-i="left"></i></button>
+        <button class="ib nodrag" data-a="forward" id="sbFwd" title="Forward  Alt+→"><i data-i="right"></i></button>
+        <button class="ib nodrag" data-a="reload" title="Reload  Ctrl+R"><i data-i="reload"></i></button>
+      </div>
+      <div id="pinned" class="pinned" data-zone="pinned"></div>
+      <div class="space-head" id="spaceHead"></div>
+      <div id="tabscroll" class="tabscroll">
+        <button class="newtab" data-a="newTab"><span class="nt-ic"><i data-i="plus"></i></span><span>New Tab</span><kbd>Ctrl T</kbd></button>
+        <div id="folders"></div>
+        <div id="tablist" class="tablist" data-zone="tabs"></div>
+      </div>
+      <div id="nowPlaying" class="now-playing"></div>
+      <div id="panelDock" class="panel-dock"></div>
+      <div class="sb-foot">
+        <button class="ib" data-a="downloads" title="Downloads  Ctrl+J" id="dlBtn"><i data-i="download"></i><b class="dot" hidden></b></button>
+        <div id="spaceDots" class="space-dots"></div>
+        <button class="ib" data-a="newSpace" title="New space"><i data-i="plus"></i></button>
+      </div>
+      <div class="sb-resize" id="sbResize" title="Drag to resize"></div>
+    </aside>
+
+    <main id="main">
+      <header id="toolbar" class="drag">
+        <div class="tb-left">
+          <button class="ib" data-a="toggleSidebar" id="tbSidebar" title="Show sidebar  Ctrl+\"><i data-i="sidebar"></i></button>
+          <button class="ib top-only" data-a="spacesMenu" id="spaceBtn" title="Spaces"><span class="space-swatch"></span><span id="spaceName"></span><i data-i="down" class="sm"></i></button>
+          <button class="ib top-or-collapsed" data-a="back" id="tbBack" title="Back"><i data-i="left"></i></button>
+          <button class="ib top-or-collapsed" data-a="forward" id="tbFwd" title="Forward"><i data-i="right"></i></button>
+        </div>
+        <div class="tb-center">
+          <div id="addr" class="addr nodrag" data-a="palette">
+            <button class="addr-icon" id="addrIcon" data-a="siteInfo" title="Site information"></button>
+            <span class="addr-text" id="addrText">Search or enter website</span>
+            <span class="addr-tools">
+              <button class="ib xs" data-a="zoomReset" id="zoomBadge" hidden></button>
+              <button class="ib xs" data-a="pwKey" id="pwBtn" title="Saved passwords" hidden><i data-i="key"></i></button>
+              <button class="ib xs" data-a="reader" title="Reader  Ctrl+Shift+R"><i data-i="reader"></i></button>
+              <button class="ib xs" data-a="bookmark" id="starBtn" title="Bookmark  Ctrl+D"><i data-i="star"></i></button>
+              <button class="ib xs" data-a="reload" id="addrReload" title="Reload"><i data-i="reload"></i></button>
+            </span>
+            <span class="progress" id="progress"></span>
+          </div>
+        </div>
+        <div class="tb-right">
+          <button class="ib shield" data-a="shield" id="shieldBtn" title="Ads and trackers"><i data-i="shield"></i><span class="count" id="shieldCount"></span></button>
+          <browser-action-list id="extList" partition="persist:aura" alignment="bottom left"></browser-action-list>
+          <button class="ib" data-a="extMenu" id="extBtn" title="Extensions"><i data-i="puzzle"></i></button>
+          <button class="ib" data-a="split" id="splitBtn" title="Split view  Ctrl+Shift+D"><i data-i="split"></i></button>
+          <button class="ib top-only" data-a="downloads" title="Downloads"><i data-i="download"></i></button>
+          <button class="ib" data-a="newTab" title="New tab  Ctrl+T"><i data-i="plus"></i></button>
+          <button class="ib" data-a="winMenu" title="More"><i data-i="more"></i></button>
+        </div>
+        <div class="caption-space"></div>
+      </header>
+      <div id="tabstrip" class="tabstrip" data-zone="tabs"></div>
+      <div id="bmbar" class="bmbar"></div>
+      <div id="findbar" class="bar">
+        <i data-i="search"></i>
+        <input id="findInput" placeholder="Find on page" spellcheck="false">
+        <span id="findCount" class="muted"></span>
+        <button class="ib xs" data-a="findPrev"><i data-i="up"></i></button>
+        <button class="ib xs" data-a="findNext"><i data-i="down"></i></button>
+        <button class="ib xs" data-a="findClose"><i data-i="x"></i></button>
+      </div>
+      <div id="permbar" class="bar"></div>
+      <div id="pwbar" class="bar"></div>
+      <div id="workarea">
+      <div id="content">
+        <div id="viewport"></div>
+        <div id="start" class="start" hidden></div>
+        <div id="page" class="page" hidden></div>
+        <div id="shots"></div>
+        <div id="splitFocus" hidden></div>
+        <div id="splitter" hidden><span></span></div>
+        <div id="splitEmpty" hidden></div>
+        <div id="peekBar" hidden></div>
+        <div id="crashed" class="crashed" hidden>
+          <div><b>This page stopped working</b><p class="muted">Aura kept everything else running.</p><button class="btn" data-a="reload">Reload</button></div>
+        </div>
+        <div id="hoverUrl" hidden></div>
+      </div>
+      <aside id="webpanel">
+        <div class="wp-head"><span class="wp-title"></span>
+          <button class="ib xs" data-a="panelAct" data-act="back" title="Back"><i data-i="left"></i></button>
+          <button class="ib xs" data-a="panelAct" data-act="reload" title="Reload"><i data-i="reload"></i></button>
+          <button class="ib xs" data-a="panelAct" data-act="tab" title="Open in tab"><i data-i="open"></i></button>
+          <button class="ib xs" data-a="panelClose" title="Close panel"><i data-i="x"></i></button></div>
+        <div id="wpBody" class="wp-body"></div>
+      </aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="overlay" hidden></div>
+  <div id="toasts"></div>
+  <div id="tabPreview" class="tab-preview"></div>
+  <script src="icons.js"></script>
+  <script src="crayon.js"></script>
+  <script src="app.js"></script>
+  <script src="pages.js"></script>
+  <script src="extras.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>
