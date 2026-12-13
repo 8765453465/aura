@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="aura-site/logo.svg" alt="Aura Browser Logo" width="110" height="110" />
+<img src="aura/build/icons/aura-icon-256.png" alt="Aura Browser Logo" width="110" height="110" />
 
 # Aura Browser
 
@@ -34,7 +34,7 @@ Modern browsers feel crowded, loud, and hungry for your data. **Aura** is built 
 - **Game Mode** — automatically steps aside and puts background tabs to sleep while you play so your CPU and RAM stay free.
 - **Aura Search built in** — a fast, private, public metasearch engine ([aurasearch.itsmello.cloud](https://aurasearch.itsmello.cloud)) with zero logs, zero cookies, live domain discovery, and instant answers.
 - **Auto-updates via GitHub Releases** — installed builds quietly check this repository for new versions and let you restart when ready.
-- **100% Open Source (MIT)** — the browser, the marketing website, and the search engine all live right here in one repository.
+- **100% Open Source (MIT)** — transparent, inspectable, and free to build and modify.
 
 ---
 
@@ -69,8 +69,6 @@ Grab the latest Windows 10/11 (64-bit) build directly from **[GitHub Releases](h
 
 ## Repository Structure
 
-This monorepo contains everything that powers Aura:
-
 ```text
 aura/
 ├── aura/                  # Electron + Chromium desktop browser for Windows
@@ -81,8 +79,6 @@ aura/
 │   │   └── ui/            # Crayon UI shell, settings pages, onboarding, menus
 │   ├── build/             # App icons, NSIS installer scripts, WinGet manifests
 │   └── package.json       # Dependencies & electron-builder config
-├── aura-site/             # Static website (https://aura.itsmello.cloud) on Cloudflare Workers
-├── aura-search/           # Private public search engine (https://aurasearch.itsmello.cloud)
 ├── docs/mockups/          # Bright wax-crayon UI mockups
 ├── .github/               # Bug report & feature request templates
 └── LICENSE                # MIT License
@@ -142,37 +138,6 @@ Built artifacts are placed in `aura/dist/`:
 
 ---
 
-## Deploying the Website & Aura Search
-
-Both `aura-site` and `aura-search` run on **Cloudflare Workers**.
-
-### Aura Website (`aura-site/`)
-
-```powershell
-cd aura-site
-npx wrangler deploy
-```
-
-The download buttons automatically pull the latest `Aura-Setup-*.exe` and `Aura-Portable-*.exe` directly from this repository's GitHub Releases.
-
-### Aura Search (`aura-search/`)
-
-```powershell
-cd aura-search
-npx wrangler deploy
-```
-
-Aura Search works out of the box with zero API keys (using live domain resolution, Google News RSS, Google Suggest, Wikipedia, Brave, Bing, and Mwmbl).  
-To upgrade it to **1:1 real-time Google Search** (including sitelinks, Answer Boxes, Knowledge Panels, News, and Images), add a free API key from [serper.dev](https://serper.dev) as a Worker secret:
-
-```powershell
-npx wrangler secret put SERPER_API_KEY
-```
-
-*(It also supports `BRAVE_API_KEY` or `GOOGLE_API_KEY` + `GOOGLE_CX`.)*
-
----
-
 ## Reporting Bugs & Requesting Features
 
 Found a bug, visual glitch, or a site that doesn't behave properly in Aura?
@@ -214,5 +179,5 @@ Installed copies of Aura automatically check `https://github.com/8765453465/aura
 
 ## License
 
-Aura Browser, its website, and Aura Search are open source under the **[MIT License](LICENSE)**.  
+Aura Browser is open source under the **[MIT License](LICENSE)**.  
 You are free to use, modify, distribute, and build upon this project with attribution.

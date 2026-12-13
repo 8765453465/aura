@@ -11,8 +11,10 @@ aura/dist-release/
 .env
 .env.*
 
-# Local scratch / old drafts
+# Local scratch / separate projects (not part of the browser repo)
 .claude/
+aura-site/
+aura-search/
 aura-site-old/
 aura-site-chalk/
 chk.js
