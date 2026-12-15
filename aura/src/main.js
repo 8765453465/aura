@@ -170,6 +170,16 @@ const activeTabId = () => {
 const tabOfWc = wc => wc && wcToTab.get(wc.id);
 const hostOf = url => { try { return new URL(url).hostname; } catch { return ''; } };
 const isWeb = url => /^(https?|file|chrome-extension):/i.test(url || '');
+const MAX_URL_LEN = 8192;
+function isExtensionLoopUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  if (url.length > MAX_URL_LEN && /^chrome-extension:/i.test(url)) return true;
+  if (/^chrome-extension:\/\//i.test(url)) {
+    const hits = url.match(/chrome-extension(?::|%3a)/gi);
+    if (hits && hits.length >= 3) return true;
+  }
+  return false;
+}
 
 function ui(type, data = {}) { shellView?.webContents.send('ui', { type, ...data }); }
 function toast(text, action) { ui('toast', { text: tr(text), action: action && { ...action, label: tr(action.label) } }); }
@@ -401,6 +411,13 @@ function wireTab(id, wc) {
   });
   const nav = (e, url, code, _status, isMainFrame = true) => {
     if (!t() || !isMainFrame) return;
+    if (isExtensionLoopUrl(url) || (url && url.length > MAX_URL_LEN)) {
+      try { wc.stop(); } catch {}
+      const extId = (url.match(/^chrome-extension:\/\/([a-p]{32})/i) || [])[1];
+      const extName = extId && browseSession?.extensions.getExtension(extId)?.name;
+      toast(extName ? `Stopped redirect loop from extension "${extName}"` : 'Stopped extension redirect loop');
+      return;
+    }
     // Aura's own pages (the HTTPS-only warning) show the site they are about and stay out of history.
     const shown = H.displayUrl?.(url, wc);
     if (shown) url = shown;
@@ -431,8 +448,15 @@ function wireTab(id, wc) {
   wc.on('leave-html-full-screen', () => { fullscreenTabId = null; win.setFullScreen(false); layout(); push(); });
   wc.on('dom-ready', () => { clearStallWatchdog(id); if (/^https?:|^file:/.test(wc.getURL())) { wc.insertCSS(SCROLLBAR_CSS).catch(() => {}); paperBackdrop(id, wc); } H.domReady?.(wc); });
   // Each new page starts on the dark backdrop (no white flash in dark mode)…
-  wc.on('did-start-navigation', d => { if (d.isMainFrame && !d.isSameDocument) rt.get(id)?.view?.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1e' : '#ffffff'); });
+  wc.on('did-start-navigation', d => {
+    if (d.isMainFrame && (isExtensionLoopUrl(d.url) || (d.url && d.url.length > MAX_URL_LEN))) {
+      try { wc.stop(); } catch {}
+      return;
+    }
+    if (d.isMainFrame && !d.isSameDocument) rt.get(id)?.view?.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1e' : '#ffffff');
+  });
   wc.on('will-navigate', (e, url) => {
+    if (isExtensionLoopUrl(url) || (url && url.length > MAX_URL_LEN)) { e.preventDefault(); try { wc.stop(); } catch {} return; }
     if (!isWeb(url) && !/^(about|data|blob|javascript):/i.test(url)) { e.preventDefault(); openExternalAsk(url); return; }
     const clean = cleanUrl(url);
     if (clean !== url) { e.preventDefault(); wc.loadURL(clean); }
@@ -1753,6 +1777,9 @@ async function setupAdblock() {
     // Guard Ghostery's webRequest hooks so an exception can never swallow a callback and freeze a page load.
     const origBeforeReq = blocker.onBeforeRequest;
     blocker.onBeforeRequest = (details, callback) => {
+      if (details.resourceType === 'mainFrame' && isExtensionLoopUrl(details.url)) {
+        return callback({ cancel: true });
+      }
       if (details.resourceType === 'mainFrame' && details.webContentsId) {
         netStage.set(details.webContentsId, { stage: 'beforeRequest', url: details.url, t: Date.now() });
       }
@@ -2503,7 +2530,13 @@ app.whenReady().then(async () => {
     sp.tabs = sp.tabs.filter(id => S.tabs[id]); sp.pinned = sp.pinned.filter(id => S.tabs[id]);
     sp.folders.forEach(f => { f.tabs = (f.tabs || []).filter(id => S.tabs[id]); });
   }
-  for (const id of Object.keys(S.tabs)) { if (S.tabs[id].private) delete S.tabs[id]; else rt.set(id, {}); }
+  for (const id of Object.keys(S.tabs)) {
+    if (S.tabs[id].private) { delete S.tabs[id]; continue; }
+    if (isExtensionLoopUrl(S.tabs[id].url) || (S.tabs[id].url && S.tabs[id].url.length > MAX_URL_LEN)) {
+      S.tabs[id].url = ''; S.tabs[id].title = '';
+    }
+    rt.set(id, {});
+  }
   if ((S.settings.look || 1) < 2) {
     S.spaces.forEach(sp => { if (sp.color === '#0a84ff') sp.color = '#8e8e93'; });
     if (S.settings.wallpaper?.value === 'dawn') S.settings.wallpaper = { type: 'gradient', value: 'graphite' };
