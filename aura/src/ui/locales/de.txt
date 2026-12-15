@@ -680,3 +680,22 @@
 680	MIDI-Geräte
 681	HID-Geräte
 682	USB-Geräte
+683	{1} möchte {2}
+684	deine Kamera und dein Mikrofon verwenden
+685	deine Kamera verwenden
+686	dein Mikrofon verwenden
+687	deinen Standort kennen
+688	dir Benachrichtigungen senden
+689	deine Zwischenablage sehen
+690	deinen Bildschirm teilen
+691	MIDI-Geräte verwenden
+692	sich mit einem Gerät verbinden
+693	sich mit einem seriellen Anschluss verbinden
+694	sich mit einem USB-Gerät verbinden
+695	wissen, wann du nicht da bist
+696	seine Cookies auf dieser Website verwenden
+697	Diesmal erlauben
+698	Berechtigungsanfrage wartet
+699	Tab-Baum
+700	Tabs, die du von einer Seite aus öffnest, stehen darunter. Klicke auf den Pfeil, um sie einzuklappen.
+701	Von diesem Tab geöffnete Tabs ein- oder ausblenden

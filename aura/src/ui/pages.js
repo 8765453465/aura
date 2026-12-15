@@ -99,6 +99,7 @@ async function settingsBody(section) {
         + row('Show full website address', sw('fullUrl', s.fullUrl), 'Instead of just the site name')
         + row('Default browser', `<span class="muted" id="defState"></span>${btn('Make Default…', 'makeDefault')}`, 'Open links from other apps in Aura'), 'Browsing')
         + group(
+        row('Tab tree', sw('tabTree', s.tabTree !== false), 'Tabs you open from a page sit under it. Click the arrow to fold them away.'),
         row('Tab previews', sw('tabPreviews', s.tabPreviews), 'Hover a tab in the sidebar to see it')
         + (st.panels.length ? st.panels.map(p => row(p.title || hostOf(p.url), `<button class="ib xs" data-sa="delPanel" data-arg="${p.id}" title="Remove">${icon('x')}</button>`, hostOf(p.url), `<span class="lead">${fav(p.fav)}</span>`)).join('') : '')
         + `<div class="row"><button class="link" data-sa="addPanel">${icon('plus')} Add current site as a panel</button></div>`, 'Sidebar', 'Panels keep a site, like a chat or music player, open beside whatever you’re browsing.')

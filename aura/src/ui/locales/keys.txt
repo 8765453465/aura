@@ -680,3 +680,22 @@
 680	MIDI devices
 681	HID devices
 682	USB devices
+683	{1} wants to {2}
+684	use your camera and microphone
+685	use your camera
+686	use your microphone
+687	know your location
+688	send you notifications
+689	see your clipboard
+690	share your screen
+691	use MIDI devices
+692	connect to a device
+693	connect to a serial port
+694	connect to a USB device
+695	know when you’re away
+696	use its cookies on this site
+697	Allow this time
+698	Permission request waiting
+699	Tab tree
+700	Tabs you open from a page sit under it. Click the arrow to fold them away.
+701	Show or hide tabs opened from this one

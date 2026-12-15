@@ -680,3 +680,22 @@
 680	Dispositivi MIDI
 681	Dispositivi HID
 682	Dispositivi USB
+683	{1} vuole {2}
+684	usare fotocamera e microfono
+685	usare la fotocamera
+686	usare il microfono
+687	conoscere la tua posizione
+688	inviarti notifiche
+689	vedere i tuoi appunti
+690	condividere lo schermo
+691	usare dispositivi MIDI
+692	connettersi a un dispositivo
+693	connettersi a una porta seriale
+694	connettersi a un dispositivo USB
+695	sapere quando sei assente
+696	usare i suoi cookie su questo sito
+697	Consenti questa volta
+698	Richiesta di autorizzazione in attesa
+699	Albero delle schede
+700	Le schede che apri da una pagina stanno sotto di essa. Fai clic sulla freccia per ripiegarle.
+701	Mostra o nascondi le schede aperte da questa

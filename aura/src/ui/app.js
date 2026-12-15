@@ -28,6 +28,7 @@ function slideSpace() {
 }
 let peekShots = [];
 const permQueue = [];
+let permOpen = null, permShown = '';   // a quiet request the user opened from the address bar; what the bar shows now
 
 hydrateIcons();
 
@@ -70,6 +71,7 @@ window.aura.on('ui', e => {
     case 'hover': hoverUrl = e.url || ''; renderAddr(); break;
     case 'found': $('#findCount').textContent = e.total ? `${e.active} of ${e.total}` : ($('#findInput').value ? 'No matches' : ''); break;
     case 'permission': permQueue.push(e); renderPerm(); break;
+    case 'permissionGone': { const i = permQueue.findIndex(p => p.id === e.id); if (i >= 0) permQueue.splice(i, 1); if (permOpen === e.id) permOpen = null; renderPerm(); break; }
     case 'prompt': promptFromMain(e); break;
     case 'peekShots': peekShots = e.shots || []; renderShots(peekShots); break;
     case 'closeTab': closeAnimated(e.id); break;
@@ -113,7 +115,7 @@ function render() {
   if (prevSpaceId && prevSpaceId !== st.activeSpaceId) slideSpace();
   prevSpaceId = st.activeSpaceId;
   const sbKey = JSON.stringify([st.spaces, st.activeSpaceId, st.activeTabId, st.settings.tabLayout, st.settings.sidebarWidth,
-    Object.values(st.tabs).map(t => [t.id, t.title, t.url, t.favicon, t.sleeping, t.loading, t.audible, t.muted, t.unread, t.keepAwake, t.private, t.mem])]);
+    Object.values(st.tabs).map(t => [t.id, t.title, t.url, t.favicon, t.sleeping, t.loading, t.audible, t.muted, t.unread, t.keepAwake, t.private, t.mem, t.opener, t.collapsed]), st.settings.tabTree]);
   if (!dragging && sbKey !== lastSidebarKey) { lastSidebarKey = sbKey; renderSidebar(); renderStrip(); }
   renderAddr();
   renderToolbar();
@@ -151,6 +153,7 @@ function followLayout(ms = 360) {
 }
 document.addEventListener('transitionrun', e => { if (e.target.closest?.('#sidebar, .bar, .bmbar, .tabstrip, #main')) followLayout(); });
 function handleWinResize() {
+  alignPermBar();
   if (overlay && (overlay.kind === 'palette' || overlay.kind === 'tabs')) {
     closeOverlay(true);
   } else if (overlay) {
@@ -160,7 +163,29 @@ function handleWinResize() {
 }
 window.addEventListener('resize', handleWinResize);
 
-function tabHTML(t, { strip = false } = {}) {
+// Tab tree: a tab sits under the tab it was opened from when it follows it in the list. Returns rows in list order
+// with their depth, how many tabs hang under them, and whether a folded branch hides them.
+function treeRows(ids) {
+  const tabs = ids.map(id => st.tabs[id]).filter(Boolean);
+  if (!st.settings.tabTree || st.settings.tabLayout === 'top') return tabs.map(t => ({ t, depth: 0, kids: 0, hidden: false }));
+  const rows = [], stack = [];
+  for (const t of tabs) {
+    while (stack.length && stack[stack.length - 1].t.id !== t.opener) stack.pop();
+    const hidden = stack.some(r => r.t.collapsed);
+    const row = { t, depth: Math.min(stack.length, 4), kids: 0, hidden, end: t.id };
+    stack.forEach(r => { r.kids++; r.end = t.id; });
+    rows.push(row); stack.push(row);
+  }
+  // The active tab is never hidden away: its folded parents show it anyway.
+  for (const r of rows) if (r.hidden && r.t.id === st.activeTabId) {
+    r.hidden = false;
+    for (let p = r.t.opener; p; p = st.tabs[p]?.opener) { const pr = rows.find(x => x.t.id === p); if (!pr) break; pr.hidden = false; }
+  }
+  return rows;
+}
+const treeHTML = ids => treeRows(ids).map(r => tabHTML(r.t, { row: r })).join('');
+
+function tabHTML(t, { strip = false, row = null } = {}) {
   const internal = t.url?.startsWith('aura:');
   const cls = ['tab', t.id === st.activeTabId && 'active', t.sleeping && t.url && !internal && 'sleeping', t.loading && 'loading',
     !firstPaint && !knownTabs.has(t.id) && 'enter', leaving.has(t.id) && 'leave'].filter(Boolean).join(' ');
@@ -172,9 +197,13 @@ function tabHTML(t, { strip = false } = {}) {
     t.unread && `<span class="badge">${t.unread > 99 ? '99+' : t.unread}</span>`,
   ].filter(Boolean).join('');
   const tip = esc(`${title}${t.url ? '\n' + t.url : ''}${t.sleeping && t.url ? '\nSleeping — wakes when you visit' : t.mem ? `\n${t.mem} MB` : ''}`);
-  return `<div class="${cls}" data-tab="${t.id}" draggable="true" title="${tip}">
+  const tree = row && (row.depth || row.kids) ? ` style="--depth:${row.depth}"` + (row.kids ? ` data-end="${row.end}"` : '') : '';
+  const twisty = row?.kids ? `<button class="ib xs twisty${t.collapsed ? ' shut' : ''}" data-a="toggleTree" data-id="${t.id}" title="Show or hide tabs opened from this one">${icon('down')}</button>` : '';
+  const more = row?.kids && t.collapsed ? `<span class="kids-count">+${row.kids}</span>` : '';
+  const treeCls = row ? (row.depth ? ' kid' : '') + (row.kids ? ' parent' : '') + (row.hidden ? ' folded' : '') : '';
+  return `<div class="${cls}${treeCls}" data-tab="${t.id}" draggable="true" title="${tip}"${tree}>${twisty}
     <span class="fav">${internal ? icon(PAGE_ICON[t.url.slice(7).split(/[/#?]/)[0]] || 'globe') : t.url ? fav(t.favicon) : icon('search')}</span>
-    <span class="title">${esc(title)}</span>${tags}
+    <span class="title">${esc(title)}</span>${more}${tags}
     <button class="ib xs close" data-a="closeTab" data-id="${t.id}" title="Close  Ctrl+W">${icon('x')}</button>
   </div>`;
 }
@@ -191,7 +220,7 @@ function renderSidebar() {
     const unread = f.feed ? (f.items || []).filter(i => i.unread).length : 0;
     const body = f.feed
       ? (f.items || []).map(i => `<div class="feed-item ${i.unread ? 'unread' : ''}" data-a="feedItem" data-folder="${f.id}" data-url="${esc(i.url)}" title="${esc(i.title)}"><span>${esc(i.title)}</span></div>`).join('') || `<div class="feed-item muted"><span>${f.error ? 'Could not load feed' : 'Loading…'}</span></div>`
-      : f.tabs.map(id => st.tabs[id]).filter(Boolean).map(t => tabHTML(t)).join('');
+      : treeHTML(f.tabs);
     return `<div class="folder ${f.open ? 'open' : ''}" data-folder="${f.id}">
       <div class="folder-head" data-a="toggleFolder" data-id="${f.id}" data-zone="folder" data-folder="${f.id}">
         ${icon(f.feed ? 'rss' : f.open ? 'folderOpen' : 'folder')}<span class="name">${esc(f.name)}</span>
@@ -200,7 +229,7 @@ function renderSidebar() {
       <div class="folder-body"><div class="fb-inner" ${f.feed ? '' : `data-zone="folder" data-folder="${f.id}"`}>${body}</div></div>
     </div>`;
   }).join('');
-  $('#tablist').innerHTML = space.tabs.map(id => st.tabs[id]).filter(Boolean).map(t => tabHTML(t)).join('');
+  $('#tablist').innerHTML = treeHTML(space.tabs);
   $('#spaceDots').innerHTML = st.spaces.map((s, i) =>
     `<button class="space-dot ${s.id === st.activeSpaceId ? 'active' : ''}" style="--c:${esc(s.color)}" data-a="space" data-id="${s.id}" data-space="${s.id}" title="${esc(s.name)}  Ctrl+Shift+${i + 1}"><i></i><span class="nm">${esc(s.name)}</span></button>`).join('');
   const busy = st.downloads.some(d => d.state === 'progressing');
@@ -259,17 +288,24 @@ function renderAddr() {
   const text = $('#addrText'), ic = $('#addrIcon');
   const target = st.peek ? st.peek.url : t?.url;
   if (hoverUrl && !overlay) {
-    text.textContent = hoverUrl; text.className = 'addr-text placeholder'; ic.innerHTML = icon('open');
+    text.textContent = hoverUrl; text.className = 'addr-text placeholder'; ic.innerHTML = icon('open'); ic.classList.remove('insecure'); $('#addrWarn').hidden = true;
   } else if (target) {
     const shown = displayAddress(target);
     if (text.textContent !== shown && text.className === 'addr-text') { text.classList.remove('swap'); void text.offsetWidth; text.classList.add('swap'); }
     text.textContent = shown; text.className = text.classList.contains('swap') ? 'addr-text swap' : 'addr-text';
-    ic.innerHTML = target.startsWith('https:') ? icon('lock') : target.startsWith('http:') ? icon('unlock') : target.startsWith('aura:') ? icon(PAGE_ICON[target.slice(7).split(/[/#?]/)[0]] || 'globe') : icon('globe');
-    ic.title = target.startsWith('https:') ? 'Secure connection' : target.startsWith('http:') ? 'Not secure' : '';
+    // Plain http on a real site gets a warning sign and the words "Not secure" (the open-padlock icon read as a
+    // padlock). Sites on this PC or your own network are left alone.
+    const local = /^http:\/\/(localhost|127\.|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^/.:]+(:|\/|$))/i.test(target);
+    const insecure = target.startsWith('http:') && !local;
+    ic.innerHTML = target.startsWith('https:') ? icon('lock') : insecure ? icon('warn') : target.startsWith('aura:') ? icon(PAGE_ICON[target.slice(7).split(/[/#?]/)[0]] || 'globe') : icon('globe');
+    ic.title = target.startsWith('https:') ? 'Secure connection' : insecure ? 'Not secure' : '';
+    ic.classList.toggle('insecure', insecure);
+    $('#addrWarn').hidden = !insecure;
   } else {
     text.textContent = t?.private ? 'Private — search or enter website' : 'Search or enter website'; text.className = 'addr-text placeholder';
-    ic.innerHTML = icon(t?.private ? 'glasses' : 'search');
+    ic.innerHTML = icon(t?.private ? 'glasses' : 'search'); ic.classList.remove('insecure'); $('#addrWarn').hidden = true;
   }
+  renderPerm();
   $('#progress').classList.toggle('on', !!t?.loading);
   $('#starBtn').classList.toggle('on', !!(t?.url && st.bookmarks.some(b => b.url === t.url)));
   const z = t?.zoom || 0;
@@ -499,6 +535,8 @@ const actions = {
   newTab: () => openPalette('new'),
   palette: () => openPalette(activeTab()?.url ? 'current' : 'new'),
   closeTab: el => closeAnimated(el.dataset.id),
+  toggleTree: el => cmd('toggleTabTree', el.dataset.id),
+  permChip: () => { const q = permQueue.find(p => p.tabId === st.activeTabId); if (q) { permOpen = q.id; renderPerm(true); } },
   mute: el => cmd('mute', el.dataset.id),
   space: el => { if (el.dataset.id !== st.activeSpaceId) cmd('switchSpace', el.dataset.id); },
   newSpace: () => prompt({ title: 'New Space', placeholder: 'Name, e.g. Work', extra: 'space', ok: (v, iso) => cmd('addSpace', v || 'Space', null, iso) }),
@@ -648,7 +686,8 @@ document.addEventListener('drop', e => {
   if (over && over.dataset.group && over.dataset.tab !== id) { over.dataset.group = ''; return cmd('groupTabs', id, over.dataset.tab); }
   let index = list.length;
   if (over && over.dataset.tab !== id && list.includes(over.dataset.tab)) {
-    index = list.indexOf(over.dataset.tab) + (over.dataset.after ? 1 : 0);
+    const past = over.dataset.after && over.querySelector('.twisty.shut') && over.dataset.end;   // below a folded branch: after all of it
+    index = list.indexOf(past || over.dataset.tab) + (over.dataset.after ? 1 : 0);
   }
   const from = list.indexOf(id);
   if (from >= 0 && from < index) index--;
@@ -903,18 +942,42 @@ const PERM_TEXT = {
   serial: () => 'connect to a serial port', usb: () => 'connect to a USB device', 'idle-detection': () => 'know when you’re away',
   'storage-access': () => 'use its cookies on this site', 'top-level-storage-access': () => 'use its cookies on this site',
 };
-function renderPerm() {
-  const bar = $('#permbar');
-  const p = permQueue[0];
+const PERM_ICON = { media: 'camera', 'display-capture': 'monitor', 'clipboard-read': 'copy', geolocation: 'globe', 'storage-access': 'cookie',
+  'top-level-storage-access': 'cookie', midi: 'gamepad', midiSysex: 'gamepad', hid: 'gamepad', serial: 'gamepad', usb: 'gamepad' };
+// The bar belongs to the tab that asked: it shows only while that tab is in front, one request at a time, lined up
+// under the address bar. Requests a site keeps making after being dismissed wait quietly behind the hand icon.
+function renderPerm(force = false) {
+  if (!st) return;
+  const bar = $('#permbar'), chip = $('#permChip');
+  const mine = permQueue.filter(p => p.tabId === st.activeTabId);
+  const p = mine.find(q => !q.quiet || q.id === permOpen) || null;
+  chip.hidden = !mine.length || (!!p && mine.length === 1);
   bar.classList.toggle('open', !!p);
-  if (!p) return;
+  alignPermBar();
+  if (!p) { permShown = ''; return; }
+  if (p.id === permShown && !force) return;   // already showing: don't rebuild under the pointer
+  permShown = p.id;
+  const tr = window.tr || (s => s);
   const what = (PERM_TEXT[p.permission] || (() => `use “${p.permission}”`))(p.mediaTypes || []);
-  bar.innerHTML = `${icon('hand')}<span class="grow">${esc(p.host)} wants to ${esc(what)}</span>
-    <label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="permRemember" checked> Remember</label>
-    <button class="btn" id="permNo">Don’t Allow</button><button class="btn primary" id="permYes">Allow</button>`;
-  const reply = allow => { cmd('permissionReply', p.id, allow, $('#permRemember').checked); permQueue.shift(); renderPerm(); };
-  $('#permNo').onclick = () => reply(false);
-  $('#permYes').onclick = () => reply(true);
+  const line = esc(tr(`${p.host} wants to ${tr(what)}`)).replace(esc(p.host), `<b>${esc(p.host)}</b>`);
+  bar.innerHTML = `<span class="perm-ic">${icon(PERM_ICON[p.permission] || 'hand')}</span><span class="grow" data-no-tr>${line}</span>
+    <button class="btn" data-pr="block">Block</button><button class="btn" data-pr="once">Allow this time</button><button class="btn primary" data-pr="allow">Allow</button>
+    <button class="ib xs" data-pr="later" title="Not now  Esc">${icon('x')}</button>`;
+  const reply = how => {
+    cmd('permissionReply', p.id, how === 'allow' || how === 'once', how === 'allow' || how === 'block', how === 'later');
+    permQueue.splice(permQueue.indexOf(p), 1); if (permOpen === p.id) permOpen = null; renderPerm();
+  };
+  bar.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => reply(b.dataset.pr));
+  bar.onkeydown = e => { if (e.key === 'Escape') reply('later'); };
+}
+function alignPermBar() {
+  const bar = $('#permbar'), a = $('.addr');
+  if (!a || !bar.parentElement) return;
+  const pr = bar.parentElement.getBoundingClientRect(), r = a.getBoundingClientRect();
+  const width = Math.min(Math.max(r.width, 520), pr.width - 16);
+  const left = Math.max(8, Math.min(r.left - pr.left, pr.width - width - 8));
+  bar.style.marginLeft = left + 'px'; bar.style.width = width + 'px';
+  bar.style.setProperty('--caret', Math.max(16, r.left - pr.left - left + 14) + 'px');
 }
 
 // ───────────────────────── prompts & toasts ─────────────────────────

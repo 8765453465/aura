@@ -680,3 +680,22 @@
 680	Urządzenia MIDI
 681	Urządzenia HID
 682	Urządzenia USB
+683	{1} chce {2}
+684	używać kamery i mikrofonu
+685	używać kamery
+686	używać mikrofonu
+687	znać Twoją lokalizację
+688	wysyłać Ci powiadomienia
+689	widzieć Twój schowek
+690	udostępniać Twój ekran
+691	używać urządzeń MIDI
+692	połączyć się z urządzeniem
+693	połączyć się z portem szeregowym
+694	połączyć się z urządzeniem USB
+695	wiedzieć, kiedy Cię nie ma
+696	używać swoich plików cookie w tej witrynie
+697	Zezwól tym razem
+698	Prośba o uprawnienie czeka
+699	Drzewo kart
+700	Karty otwarte ze strony układają się pod nią. Kliknij strzałkę, aby je zwinąć.
+701	Pokaż lub ukryj karty otwarte z tej karty

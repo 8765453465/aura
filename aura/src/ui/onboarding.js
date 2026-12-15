@@ -127,7 +127,7 @@ function drawOnboarding(redrawArt = true) {
       <div class="ob-row"><span class="ob-rt"><b>Block ads and trackers</b><small>Pages load faster and follow you around less.</small></span>
         <button class="switch ${s.adblock ? 'on' : ''}" data-ob="adblock" role="switch" aria-checked="${!!s.adblock}" aria-label="Block ads and trackers"></button></div>
       <div class="ob-label">Search with</div>
-      <div class="ob-engines">${Object.entries(st.engines).map(([k, n]) => pick(s.searchEngine === k, `data-ob="engine" data-v="${k}"`, `<span class="ob-radio"></span>${esc(n)}${k === 'aura' ? '<small>Recommended</small>' : ''}`)).join('')}</div>`,
+      <div class="ob-engines">${Object.entries(st.engines).map(([k, n]) => pick(s.searchEngine === k, `data-ob="engine" data-v="${k}"`, `<span class="ob-radio"></span>${esc(n)}${k === 'duckduckgo' ? '<small>Recommended</small>' : ''}`)).join('')}</div>`,
     bring: () => `${art('bring', '0 0 360 180')}<h2>${crayonWords('Bring your bookmarks', 5)}</h2><p class="ob-sub">Copy them from the browser you used before. Your old browser is left untouched.</p>
       <div class="ob-browsers">${[['chrome', 'Chrome'], ['edge', 'Edge'], ['brave', 'Brave'], ['vivaldi', 'Vivaldi'], ['opera', 'Opera']].map(([k, n]) => {
         const r = ob.imported[k];

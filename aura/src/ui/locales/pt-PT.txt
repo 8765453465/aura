@@ -680,3 +680,22 @@
 680	Dispositivos MIDI
 681	Dispositivos HID
 682	Dispositivos USB
+683	{1} quer {2}
+684	usar a câmara e o microfone
+685	usar a câmara
+686	usar o microfone
+687	saber a sua localização
+688	enviar-lhe notificações
+689	ver a área de transferência
+690	partilhar o ecrã
+691	usar dispositivos MIDI
+692	ligar-se a um dispositivo
+693	ligar-se a uma porta série
+694	ligar-se a um dispositivo USB
+695	saber quando está ausente
+696	usar os seus cookies neste site
+697	Permitir desta vez
+698	Pedido de permissão em espera
+699	Árvore de separadores
+700	Os separadores que abre a partir de uma página ficam por baixo dela. Clique na seta para os recolher.
+701	Mostrar ou ocultar separadores abertos a partir deste

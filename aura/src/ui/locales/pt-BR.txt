@@ -680,3 +680,22 @@
 680	Dispositivos MIDI
 681	Dispositivos HID
 682	Dispositivos USB
+683	{1} quer {2}
+684	usar sua câmera e seu microfone
+685	usar sua câmera
+686	usar seu microfone
+687	saber sua localização
+688	enviar notificações
+689	ver sua área de transferência
+690	compartilhar sua tela
+691	usar dispositivos MIDI
+692	se conectar a um dispositivo
+693	se conectar a uma porta serial
+694	se conectar a um dispositivo USB
+695	saber quando você está ausente
+696	usar seus cookies neste site
+697	Permitir desta vez
+698	Pedido de permissão aguardando
+699	Árvore de abas
+700	As abas que você abre a partir de uma página ficam embaixo dela. Clique na seta para recolhê-las.
+701	Mostrar ou ocultar abas abertas a partir desta

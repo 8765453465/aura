@@ -680,3 +680,22 @@
 680	Dispositivos MIDI
 681	Dispositivos HID
 682	Dispositivos USB
+683	{1} quiere {2}
+684	usar tu cámara y micrófono
+685	usar tu cámara
+686	usar tu micrófono
+687	conocer tu ubicación
+688	enviarte notificaciones
+689	ver tu portapapeles
+690	compartir tu pantalla
+691	usar dispositivos MIDI
+692	conectarse a un dispositivo
+693	conectarse a un puerto serie
+694	conectarse a un dispositivo USB
+695	saber cuándo no estás
+696	usar sus cookies en este sitio
+697	Permitir esta vez
+698	Solicitud de permiso pendiente
+699	Árbol de pestañas
+700	Las pestañas que abres desde una página quedan debajo de ella. Haz clic en la flecha para plegarlas.
+701	Mostrar u ocultar las pestañas abiertas desde esta

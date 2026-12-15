@@ -40,6 +40,7 @@
     [/^Checked (\d+)$/, 'Checked {1}'],
     [/^(.+) · Use a different password on each site$/, '{1} · Use a different password on each site'],
     [/^Saved · (\d+)$/, 'Saved · {1}'],
+    [/^(.+?) wants to (.+)$/, '{1} wants to {2}'],
   ];
 
   // 'auto' follows the Windows display language.

@@ -680,3 +680,22 @@
 680	MIDI aygıtları
 681	HID aygıtları
 682	USB aygıtları
+683	{1} şunu istiyor: {2}
+684	kameranızı ve mikrofonunuzu kullanmak
+685	kameranızı kullanmak
+686	mikrofonunuzu kullanmak
+687	konumunuzu bilmek
+688	size bildirim göndermek
+689	panonuzu görmek
+690	ekranınızı paylaşmak
+691	MIDI aygıtlarını kullanmak
+692	bir aygıta bağlanmak
+693	bir seri bağlantı noktasına bağlanmak
+694	bir USB aygıtına bağlanmak
+695	uzakta olduğunuzu bilmek
+696	bu sitede kendi çerezlerini kullanmak
+697	Bu seferlik izin ver
+698	Bekleyen izin isteği
+699	Sekme ağacı
+700	Bir sayfadan açtığınız sekmeler onun altında durur. Daraltmak için oka tıklayın.
+701	Bu sekmeden açılan sekmeleri göster veya gizle

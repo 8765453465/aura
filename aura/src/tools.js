@@ -83,7 +83,9 @@ module.exports = function tools(api) {
       if (host && eh === host) continue;
       return h.goToIndex(i);
     }
-    e.sender.loadURL('about:blank').catch(() => {});
+    // Nothing earlier in this tab: show the new tab page instead of a blank one.
+    const tid = api.tabOfWc(e.sender);
+    if (tid) api.blankTab(tid); else e.sender.loadURL('about:blank').catch(() => {});
   });
 
   // ───────────────────────── tabs: duplicates and groups ─────────────────────────

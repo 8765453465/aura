@@ -43,8 +43,8 @@ const SITE_SHORTCUTS = {
 };
 const AURA_SEARCH = 'https://aurasearch.itsmello.cloud';
 const ENGINES = {
-  aura: { name: 'Aura Search', url: AURA_SEARCH + '/search?q=%s', suggest: AURA_SEARCH + '/ac?q=%s' },
   duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=%s', suggest: 'https://duckduckgo.com/ac/?type=list&q=%s' },
+  aura: { name: 'Aura Search', url: AURA_SEARCH + '/search?q=%s', suggest: AURA_SEARCH + '/ac?q=%s' },
   brave: { name: 'Brave Search', url: 'https://search.brave.com/search?q=%s', suggest: 'https://search.brave.com/api/suggest?q=%s' },
   startpage: { name: 'Startpage', url: 'https://www.startpage.com/do/search?q=%s', suggest: null },
   ecosia: { name: 'Ecosia', url: 'https://www.ecosia.org/search?q=%s', suggest: 'https://ac.ecosia.org/autocomplete?type=list&q=%s' },
@@ -57,9 +57,9 @@ const OLD_COLORS = { '#0a84ff': '#9cc9f5', '#30d158': '#9ad9bd', '#ff9f0a': '#f7
 const firstSpace = { id: 'sp-' + uid(), name: 'Personal', color: '#9cc9f5', icon: '', pinned: [], folders: [], tabs: [], activeTabId: null };
 const DEFAULTS = {
   settings: {
-    searchEngine: 'aura', suggestions: true, customSearch: '', language: 'auto',
+    searchEngine: 'duckduckgo', suggestions: true, customSearch: '', language: 'auto',
     tabLayout: 'side', sidebarOpen: true, sidebarWidth: 252, bookmarksBar: false,
-    adblock: true, blockThirdPartyCookies: true, gpc: true, httpsFirst: true, httpsOnly: false,
+    adblock: true, blockThirdPartyCookies: true, gpc: true, httpsFirst: true, httpsOnly: false, tabTree: true,
     sleepAfterMin: 20, archiveAfterHours: 0, gameMode: true, hardwareAcceleration: true,
     glass: true, crayon: true,
     reduceMotion: false, darkenPages: false, theme: 'system', wallpaper: { type: 'gradient', value: 'graphite' }, look: 2,
@@ -151,7 +151,11 @@ let split = null;                // { a, b, ratio }
 let focusedSplit = null;
 const closedStack = [];
 const downloads = [];
-const pendingPerms = new Map();
+const pendingPerms = new Map();   // id -> { cbs, key, tabId }
+// A tab that navigates or closes takes its unanswered requests with it (answered "no", not remembered).
+function dropPermRequests(tabId) {
+  for (const [pid, p] of pendingPerms) if (p.tabId === tabId) { pendingPerms.delete(pid); p.cbs.forEach(cb => cb(false)); ui('permissionGone', { id: pid }); }
+}
 const blockedTotals = { session: 0 };
 
 const T = id => S.tabs[id];
@@ -252,27 +256,46 @@ function resolveInputRaw(text) {
 }
 function searchUrl(q) {
   const tpl = S.settings.searchEngine === 'custom' && S.settings.customSearch.includes('%s')
-    ? S.settings.customSearch : (ENGINES[S.settings.searchEngine] || ENGINES.aura).url;
+    ? S.settings.customSearch : (ENGINES[S.settings.searchEngine] || ENGINES.duckduckgo).url;
   return tpl.replace('%s', encodeURIComponent(q));
 }
 
 // ───────────────────────── tabs ─────────────────────────
 const PAGE_TITLES = { settings: 'Settings', history: 'History' };
-function createTab({ url = '', spaceId = S.activeSpaceId, active = true, priv = false, after = null, folderId = null, adoptWebContents = null } = {}) {
+function createTab({ url = '', spaceId = S.activeSpaceId, active = true, priv = false, after = null, folderId = null, adoptWebContents = null, opener = null } = {}) {
   const id = 't-' + uid();
   S.tabs[id] = { id, url, title: PAGE_TITLES[(url.match(/^aura:\/\/(\w+)/) || [])[1]] || '', favicon: '', spaceId, lastActive: Date.now(), keepAwake: false, private: priv, unread: 0 };
   const sp = space(spaceId) || activeSpace();
   S.tabs[id].spaceId = sp.id;
-  if (folderId) {
+  if (opener && T(opener)) S.tabs[id].opener = opener;
+  const home = after && listOf(sp, after);   // a tab opened from another lands in the same list (sidebar or folder)
+  if (home) {
+    const i = home.indexOf(after);
+    home.splice((opener ? subtreeEnd(home, after) : i) + 1, 0, id);
+  } else if (folderId) {
     sp.folders.find(f => f.id === folderId)?.tabs.push(id);
-  } else {
-    const i = after ? sp.tabs.indexOf(after) : -1;
-    if (i >= 0) sp.tabs.splice(i + 1, 0, id); else sp.tabs.unshift(id);
-  }
+  } else sp.tabs.unshift(id);
   rt.set(id, {});
   if (url || adoptWebContents) ensureView(id, adoptWebContents);
   if (active) activateTab(id); else push();
   return id;
+}
+
+// ── Tab tree. A tab remembers the tab it was opened from (t.opener). In a list, a tab is shown under its opener
+// when it follows it directly or after its opener's other descendants.
+function listOf(sp, id) {
+  if (sp.tabs.includes(id)) return sp.tabs;
+  return sp.folders.find(f => f.tabs.includes(id))?.tabs || null;
+}
+function descendsFrom(id, root) {
+  for (let p = T(id)?.opener, n = 0; p && n < 50; p = T(p)?.opener, n++) if (p === root) return true;
+  return false;
+}
+// Index of the last tab in root's subtree (root itself when it has none).
+function subtreeEnd(list, root) {
+  let j = list.indexOf(root);
+  while (j + 1 < list.length && descendsFrom(list[j + 1], root)) j++;
+  return j;
 }
 
 // A tab that exists but hasn't loaded yet — used when importing many open tabs.
@@ -353,7 +376,7 @@ function wireTab(id, wc) {
     if (!t().private && !shown) addHistory(url, wc.getTitle());
     push();
   };
-  wc.on('did-navigate', (e, url, code) => nav(e, url, code));
+  wc.on('did-navigate', (e, url, code) => { dropPermRequests(id); nav(e, url, code); });
   wc.on('did-navigate-in-page', (e, url, isMainFrame) => nav(null, url, undefined, null, isMainFrame));
   wc.on('audio-state-changed', e => { r().audible = e.audible; H.onAudio?.(id, e.audible); push(); });
   wc.on('render-process-gone', (e, d) => {
@@ -400,7 +423,7 @@ function openHandler(id, { url, disposition, features }) {
     action: 'allow',
     outlivesOpener: true,
     createWindow: options => {
-      const nid = createTab({ url: '', active: !background, priv: T(id)?.private, after: id, spaceId: T(id)?.spaceId });
+      const nid = createTab({ url: '', active: !background, priv: T(id)?.private, after: id, opener: id, spaceId: T(id)?.spaceId });
       const view = new WebContentsView(options);
       // Adopt Chromium's new contents so window.opener keeps working.
       T(nid).url = url;
@@ -477,6 +500,8 @@ function closeTab(id, { record = true } = {}) {
     if (closedStack.length > 50) closedStack.shift();
   }
   sleepTab(id);
+  for (const o of Object.values(S.tabs)) if (o.opener === id) { if (t.opener) o.opener = t.opener; else delete o.opener; }
+  dropPermRequests(id);
   H.onTabClosed?.(t); H.onTabGone?.(id);
   sp.tabs = sp.tabs.filter(x => x !== id);
   sp.folders.forEach(f => { f.tabs = f.tabs.filter(x => x !== id); });
@@ -528,12 +553,22 @@ function moveTab(id, { spaceId, zone = 'tabs', folderId = null, index = 0 }) {
   if (!t) return;
   const sp = space(spaceId || t.spaceId);
   const before = sessionFor(t);
-  detachTab(id);
+  // Its subtree (tabs opened from it, right below it) moves along, except into the pinned row.
+  const from = listOf(space(t.spaceId) || sp, id);
+  const kids = from && zone !== 'pinned' ? from.slice(from.indexOf(id) + 1, subtreeEnd(from, id) + 1) : [];
+  const destOf = () => zone === 'pinned' ? sp.pinned : zone === 'folder' ? (sp.folders.find(f => f.id === folderId)?.tabs || sp.tabs) : sp.tabs;
+  const anchor = destOf().filter(x => x !== id)[index] ?? null;   // the tab it should end up in front of
+  if (kids.includes(anchor)) return;                          // dropped inside its own subtree: nothing to do
+  detachTab(id); kids.forEach(detachTab);
+  delete t.opener;
   t.spaceId = sp.id;
+  kids.forEach(k => { if (T(k)) T(k).spaceId = sp.id; });
   if (rt.get(id)?.view && sessionFor(t) !== before) sleepTab(id);
-  if (zone === 'pinned') { sp.pinned.splice(index, 0, id); t.pinUrl = t.pinUrl || t.url; }
-  else if (zone === 'folder') { const f = sp.folders.find(f => f.id === folderId); (f ? f.tabs : sp.tabs).splice(index, 0, id); }
-  else sp.tabs.splice(index, 0, id);
+  kids.forEach(k => { if (rt.get(k)?.view && sessionFor(T(k)) !== before) sleepTab(k); });   // into an isolated space
+  const dest = destOf();   // detachTab replaced the lists, so look again
+  const at = anchor && dest.includes(anchor) ? dest.indexOf(anchor) : dest.length;
+  if (zone === 'pinned') { sp.pinned.splice(at, 0, id); t.pinUrl = t.pinUrl || t.url; }
+  else dest.splice(at, 0, id, ...kids);
   if (zone !== 'pinned') delete t.pinUrl;
   if (sp.id !== S.activeSpaceId && activeSpace().activeTabId === id) pickNextActive(activeSpace(), id);
   layout(); push();
@@ -933,15 +968,15 @@ function pageMenu(id, wc, p) {
   const add = (label, click, extra = {}) => items.push({ label, click, ...extra });
   const sep = () => items.length && items[items.length - 1].type !== 'separator' && items.push({ type: 'separator' });
   if (p.linkURL) {
-    add('Open Link in New Tab', () => createTab({ url: p.linkURL, active: false, after: id }));
-    add('Open Link in Split View', () => { const n = createTab({ url: p.linkURL, active: false, after: id }); if (!split) toggleSplit(n); });
+    add('Open Link in New Tab', () => createTab({ url: p.linkURL, active: false, after: id, opener: id }));
+    add('Open Link in Split View', () => { const n = createTab({ url: p.linkURL, active: false, after: id, opener: id }); if (!split) toggleSplit(n); });
     add('Peek at Link', () => openPeek(p.linkURL, id));
     add('Open Link in Private Tab', () => createTab({ url: p.linkURL, priv: true }));
     add('Copy Link', () => clipboard.writeText(p.linkURL));
     sep();
   }
   if (p.mediaType === 'image' && p.srcURL) {
-    add('Open Image in New Tab', () => createTab({ url: p.srcURL, active: false, after: id }));
+    add('Open Image in New Tab', () => createTab({ url: p.srcURL, active: false, after: id, opener: id }));
     add('Save Image…', () => wc.downloadURL(p.srcURL));
     add('Copy Image', () => wc.copyImageAt(p.x, p.y));
     add('Copy Image Address', () => clipboard.writeText(p.srcURL));
@@ -954,7 +989,7 @@ function pageMenu(id, wc, p) {
   } else if (p.selectionText) {
     items.push({ role: 'copy' });
     const q = p.selectionText.trim().slice(0, 200);
-    add(`Search for “${q.length > 30 ? q.slice(0, 30) + '…' : q}”`, () => createTab({ url: searchUrl(q), after: id }));
+    add(`Search for “${q.length > 30 ? q.slice(0, 30) + '…' : q}”`, () => createTab({ url: searchUrl(q), after: id, opener: id }));
     sep();
   }
   if (!p.linkURL && !p.isEditable && !p.selectionText && p.mediaType === 'none') {
@@ -1390,9 +1425,14 @@ function hardenSession(sess) {
     const key = `${host}|${permission}`;
     if (key in S.permissions) return cb(S.permissions[key]);
     if (S.settings.permDefault?.[permission] === 'block') return cb(false);
+    const tabId = tabOfWc(wc);
+    const same = [...pendingPerms.values()].find(p => p.key === key && p.tabId === tabId);
+    if (same) { same.cbs.push(cb); return; }   // asking again while the bar is up adds nothing
     const pid = 'p-' + uid();
-    pendingPerms.set(pid, { cb, key });
-    ui('permission', { id: pid, host, permission, mediaTypes: details.mediaTypes || [], tabId: tabOfWc(wc) });
+    // After three "Not now"s a site's request no longer opens the bar; it waits behind an icon in the address bar.
+    const quiet = (S.permDismissed?.[key] || 0) >= 3;
+    pendingPerms.set(pid, { cbs: [cb], key, tabId });
+    ui('permission', { id: pid, host, permission, mediaTypes: details.mediaTypes || [], tabId, quiet });
   });
   sess.setPermissionCheckHandler((wc, permission, origin) => {
     if (ALWAYS.has(permission)) return true;
@@ -1933,13 +1973,17 @@ const commands = {
     try { await browseSession.extensions.loadExtension(r.filePaths[0], { allowFileAccess: true }); toast('Extension loaded for this session'); } catch (e) { toast('Could not load: ' + e.message); }
     push();
   },
-  permissionReply: (id, allow, remember) => {
+  permissionReply: (id, allow, remember, dismissed = false) => {
     const p = pendingPerms.get(id);
     if (!p) return;
     pendingPerms.delete(id);
+    S.permDismissed = S.permDismissed || {};
+    if (dismissed) S.permDismissed[p.key] = (S.permDismissed[p.key] || 0) + 1;
+    else delete S.permDismissed[p.key];
     if (remember) S.permissions[p.key] = allow;
-    p.cb(allow); push();
+    p.cbs.forEach(cb => cb(allow)); push();
   },
+  toggleTabTree: id => { const t = T(id); if (!t) return; t.collapsed = !t.collapsed; push(); },
   sitePermissions: () => S.permissions,
   forgetPermission: key => { delete S.permissions[key]; push(); },
   adblockSite: () => toggleSiteAdblock(),
@@ -2062,7 +2106,8 @@ const commands = {
   H = F.hooks;
   const TL = require('./tools')({
     S, T, rt, ui, toast, push, hostOf, activeTabId, closeTab, moveTab, activeSpace, space, win: () => win, tr: () => tr,
-    addFolder: (name, opts) => commands.addFolder(name, opts),
+    addFolder: (name, opts) => commands.addFolder(name, opts), tabOfWc,
+    blankTab: tid => { const t = T(tid); if (!t) return; t.url = ''; t.title = ''; t.favicon = ''; sleepTab(tid); layout(); push(); },
   });
   for (const [k, fn] of Object.entries(TL.commands)) if (!commands[k]) commands[k] = fn;
   Object.assign(H, TL.hooks);

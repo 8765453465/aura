@@ -680,3 +680,22 @@
 680	MIDI-apparaten
 681	HID-apparaten
 682	USB-apparaten
+683	{1} wil {2}
+684	je camera en microfoon gebruiken
+685	je camera gebruiken
+686	je microfoon gebruiken
+687	je locatie weten
+688	je meldingen sturen
+689	je klembord zien
+690	je scherm delen
+691	MIDI-apparaten gebruiken
+692	verbinding maken met een apparaat
+693	verbinding maken met een seriële poort
+694	verbinding maken met een USB-apparaat
+695	weten wanneer je weg bent
+696	zijn cookies op deze site gebruiken
+697	Deze keer toestaan
+698	Toestemmingsverzoek wacht
+699	Tabbladboom
+700	Tabbladen die je vanaf een pagina opent, staan eronder. Klik op de pijl om ze in te klappen.
+701	Tabbladen die vanuit dit tabblad zijn geopend tonen of verbergen

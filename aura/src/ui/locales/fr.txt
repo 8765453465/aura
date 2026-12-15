@@ -680,3 +680,22 @@
 680	Périphériques MIDI
 681	Périphériques HID
 682	Périphériques USB
+683	{1} souhaite {2}
+684	utiliser votre caméra et votre micro
+685	utiliser votre caméra
+686	utiliser votre micro
+687	connaître votre position
+688	vous envoyer des notifications
+689	voir votre presse-papiers
+690	partager votre écran
+691	utiliser des périphériques MIDI
+692	se connecter à un appareil
+693	se connecter à un port série
+694	se connecter à un appareil USB
+695	savoir quand vous êtes absent
+696	utiliser ses cookies sur ce site
+697	Autoriser cette fois
+698	Demande d’autorisation en attente
+699	Arborescence des onglets
+700	Les onglets ouverts depuis une page se rangent sous elle. Cliquez sur la flèche pour les replier.
+701	Afficher ou masquer les onglets ouverts depuis celui-ci
