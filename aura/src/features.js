@@ -30,7 +30,7 @@ module.exports = function features(api) {
   hooks.crashed = () => crashed;
   hooks.onReady = () => {
     if (crashed) setTimeout(() => toast('Aura closed unexpectedly. Your tabs and spaces are back.'), 1500);
-    applyDns(); setupUpdates(); loadFilterLists();
+    setupUpdates(); loadFilterLists();
     setTimeout(() => { try { gamewatchExe(); } catch {} }, 20000); // compile the helper once, quietly
   };
   hooks.onCleanQuit = () => { try { fs.unlinkSync(LOCK); } catch {} stopGameWatch(); };
@@ -83,6 +83,7 @@ module.exports = function features(api) {
     const mode = s.dns === 'off' || !servers.length ? 'off' : s.dnsStrict ? 'secure' : 'automatic';
     try { app.configureHostResolver({ enableBuiltInResolver: mode !== 'off', secureDnsMode: mode, secureDnsServers: servers }); } catch (e) { console.error('dns', e.message); }
   }
+  hooks.applyDns = applyDns;
   hooks.fallbackOsDns = () => {
     try { app.configureHostResolver({ enableBuiltInResolver: false, secureDnsMode: 'off', secureDnsServers: [] }); } catch {}
   };

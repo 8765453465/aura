@@ -633,6 +633,7 @@ function stepTweens() {
   if (!tweens.size) { clearInterval(tweenTimer); tweenTimer = null; }
 }
 
+let bootRestored = false;
 function layout() {
   const animate = animateNext;
   animateNext = false;
@@ -662,11 +663,13 @@ function layout() {
       };
       put(split.a, { x: c.x, y: c.y, width: wa, height: c.height }, { x: c.x - 40, y: c.y, width: wa, height: c.height });
       put(split.b, { x: c.x + wa + gap, y: c.y, width: c.width - wa - gap, height: c.height }, { x: c.x + c.width, y: c.y, width: c.width - wa - gap, height: c.height });
-    } else if (act && rt.get(act)?.view) {
-      const v = rt.get(act).view;
-      v.setBorderRadius(10);
-      place(v, c, animate && v.getVisible() ? v.getBounds() : null);
-      visible.add(v);
+    } else if (act && (rt.get(act)?.view || (bootRestored && S.tabs[act]?.url && !rt.get(act)?.crashed))) {
+      const v = rt.get(act)?.view || ensureView(act);
+      if (v) {
+        v.setBorderRadius(10);
+        place(v, c, animate && v.getVisible() ? v.getBounds() : null);
+        visible.add(v);
+      }
     }
   }
   for (const r of rt.values()) if (r.view) r.view.setVisible(visible.has(r.view));
@@ -2322,7 +2325,7 @@ function createWindow() {
   shellView.webContents.on('will-navigate', e => e.preventDefault());
   // State sent before the interface has loaded is lost, so every (re)load starts from a full copy.
   shellView.webContents.on('did-finish-load', () => { lastSent = ''; clearTimeout(pushTimer); pushTimer = null; push(0); });
-  shellView.webContents.once('did-finish-load', () => { win.show(); restoreActive(); });
+  shellView.webContents.once('did-finish-load', () => { win.show(); });
 
   const saveBounds = () => { if (!win.isMaximized() && !win.isFullScreen()) Object.assign(S.window, win.getBounds()); S.window.maximized = win.isMaximized(); store.save(); };
   win.on('resize', () => { hideMenu(); layout(); saveBounds(); });
@@ -2358,6 +2361,8 @@ function dropInternalTabs() {
   }
 }
 function restoreActive() {
+  if (bootRestored) return;
+  bootRestored = true;
   dropInternalTabs();
   // Only the visible tab loads at start; everything else wakes when you visit it.
   const sp = activeSpace();
@@ -2401,11 +2406,21 @@ app.whenReady().then(async () => {
   browseSession.registerPreloadScript({ type: 'frame', id: 'aura-tab', filePath: path.join(__dirname, 'preload-tab.js') });
   privateSession.registerPreloadScript({ type: 'frame', id: 'aura-tab', filePath: path.join(__dirname, 'preload-tab.js') });
 
+  // Configure DNS before any network request or tab navigation starts.
+  H.applyDns?.();
+
   createWindow();
   nativeTheme.on('updated', () => { applyTitleBar(); push(); });
-  await setupExtensions();
-  setupAdblock();
+
+  const shellReady = new Promise(resolve => {
+    if (!shellView || !shellView.webContents.isLoading()) return resolve();
+    shellView.webContents.once('did-finish-load', resolve);
+    setTimeout(resolve, 2500);
+  });
+  await Promise.all([shellReady, setupExtensions()]);
+  await Promise.race([setupAdblock(), new Promise(r => setTimeout(r, 2000))]);
   H.onReady?.();
+  restoreActive();
 
   setInterval(() => { sweep(); }, 30000);
   setInterval(() => { updateMemory(); push(); }, 10000);
