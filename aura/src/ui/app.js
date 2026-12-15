@@ -84,7 +84,10 @@ window.aura.on('ui', e => {
       break;
     }
     case 'extActivate': {
-      const r = $('#extBtn').getBoundingClientRect();
+      const root = $('#extList')?.shadowRoot;
+      const pinnedEl = root?.querySelector(`.action[id="${String(e.id || '').replace(/[^a-p]/g, '')}"]`);
+      const anchor = (pinnedEl && pinnedEl.offsetWidth > 0) ? pinnedEl : $('#extBtn');
+      const r = anchor.getBoundingClientRect();
       window.browserAction?.activate('persist:aura', { eventType: 'click', extensionId: e.id, tabId: activeTab()?.wcId ?? -1, alignment: 'bottom left', anchorRect: { x: r.left, y: r.top, width: r.width, height: r.height } });
       break;
     }
@@ -316,15 +319,18 @@ function renderAddr() {
 let pinKey = null;
 function renderExtensions() {
   $('#extBtn').hidden = false;
-  const pins = st.settings.pinnedExtensions || [];
+  const enabled = new Set((st.extensions || []).filter(e => e.enabled !== false).map(e => e.id));
+  const pins = (st.settings.pinnedExtensions || []).filter(id => enabled.has(id));
   const key = pins.join(',');
-  const root = $('#extList').shadowRoot;
-  if (!root || key === pinKey) return;
+  const list = $('#extList');
+  const root = list?.shadowRoot;
+  if (!root) { if (pins.length) requestAnimationFrame(renderExtensions); return; }
+  if (key === pinKey) return;
   pinKey = key;
   let style = root.querySelector('#auraPins');
   if (!style) { style = document.createElement('style'); style.id = 'auraPins'; root.appendChild(style); }
   const sel = pins.map(id => `.action[id="${id.replace(/[^a-p]/g, '')}"]`).join(', ');
-  style.textContent = `.action { display: none !important; } ${sel}${pins.length ? ' { display: block !important; }' : ''}`;
+  style.textContent = `.action { display: none !important; } ${sel}${pins.length ? ' { display: inline-flex !important; }' : ''}`;
 }
 // Adaptive glass: two blurred layers crossfade as the page changes.
 let ambientFlip = 0;

@@ -72,7 +72,7 @@ const DEFAULTS = {
     clearHistoryOnExit: false, clearCookiesOnExit: false,
     permDefault: { notifications: 'ask', geolocation: 'ask', media: 'ask', 'clipboard-read': 'ask', 'display-capture': 'ask' },
     // performance
-    throttleBackground: true, smoothScrolling: true, adaptiveGlass: true, pinnedExtensions: [],
+    throttleBackground: true, smoothScrolling: true, adaptiveGlass: true, pinnedExtensions: [], disabledExtensions: {},
     onboarded: false, shortcuts: {},
   },
   stats: { blocked: 0, since: Date.now() },
@@ -214,7 +214,7 @@ function snapshot() {
     bookmarks: S.bookmarks, split, focusedSplit, fullscreenTabId, peek: peek && { url: peek.url, title: peek.title },
     downloads: downloads.map(d => ({ ...d, item: undefined })), blockedTotal: blockedTotals.session, stats: S.stats,
     canClose: closedStack.length > 0, maximized: win?.isMaximized(), dark: nativeTheme.shouldUseDarkColors,
-    extensions: browseSession ? browseSession.extensions.getAllExtensions().map(e => ({ id: e.id, name: e.name, version: e.version })) : [],
+    extensions: allExtensionsList(),
     shortcutDefs: SHORTCUTS.map(({ id, group, label, def }) => ({ id, group, label, def })),
     platform: process.platform, versions: { chrome: process.versions.chrome, electron: process.versions.electron, app: app.getVersion() },
   };
@@ -1660,6 +1660,49 @@ function toggleSiteAdblock() {
   push();
 }
 
+const PERM_LABELS = {
+  tabs: 'Tabs', activeTab: 'Active tab', storage: 'Storage', cookies: 'Cookies', history: 'History',
+  bookmarks: 'Bookmarks', downloads: 'Downloads', clipboardRead: 'Read clipboard', clipboardWrite: 'Write clipboard',
+  notifications: 'Notifications', webRequest: 'Network requests', declarativeNetRequest: 'Block requests',
+  scripting: 'Run scripts', contextMenus: 'Context menus', alarms: 'Background timers',
+};
+function formatExtPerms(manifest) {
+  const out = [];
+  const hosts = [...(manifest?.host_permissions || []), ...(manifest?.permissions || []).filter(p => /:\/\/|<all_urls>/.test(p))];
+  if (hosts.some(h => h === '<all_urls>' || /^\*:\/\/\*\/\*?$/.test(h) || /^https?:\/\/\*\/\*/.test(h))) out.push('All websites');
+  else if (hosts.length) out.push(`${hosts.length} site${hosts.length === 1 ? '' : 's'}`);
+  for (const p of (manifest?.permissions || [])) {
+    if (PERM_LABELS[p] && !out.includes(PERM_LABELS[p])) out.push(PERM_LABELS[p]);
+  }
+  return out.slice(0, 5);
+}
+function extensionMeta(e) {
+  const m = e.manifest || {};
+  return {
+    id: e.id, name: e.name, version: e.version || m.version || '',
+    description: String(m.description || '').replace(/\s+/g, ' ').trim().slice(0, 160),
+    optionsPage: m.options_ui?.page || m.options_page || '',
+    permissions: formatExtPerms(m),
+    path: e.path || '',
+  };
+}
+function allExtensionsList() {
+  const pins = S.settings.pinnedExtensions || [];
+  const disabled = S.settings.disabledExtensions || {};
+  const map = new Map();
+  if (browseSession) {
+    for (const e of browseSession.extensions.getAllExtensions()) {
+      const meta = extensionMeta(e);
+      map.set(e.id, { ...meta, enabled: true, pinned: pins.includes(e.id), icon: `crx://extension-icon/${e.id}/48/2` });
+    }
+  }
+  for (const [id, d] of Object.entries(disabled)) {
+    if (map.has(id)) continue;
+    map.set(id, { ...d, id, enabled: false, pinned: pins.includes(id), icon: '' });
+  }
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 async function setupExtensions() {
   try {
     const { ElectronChromeExtensions } = require('electron-chrome-extensions');
@@ -1687,6 +1730,17 @@ async function setupExtensions() {
     const { installChromeWebStore } = require('electron-chrome-web-store');
     await installChromeWebStore({ session: browseSession, autoUpdate: true });
   } catch (e) { console.error('web store failed', e); }
+  // Keep extensions the user turned off disabled across restarts.
+  const disabled = S.settings.disabledExtensions || {};
+  for (const id of Object.keys(disabled)) {
+    const loaded = browseSession.extensions.getExtension(id);
+    if (loaded) {
+      disabled[id] = extensionMeta(loaded);
+      try { browseSession.extensions.removeExtension(id); } catch {}
+    }
+  }
+  browseSession.extensions.on('extension-loaded', () => push());
+  browseSession.extensions.on('extension-unloaded', () => push());
   push();
 }
 
@@ -1977,7 +2031,45 @@ const commands = {
     const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'], title: 'Choose a folder in OneDrive, Dropbox or iCloud Drive' });
     if (!r.canceled) setSetting('syncFolder', r.filePaths[0]);
   },
-  removeExtension: async id => { try { const { uninstallExtension } = require('electron-chrome-web-store'); await uninstallExtension(id, { session: browseSession }); } catch { browseSession.extensions.removeExtension(id); } push(); },
+  pinExtension: id => {
+    const pins = S.settings.pinnedExtensions || [];
+    S.settings.pinnedExtensions = pins.includes(id) ? pins.filter(x => x !== id) : [...pins, id];
+    push();
+  },
+  toggleExtension: async id => {
+    S.settings.disabledExtensions = S.settings.disabledExtensions || {};
+    const loaded = browseSession.extensions.getExtension(id);
+    if (loaded) {
+      S.settings.disabledExtensions[id] = extensionMeta(loaded);
+      try { browseSession.extensions.removeExtension(id); } catch {}
+      toast(`${loaded.name} turned off`);
+    } else {
+      const saved = S.settings.disabledExtensions[id];
+      if (!saved?.path || !fs.existsSync(saved.path)) {
+        delete S.settings.disabledExtensions[id];
+        toast('Extension files are no longer on disk');
+      } else {
+        try {
+          await browseSession.extensions.loadExtension(saved.path, { allowFileAccess: true });
+          delete S.settings.disabledExtensions[id];
+          toast(`${saved.name} turned on`);
+        } catch (e) { toast('Could not enable: ' + e.message); }
+      }
+    }
+    push();
+  },
+  openExtensionOptions: id => {
+    const ext = allExtensionsList().find(x => x.id === id);
+    if (ext?.enabled && ext.optionsPage) createTab({ url: `chrome-extension://${id}/${ext.optionsPage}` });
+  },
+  openExtensionStore: id => createTab({ url: `https://chromewebstore.google.com/detail/${id}` }),
+  removeExtension: async id => {
+    if (S.settings.disabledExtensions?.[id]) delete S.settings.disabledExtensions[id];
+    S.settings.pinnedExtensions = (S.settings.pinnedExtensions || []).filter(x => x !== id);
+    try { const { uninstallExtension } = require('electron-chrome-web-store'); await uninstallExtension(id, { session: browseSession }); }
+    catch { try { browseSession.extensions.removeExtension(id); } catch {} }
+    push();
+  },
   loadUnpacked: async () => {
     const r = await dialog.showOpenDialog(win, { properties: ['openDirectory'], title: 'Choose an unpacked extension folder' });
     if (r.canceled) return;

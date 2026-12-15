@@ -245,12 +245,39 @@ async function settingsBody(section) {
         + group(`<div class="row"><div class="swatches">${SPACE_SWATCHES.map(([c, n]) => `<button data-sa="spaceColor" data-arg="${c}" class="${space.color === c ? 'on' : ''}" style="background:${c}" title="${n}"></button>`).join('')}</div></div>`, `Colour of “${space.name}”`)
         + group(`<div class="row"><div class="swatches big">${walls.map(([k, g]) => `<button data-sa="wall" data-arg="${k}" class="${cur.type === 'gradient' && cur.value === k ? 'on' : ''}" style="background:${g}" title="${k}"></button>`).join('')}</div><button class="link" data-sa="wallPick">Picture…</button></div>`, 'New tab wallpaper');
     }
-    case 'extensions':
-      return group(st.extensions.length
-        ? st.extensions.map(x => row(x.name, btn('Remove', 'removeExt', x.id), `Version ${x.version}`, `<span class="lead">${icon('puzzle')}</span>`)).join('')
-        : row('No extensions yet', '', 'Try uBlock Origin Lite, Bitwarden or Dark Reader'), 'Installed')
+    case 'extensions': {
+      const exts = st.extensions || [];
+      const extRow = x => {
+        const ic = x.icon ? `<img class="ext-ic" src="${esc(x.icon)}" alt="" onerror="this.style.display='none'">` : '';
+        const perms = (x.permissions || []).length
+          ? `<div class="ext-perms">${x.permissions.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : '';
+        return `<div class="row ext-card${x.enabled ? '' : ' off'}">
+          <div class="ext-top">
+            <span class="ext-ico">${ic}${icon('puzzle')}</span>
+            <div class="rt">
+              <div class="ext-name">${esc(x.name)} <span class="ext-ver">v${esc(x.version || '?')}</span>${x.enabled ? '' : '<span class="ext-off">Off</span>'}</div>
+              ${x.description ? `<small>${esc(x.description)}</small>` : ''}
+            </div>
+            <div class="ext-ctrl">
+              <button class="ib xs ext-pin${x.pinned && x.enabled ? ' on' : ''}" data-sa="pinExt" data-arg="${esc(x.id)}" title="${x.pinned ? 'Unpin from toolbar' : 'Pin to toolbar'}" ${x.enabled ? '' : 'disabled'}>${icon('pin')}</button>
+              <button class="switch ${x.enabled ? 'on' : ''}" data-sa="toggleExt" data-arg="${esc(x.id)}" role="switch" aria-checked="${x.enabled ? 'true' : 'false'}" title="${x.enabled ? 'Turn off' : 'Turn on'}"></button>
+            </div>
+          </div>
+          ${perms}
+          <div class="ext-actions">
+            ${x.enabled && x.optionsPage ? `<button class="link" data-sa="optionsExt" data-arg="${esc(x.id)}">Options</button>` : ''}
+            <button class="link" data-sa="storeExt" data-arg="${esc(x.id)}">Web Store</button>
+            <span class="grow"></span>
+            <button class="link danger" data-sa="removeExt" data-arg="${esc(x.id)}">Remove</button>
+          </div>
+        </div>`;
+      };
+      return group(exts.length
+        ? exts.map(extRow).join('')
+        : row('No extensions yet', '', 'Try uBlock Origin Lite, Bitwarden or Dark Reader'), exts.length ? `Installed (${exts.length})` : 'Installed')
         + group(row('Chrome Web Store', btn('Open', 'webStore'), 'Click “Add to Chrome” on any extension')
-          + row('Load unpacked', btn('Choose…', 'loadUnpacked'), 'For developers'), '', 'Extensions can see the pages you visit. Only add ones you trust.');
+          + row('Load unpacked', btn('Choose…', 'loadUnpacked'), 'For developers'), '', 'Pin extensions to keep them in the top bar, or toggle them off without removing them.');
+    }
     case 'sync': {
       const seg = a => `<div class="seg">${[['chrome', 'Chrome'], ['edge', 'Edge'], ['brave', 'Brave'], ['vivaldi', 'Vivaldi'], ['opera', 'Opera']].map(([k, v]) => `<button data-sa="${a}" data-arg="${k}">${v}</button>`).join('')}</div>`;
       return group(row('Bookmarks', seg('import'))
@@ -357,7 +384,11 @@ $('#page').addEventListener('click', async e => {
     spaceColor: () => cmd('updateSpace', st.activeSpaceId, { color: arg }),
     webStore: () => closePage() || cmd('newTab', 'https://chromewebstore.google.com/'),
     loadUnpacked: () => cmd('loadUnpacked'),
-    removeExt: async () => { if (await ask('Remove this extension?', 'Remove', true)) await cmd('removeExtension', arg); },
+    pinExt: () => cmd('pinExtension', arg),
+    toggleExt: async () => { await cmd('toggleExtension', arg); refresh(); },
+    optionsExt: () => { closePage(); cmd('openExtensionOptions', arg); },
+    storeExt: () => { closePage(); cmd('openExtensionStore', arg); },
+    removeExt: async () => { if (await ask('Remove this extension?', 'Remove', true)) { await cmd('removeExtension', arg); refresh(); } },
     import: async () => { const n = await cmd('importBookmarks', arg); toast(n ? `Imported ${n} bookmarks` : 'Nothing found to import'); },
     importHistory: async () => { b.disabled = true; const n = await cmd('importHistory', arg); b.disabled = false; toast(n ? `Imported ${n.toLocaleString()} history entries` : 'No new history found. If that browser is open, close it and try again.'); },
     importTabs: async () => { const n = await cmd('importOpenTabs', arg); toast(n ? `Added ${n} tabs. They load when you click them.` : 'No open tabs found. If that browser is open, close it and try again.'); },
