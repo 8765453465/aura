@@ -2369,7 +2369,8 @@ app.whenReady().then(async () => {
 
   createWindow();
   nativeTheme.on('updated', () => { applyTitleBar(); push(); });
-  await Promise.all([setupExtensions(), setupAdblock()]);
+  await setupExtensions();
+  setupAdblock();
   H.onReady?.();
 
   setInterval(() => { sweep(); }, 30000);
