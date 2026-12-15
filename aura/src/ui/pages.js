@@ -203,7 +203,15 @@ async function settingsBody(section) {
       const awake = mem.filter(m => !m.sleeping);
       const total = awake.reduce((a, m) => a + m.mem, 0);
       const res = await cmd('resources') || {};
-      return `<div class="hero">${icon('zap')}<div><b>${(res.mem || 0).toLocaleString()} MB</b> used by Aura<small>${res.cpu ?? 0}% CPU · ${res.processes || 0} processes${res.gaming ? ' · Game mode on' : ''}</small></div></div>` + group(
+      clearInterval(window.__auraPerfTimer);
+      window.__auraPerfTimer = setInterval(async () => {
+        const memEl = $('#perfMem'), subEl = $('#perfSub');
+        if (!memEl || !subEl) { clearInterval(window.__auraPerfTimer); return; }
+        const r = await cmd('resources') || {};
+        memEl.textContent = `${(r.mem || 0).toLocaleString()} MB`;
+        subEl.textContent = `${r.cpu ?? 0}% CPU · ${r.processes || 0} processes${r.gaming ? ' · Game mode on' : ''}`;
+      }, 2000);
+      return `<div class="hero">${icon('zap')}<div><b id="perfMem">${(res.mem || 0).toLocaleString()} MB</b> used by Aura<small id="perfSub">${res.cpu ?? 0}% CPU · ${res.processes || 0} processes${res.gaming ? ' · Game mode on' : ''}</small></div></div>` + group(
         row('Put inactive tabs to sleep', select('sleepAfterMin', s.sleepAfterMin, [[5, 'After 5 minutes'], [10, 'After 10 minutes'], [20, 'After 20 minutes'], [60, 'After 1 hour'], [240, 'After 4 hours'], [0, 'Never']]), 'Sleeping tabs use no memory')
         + row('Close tabs left alone', select('archiveAfterHours', s.archiveAfterHours, [[0, 'Never'], [12, 'After 12 hours'], [24, 'After a day'], [168, 'After a week']]), 'Pinned tabs and folders are kept')
         + row('Slow down background tabs', sw('throttleBackground', s.throttleBackground), 'Hidden tabs run timers less often to save CPU. Tabs you can’t see draw no frames at all')

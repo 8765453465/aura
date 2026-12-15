@@ -5,6 +5,7 @@
 const { app, ipcMain, safeStorage, dialog, shell, net, WebContentsView, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const crypto = require('crypto');
 const { spawn, execFile } = require('child_process');
 
@@ -474,8 +475,10 @@ class W {
   };
   commands.resources = () => {
     const m = app.getAppMetrics();
-    const mem = Math.round(m.reduce((a, x) => a + (x.memory?.workingSetSize || 0), 0) / 1024);
-    const cpu = m.reduce((a, x) => a + (x.cpu?.percentCPUUsage || 0), 0);
+    const cores = Math.max(1, os.cpus().length);
+    // privateBytes matches Windows Task Manager (avoids double-counting shared DLLs across every process).
+    const mem = Math.round(m.reduce((a, x) => a + (x.memory?.privateBytes || x.memory?.workingSetSize || 0), 0) / 1024);
+    const cpu = m.reduce((a, x) => a + (x.cpu?.percentCPUUsage || 0), 0) / cores;
     return { mem, cpu: Math.round(cpu * 10) / 10, processes: m.length, gaming };
   };
   hooks.resourceLine = () => { const r = commands.resources(); return `Aura is using ${r.mem.toLocaleString()} MB · ${r.cpu}% CPU${gaming ? ' · Game mode' : ''}`; };

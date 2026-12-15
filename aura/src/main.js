@@ -112,12 +112,15 @@ app.commandLine.appendSwitch('disable-breakpad');
 app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('disable-background-networking');
 app.commandLine.appendSwitch('force-webrtc-ip-handling-policy', 'default_public_interface_only');
-const features = ['TouchpadOverscrollHistoryNavigation', 'BackForwardCache', 'WindowsScrollingPersonality', 'PercentBasedScrolling'];
+const features = ['TouchpadOverscrollHistoryNavigation', 'WindowsScrollingPersonality', 'PercentBasedScrolling'];
 if (S.settings.darkenPages) features.push('WebContentsForceDark');
 if (S.settings.blockThirdPartyCookies) features.push('ThirdPartyStoragePartitioning');
 app.commandLine.appendSwitch('enable-features', features.join(','));
 if (S.settings.smoothScrolling) app.commandLine.appendSwitch('enable-smooth-scrolling');
-app.commandLine.appendSwitch('disable-features', 'InterestFeedContentSuggestions,MediaRouter,OptimizationHints,PrivacySandboxSettings4,Translate,SpareRendererForSitePerProcess,AutofillServerCommunication,CertificateTransparencyComponentUpdater');
+app.commandLine.appendSwitch('disable-features', 'BackForwardCache,InterestFeedContentSuggestions,MediaRouter,OptimizationHints,PrivacySandboxSettings4,Translate,SpareRendererForSitePerProcess,AutofillServerCommunication,CertificateTransparencyComponentUpdater,HeavyAdPrivacyMitigations,GlobalMediaControls,AutofillEnableAccountWalletStorage');
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=192 --optimize-for-size');
+app.commandLine.appendSwitch('renderer-process-limit', '6');
+app.commandLine.appendSwitch('disk-cache-size', String(50 * 1024 * 1024));
 if (!S.settings.hardwareAcceleration) app.disableHardwareAcceleration();
 
 const CHROME_MAJOR = process.versions.chrome.split('.')[0];
@@ -1048,10 +1051,11 @@ function tabMenu(id) {
 // ───────────────────────── styled menu layer ─────────────────────────
 // Native Windows menus can't be styled, and Aura's own UI sits beneath the
 // pages, so menus and dropdowns live in a transparent view on top of everything.
-let menuView = null, menuMap = new Map(), menuTarget = null, menuOnClose = null;
+let menuView = null, menuMap = new Map(), menuTarget = null, menuOnClose = null, menuIdleTimer = null;
 function ensureMenuView() {
+  clearTimeout(menuIdleTimer); menuIdleTimer = null;
   if (menuView) return;
-  menuView = new WebContentsView({ webPreferences: { preload: path.join(__dirname, 'preload-menu.js'), sandbox: true, contextIsolation: true, spellcheck: false } });
+  menuView = new WebContentsView({ webPreferences: { preload: path.join(__dirname, 'preload-menu.js'), sandbox: true, contextIsolation: true, spellcheck: false, backgroundThrottling: true } });
   menuView.setBackgroundColor('#00000000');
   menuView.setVisible(false);
   win.contentView.addChildView(menuView);
@@ -1112,6 +1116,13 @@ function hideMenu() {
   menuView.setVisible(false);
   const cb = menuOnClose; menuOnClose = null;
   if (cb) setImmediate(cb);
+  clearTimeout(menuIdleTimer);
+  menuIdleTimer = setTimeout(() => {
+    if (!menuView || menuView.getVisible()) return;
+    try { win?.contentView.removeChildView(menuView); } catch {}
+    try { menuView.webContents.close({ waitForBeforeUnload: false }); } catch {}
+    menuView = null; menuMap.clear(); menuTarget = null;
+  }, 45000);
 }
 ipcMain.on('menu:close', e => { if (e.sender === menuView?.webContents) hideMenu(); });
 ipcMain.on('menu:pick', (e, id, keepOpen) => {
@@ -1706,7 +1717,7 @@ function sweep({ aggressive = false } = {}) {
   }
 }
 function updateMemory() {
-  const byPid = new Map(app.getAppMetrics().map(m => [m.pid, m.memory?.workingSetSize || 0]));
+  const byPid = new Map(app.getAppMetrics().map(m => [m.pid, m.memory?.privateBytes || m.memory?.workingSetSize || 0]));
   for (const r of rt.values()) {
     if (!r.view) continue;
     try { r.mem = Math.round((byPid.get(r.view.webContents.getOSProcessId()) || 0) / 1024); } catch {}
