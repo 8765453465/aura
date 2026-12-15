@@ -119,7 +119,7 @@ if (S.settings.blockThirdPartyCookies) features.push('ThirdPartyStoragePartition
 app.commandLine.appendSwitch('enable-features', features.join(','));
 if (S.settings.smoothScrolling) app.commandLine.appendSwitch('enable-smooth-scrolling');
 app.commandLine.appendSwitch('disable-features', 'BackForwardCache,InterestFeedContentSuggestions,MediaRouter,OptimizationHints,PrivacySandboxSettings4,Translate,SpareRendererForSitePerProcess,AutofillServerCommunication,CertificateTransparencyComponentUpdater,HeavyAdPrivacyMitigations,GlobalMediaControls,AutofillEnableAccountWalletStorage');
-app.commandLine.appendSwitch('disk-cache-size', String(50 * 1024 * 1024));
+app.commandLine.appendSwitch('disk-cache-size', String(256 * 1024 * 1024));
 if (!S.settings.hardwareAcceleration) app.disableHardwareAcceleration();
 
 const CHROME_MAJOR = process.versions.chrome.split('.')[0];
@@ -1534,6 +1534,15 @@ function armStallWatchdog(id, wc) {
 }
 
 const AUTH_EXEMPT_HOST = /(^|\.)(accounts\.google\.com|accounts\.youtube\.com|apis\.google\.com|gstatic\.com|login\.microsoftonline\.com|login\.live\.com|appleid\.apple\.com)$/i;
+// First-party media CDNs whose eTLD+1 differs from the site (e.g. YouTube -> googlevideo.com, Twitch -> ttvnw.net).
+// Stripping cookies or referrers on these causes buffering stalls and YouTube SABR stream resets back to 0:00.
+const MEDIA_CDN_PAIRS = [
+  [/^(www\.|m\.|music\.)?youtube\.com$|^youtu\.be$/i, /(^|\.)(googlevideo\.com|ytimg\.com|ggpht\.com|youtube-nocookie\.com|jnn-pa\.googleapis\.com)$/i],
+  [/(^|\.)twitch\.tv$/i, /(^|\.)(ttvnw\.net|jtvnw\.net)$/i],
+];
+function isFirstPartyMediaCdn(topHost, reqHost) {
+  return MEDIA_CDN_PAIRS.some(([topRe, cdnRe]) => topRe.test(topHost) && cdnRe.test(reqHost));
+}
 function hardenSession(sess) {
   sess.setUserAgent(UA);
   sess.setSpellCheckerEnabled(false);
@@ -1549,7 +1558,7 @@ function hardenSession(sess) {
       top = tid ? (S.tabs[tid]?.url || '') : '';
       if (!top && details.webContentsId) { try { top = WebContents.fromId(details.webContentsId)?.getURL() || ''; } catch {} }
       const topHost = hostOf(top);
-      const isAuthFlow = AUTH_EXEMPT_HOST.test(reqHost) || AUTH_EXEMPT_HOST.test(topHost);
+      const isAuthFlow = AUTH_EXEMPT_HOST.test(reqHost) || AUTH_EXEMPT_HOST.test(topHost) || isFirstPartyMediaCdn(topHost, reqHost);
 
       if (h['User-Agent'] && /Electron\//i.test(h['User-Agent'])) h['User-Agent'] = UA;
       if (h['sec-ch-ua'] || h['Sec-CH-UA']) {
