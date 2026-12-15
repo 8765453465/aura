@@ -1,6 +1,6 @@
 // Aura — a calm, private browser for Windows, built on Chromium (via Electron).
 const {
-  app, BaseWindow, WebContentsView, session, ipcMain, Menu, nativeTheme,
+  app, BaseWindow, WebContentsView, session, ipcMain, Menu, nativeTheme, nativeImage,
   dialog, shell, clipboard, webContents: WebContents, net, screen, Notification,
 } = require('electron');
 const path = require('path');
@@ -1852,6 +1852,53 @@ function extensionMeta(e) {
     path: e.path || '',
   };
 }
+const extIconCache = new Map();
+function extIconDataUrl(extPath, manifest) {
+  if (!extPath) return '';
+  if (extIconCache.has(extPath)) return extIconCache.get(extPath);
+  let url = '';
+  try {
+    let m = manifest;
+    if (!m) {
+      const mp = path.join(extPath, 'manifest.json');
+      if (fs.existsSync(mp)) m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+    }
+    let rel = '';
+    for (const src of [m?.icons, m?.action?.default_icon, m?.browser_action?.default_icon]) {
+      if (!src) continue;
+      if (typeof src === 'string') { rel = src; break; }
+      if (typeof src === 'object') {
+        for (const sz of ['48', '32', '64', '128', '24', '16']) if (src[sz]) { rel = src[sz]; break; }
+        if (!rel) {
+          const vals = Object.values(src).filter(v => typeof v === 'string');
+          if (vals.length) rel = vals[vals.length - 1];
+        }
+        if (rel) break;
+      }
+    }
+    if (rel) {
+      const full = path.resolve(extPath, rel.replace(/^[/\\]+/, ''));
+      if (full.startsWith(path.resolve(extPath)) && fs.existsSync(full)) {
+        const ext = path.extname(full).toLowerCase();
+        if (ext === '.svg') {
+          url = 'data:image/svg+xml;base64,' + fs.readFileSync(full).toString('base64');
+        } else {
+          const img = nativeImage.createFromPath(full);
+          if (!img.isEmpty()) {
+            const sz = img.getSize();
+            const out = (sz.width > 48 || sz.height > 48) ? img.resize({ width: 48, height: 48, quality: 'good' }) : img;
+            url = out.toDataURL();
+          } else {
+            const mime = ext === '.webp' ? 'image/webp' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.ico' ? 'image/x-icon' : 'image/png';
+            url = `data:${mime};base64,` + fs.readFileSync(full).toString('base64');
+          }
+        }
+      }
+    }
+  } catch {}
+  extIconCache.set(extPath, url);
+  return url;
+}
 function allExtensionsList() {
   const pins = S.settings.pinnedExtensions || [];
   const disabled = S.settings.disabledExtensions || {};
@@ -1859,12 +1906,12 @@ function allExtensionsList() {
   if (browseSession) {
     for (const e of browseSession.extensions.getAllExtensions()) {
       const meta = extensionMeta(e);
-      map.set(e.id, { ...meta, enabled: true, pinned: pins.includes(e.id), icon: `crx://extension-icon/${e.id}/48/2` });
+      map.set(e.id, { ...meta, enabled: true, pinned: pins.includes(e.id), icon: extIconDataUrl(e.path, e.manifest) || `crx://extension-icon/${e.id}/48/2` });
     }
   }
   for (const [id, d] of Object.entries(disabled)) {
     if (map.has(id)) continue;
-    map.set(id, { ...d, id, enabled: false, pinned: pins.includes(id), icon: '' });
+    map.set(id, { ...d, id, enabled: false, pinned: pins.includes(id), icon: extIconDataUrl(d.path) || '' });
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -1889,6 +1936,7 @@ async function setupExtensions() {
       assignTabDetails: (details, wc) => { const id = tabOfWc(wc); if (id) details.discarded = !rt.get(id)?.view; },
     });
     ElectronChromeExtensions.handleCRXProtocol(session.defaultSession);
+    try { ElectronChromeExtensions.handleCRXProtocol(browseSession); } catch {}
     extensions.on('browser-action-popup-created', () => {});
     if (process.env.AURA_DEBUG && process.env.AURA_EXT) browseSession.extensions.loadExtension(process.env.AURA_EXT).catch(e => console.error('dev ext', e.message));
   } catch (e) { console.error('extensions failed', e); }
@@ -2108,7 +2156,7 @@ const commands = {
       { header: true, label: 'Extensions' },
       ...(exts.length ? [{ info: true, label: 'Full access', sub: 'These extensions can see and change information on sites you visit.' }] : [{ info: true, label: 'No extensions yet', sub: 'Add them from the Chrome Web Store. They work just like in Chrome.' }]),
       ...exts.map(e => ({
-        ext: true, img: `crx://extension-icon/${e.id}/32/2`, label: e.name, pinned: pins.includes(e.id),
+        ext: true, img: extIconDataUrl(e.path, e.manifest) || `crx://extension-icon/${e.id}/32/2`, label: e.name, pinned: pins.includes(e.id),
         click: () => setTimeout(() => ui('extActivate', { id: e.id }), 180), pinClick: () => togglePin(e.id),
         submenu: [
           { label: pins.includes(e.id) ? 'Unpin from Toolbar' : 'Pin to Toolbar', click: () => togglePin(e.id) },
