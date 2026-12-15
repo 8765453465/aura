@@ -94,9 +94,10 @@ module.exports = function features(api) {
   ipcMain.on('aura:pipButton', e => { e.returnValue = S.settings.pipButton !== false; });
   ipcMain.on('aura:pip', (e, on) => { const r = rt.get(api.tabOfWc(e.sender)); if (r) { r.pip = !!on; if (!on) r.autoPip = false; } });
 
+  const FP_AUTH_EXEMPT = /(^|\.)(accounts\.google\.com|accounts\.youtube\.com|login\.microsoftonline\.com|login\.live\.com|appleid\.apple\.com)$/i;
   ipcMain.on('aura:fp', (e, host) => {
     const s = S.settings;
-    if (!s.fingerprint || s.fpAllow.includes(host)) { e.returnValue = 0; return; }
+    if (!s.fingerprint || !host || FP_AUTH_EXEMPT.test(host) || s.fpAllow.includes(host)) { e.returnValue = 0; return; }
     e.returnValue = crypto.createHmac('sha256', runKey).update(siteOf(host) || 'x').digest().readUInt32LE(0) || 1;
   });
 

@@ -107,6 +107,7 @@ store.serialize = () => {
 app.commandLine.appendSwitch('no-pings');
 // Middle-click autoscroll, as in Chrome and Edge on Windows (Electron leaves it off).
 app.commandLine.appendSwitch('enable-blink-features', 'MiddleClickAutoscroll');
+app.commandLine.appendSwitch('disable-blink-features', 'AutomationControlled');
 app.commandLine.appendSwitch('disable-domain-reliability');
 app.commandLine.appendSwitch('disable-breakpad');
 app.commandLine.appendSwitch('disable-component-update');
@@ -1532,6 +1533,7 @@ function armStallWatchdog(id, wc) {
   }, 6000);
 }
 
+const AUTH_EXEMPT_HOST = /(^|\.)(accounts\.google\.com|accounts\.youtube\.com|apis\.google\.com|gstatic\.com|login\.microsoftonline\.com|login\.live\.com|appleid\.apple\.com)$/i;
 function hardenSession(sess) {
   sess.setUserAgent(UA);
   sess.setSpellCheckerEnabled(false);
@@ -1541,18 +1543,35 @@ function hardenSession(sess) {
     }
     const h = details.requestHeaders || {};
     try {
-      if (S.settings.gpc) h['Sec-GPC'] = '1';
-      if (S.settings.dnt) h.DNT = '1';
-      if (S.settings.trimReferrer && h.Referer) {
-        try { const r = new URL(h.Referer); if (siteOf(r.hostname) !== siteOf(hostOf(details.url))) h.Referer = r.origin + '/'; } catch { delete h.Referer; }
+      const reqHost = hostOf(details.url);
+      let top = '';
+      const tid = wcToTab.get(details.webContentsId);
+      top = tid ? (S.tabs[tid]?.url || '') : '';
+      if (!top && details.webContentsId) { try { top = WebContents.fromId(details.webContentsId)?.getURL() || ''; } catch {} }
+      const topHost = hostOf(top);
+      const isAuthFlow = AUTH_EXEMPT_HOST.test(reqHost) || AUTH_EXEMPT_HOST.test(topHost);
+
+      if (h['User-Agent'] && /Electron\//i.test(h['User-Agent'])) h['User-Agent'] = UA;
+      if (h['sec-ch-ua'] || h['Sec-CH-UA']) {
+        const chKey = h['sec-ch-ua'] ? 'sec-ch-ua' : 'Sec-CH-UA';
+        h[chKey] = `"Google Chrome";v="${CHROME_MAJOR}", "Chromium";v="${CHROME_MAJOR}", "Not_A Brand";v="24"`;
       }
-      if (S.settings.blockThirdPartyCookies && details.resourceType !== 'mainFrame' && h.Cookie) {
-        let top = '';
-        const tid = wcToTab.get(details.webContentsId);
-        top = tid ? (S.tabs[tid]?.url || '') : '';
-        if (!top) { try { top = WebContents.fromId(details.webContentsId)?.getURL() || ''; } catch {} }
-        const a = siteOf(hostOf(top)), b = siteOf(hostOf(details.url));
-        if (a && b && a !== b) delete h.Cookie;
+      if (h['sec-ch-ua-full-version-list'] || h['Sec-CH-UA-Full-Version-List']) {
+        const k = h['sec-ch-ua-full-version-list'] ? 'sec-ch-ua-full-version-list' : 'Sec-CH-UA-Full-Version-List';
+        const fullV = process.versions.chrome || `${CHROME_MAJOR}.0.0.0`;
+        h[k] = `"Google Chrome";v="${fullV}", "Chromium";v="${fullV}", "Not_A Brand";v="24.0.0.0"`;
+      }
+
+      if (!isAuthFlow) {
+        if (S.settings.gpc) h['Sec-GPC'] = '1';
+        if (S.settings.dnt) h.DNT = '1';
+        if (S.settings.trimReferrer && h.Referer) {
+          try { const r = new URL(h.Referer); if (siteOf(r.hostname) !== siteOf(reqHost)) h.Referer = r.origin + '/'; } catch { delete h.Referer; }
+        }
+        if (S.settings.blockThirdPartyCookies && details.resourceType !== 'mainFrame' && h.Cookie) {
+          const a = siteOf(topHost), b = siteOf(reqHost);
+          if (a && b && a !== b) delete h.Cookie;
+        }
       }
     } catch {}
     cb({ requestHeaders: h });
@@ -1800,7 +1819,8 @@ async function setupAdblock() {
       lazyPush();
     });
     setImmediate(() => H.applyCustomFilters?.());
-    if (S.settings.adblockAllow.length) blocker.updateFromDiff({ added: S.settings.adblockAllow.map(h => `@@||${h}^$document`) });
+    const authAllow = ['@@||accounts.google.com^$document', '@@||accounts.youtube.com^$document'];
+    blocker.updateFromDiff({ added: [...authAllow, ...S.settings.adblockAllow.map(h => `@@||${h}^$document`)] });
     applyAdblock();
     // Refresh the lists in the background once a day.
     try { if (Date.now() - fs.statSync(cache).mtimeMs > 86400000) fs.unlinkSync(cache); } catch {}
