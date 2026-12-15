@@ -387,12 +387,23 @@ function renderBookmarksBar() {
 const GREETING = () => { const h = new Date().getHours(); return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 let startKey = '', startData = null, clockTimer = null;
 const hueOf = h => { let x = 0; for (const c of h) x = (x * 31 + c.charCodeAt(0)) % 360; return x; };
-function startTile(url, title, favUrl) {
+const AUTH_HOST = /^(accounts|login|signin|auth|sso|oauth|id)\./i;
+function iconSrcOf(url, favUrl) {
+  if (favUrl) return favUrl;
   const h = hostOf(url).replace(/^www\./, '');
-  const name = title && title.length < 24 ? title : h.split('.').slice(-2, -1)[0] || h;
+  return h ? `https://icons.duckduckgo.com/ip3/${encodeURIComponent(h)}.ico` : '';
+}
+function startTile(url, title, favUrl, isFav = false) {
+  const h = hostOf(url).replace(/^www\./, '');
+  const cleanTitle = String(title || '').replace(/^\(\d+\)\s*/, '').trim();
+  const baseName = h.split('.').length > 2 ? h.split('.').slice(-2).join('.') : h;
+  const name = (isFav && cleanTitle && cleanTitle.length < 20) ? cleanTitle : baseName;
   const letter = (name || h)[0]?.toUpperCase() || '•';
-  const ico = favUrl ? `<img src="${esc(favUrl)}" alt="" data-letter="${esc(letter)}">` : `<b>${esc(letter)}</b>`;
-  return `<button class="tile" data-a="openUrl" data-url="${esc(url)}" title="${esc(title || url)}">
+  const src = iconSrcOf(url, favUrl);
+  let fallback = '';
+  try { fallback = new URL(url).origin + '/favicon.ico'; } catch {}
+  const ico = src ? `<img src="${esc(src)}" alt="" data-fallback="${esc(fallback)}" data-letter="${esc(letter)}" referrerpolicy="no-referrer">` : `<b>${esc(letter)}</b>`;
+  return `<button class="tile${isFav ? ' pinned-fav' : ''}" data-a="openUrl" data-url="${esc(url)}" title="${esc(cleanTitle || url)}">
     <span class="ico" style="--h:${hueOf(h)}">${ico}</span><span class="nm">${esc(name)}</span></button>`;
 }
 function renderClock() {
@@ -450,20 +461,35 @@ function renderStart() {
     wireStartSearch();
     return;
   }
-  const favs = st.bookmarks.slice(0, 16);
+  const favs = s.startFavourites ? st.bookmarks.slice(0, 7) : [];
   const favIcons = startData.favs || [];
-  const top = startData.top.filter(x => !favs.some(b => hostOf(b.url) === hostOf(x.url))).slice(0, 8);
-  // One entry per page (and at most two per site), so a long history stays tidy.
-  const seenUrl = new Set(), perHost = {};
-  const recent = (startData.recent || []).filter(r => {
+  const dial = [];
+  const dialHosts = new Set();
+  favs.forEach((b, i) => {
+    const h = hostOf(b.url).replace(/^www\./, '');
+    if (dialHosts.has(h)) return;
+    dialHosts.add(h);
+    dial.push({ url: b.url, title: b.title, fav: favIcons[i] || '', isFav: true });
+  });
+  if (s.startFrequent) {
+    for (const x of (startData.top || [])) {
+      if (dial.length >= 7) break;
+      const h = hostOf(x.url).replace(/^www\./, '');
+      if (!h || dialHosts.has(h) || AUTH_HOST.test(h)) continue;
+      dialHosts.add(h);
+      dial.push({ url: x.url, title: x.title, fav: x.fav || '', isFav: false });
+    }
+  }
+  // Compact recent strip: at most 3 distinct sites, skipping search & login pages.
+  const seenRecentHost = new Set();
+  const recent = s.startRecent ? (startData.recent || []).filter(r => {
     if (/duckduckgo\.com\/\?|google\.\w+\/search|bing\.com\/search|aurasearch\.itsmello\.cloud\/search/.test(r.url)) return false;
-    const u = r.url.replace(/#.*$/, ''), h = hostOf(r.url);
-    if (seenUrl.has(u) || (perHost[h] = (perHost[h] || 0) + 1) > 2) return false;
-    seenUrl.add(u); return true;
-  }).slice(0, 6);
-  const recentTitle = r => { const t = (r.title || '').trim(); if (t && !/^https?:\/\//.test(t) && t !== r.url) return t;
+    const h = hostOf(r.url).replace(/^www\./, '');
+    if (!h || AUTH_HOST.test(h) || seenRecentHost.has(h)) return false;
+    seenRecentHost.add(h); return true;
+  }).slice(0, 3) : [];
+  const recentTitle = r => { const t = (r.title || '').replace(/^\(\d+\)\s*/, '').trim(); if (t && !/^https?:\/\//.test(t) && t !== r.url) return t;
     try { const u = new URL(r.url), host = u.hostname.replace(/^www\./, ''); const parts = u.pathname.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch { return p; } });
-      // A readable last part ("Red_panda", "doc.pdf") makes a fine title; otherwise show the short address.
       const last = (parts[parts.length - 1] || '').replace(/[_-]+/g, ' ').trim();
       if (/[a-z]{3}/i.test(last) && !/^(watch|index|view|item|comments|app|page|post|p|search|results)(\.\w+)?$/i.test(last)) return last;
       return host + (parts.length ? '/' + parts.slice(0, 2).join('/') : ''); } catch { return r.url; } };
@@ -471,16 +497,29 @@ function renderStart() {
   el.innerHTML = `${wallHTML}<div class="start-inner ${fresh ? 'fresh' : ''}">
     ${s.startClock ? `<div class="clock" id="startClock"><div class="time"></div><div class="date"></div></div>` : `<div class="clock small"><div class="date">${GREETING()}</div></div>`}
     ${search}
-    ${favs.length && s.startFavourites ? `<section><h2>Favourites</h2><div class="tiles">${favs.map((b, i) => startTile(b.url, b.title, favIcons[i])).join('')}</div></section>` : ''}
-    ${top.length && s.startFrequent ? `<section><h2>Frequently Visited</h2><div class="tiles">${top.map(x => startTile(x.url, x.title, x.fav)).join('')}</div></section>` : ''}
-    ${recent.length && s.startRecent ? `<section><h2>Recently Visited</h2><div class="recent ${recent.length % 2 ? 'odd' : ''}">${recent.map(r => `<button class="rcard" data-a="openUrl" data-url="${esc(r.url)}" title="${esc(r.url)}">
-        <span class="rfav">${fav(r.fav || '')}</span><span class="rt"><b>${esc(recentTitle(r))}</b><small>${esc(hostOf(r.url).replace(/^www\./, ''))}</small></span></button>`).join('')}</div></section>` : ''}
+    ${dial.length ? `<div class="speed-dial" aria-label="Speed dial">${dial.map(x => startTile(x.url, x.title, x.fav, x.isFav)).join('')}</div>` : ''}
+    ${recent.length ? `<div class="recent-strip" aria-label="Recently visited">${recent.map(r => {
+      const h = hostOf(r.url).replace(/^www\./, '');
+      const src = iconSrcOf(r.url, r.fav);
+      return `<button class="rchip" data-a="openUrl" data-url="${esc(r.url)}" title="${esc(recentTitle(r))}\n${esc(r.url)}">
+        <img src="${esc(src)}" alt="" referrerpolicy="no-referrer" data-letter="${esc((h[0] || '•').toUpperCase())}">
+        <span class="rt"><b>${esc(recentTitle(r))}</b><small>${esc(h)}</small></span></button>`;
+    }).join('')}</div>` : ''}
     ${s.startReport ? `<button class="privacy-pill" data-a="privacyReport">${icon('shield')}<span><b>${st.blockedTotal.toLocaleString()}</b> blocked today</span><span class="dot"></span><span><b>${(st.stats?.blocked || 0).toLocaleString()}</b> since ${esc(since)}</span><span class="dot"></span><span>Nothing about you leaves this PC</span></button>` : ''}
   </div>
   <button class="ib start-custom" data-a="startMenu" title="Customise start page">${icon('sliders')}</button>`;
   renderClock();
   wireStartSearch();
-  el.querySelectorAll('.tile img').forEach(img => img.onerror = () => { img.replaceWith(Object.assign(document.createElement('b'), { textContent: img.dataset.letter })); });
+  el.querySelectorAll('.tile img, .rchip img').forEach(img => {
+    img.onerror = () => {
+      if (img.dataset.fallback && !img.dataset.triedFallback) {
+        img.dataset.triedFallback = '1';
+        img.src = img.dataset.fallback;
+      } else {
+        img.replaceWith(Object.assign(document.createElement('b'), { textContent: img.dataset.letter || '•' }));
+      }
+    };
+  });
 }
 
 function renderSplit() {
