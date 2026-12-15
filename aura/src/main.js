@@ -1131,7 +1131,7 @@ async function captureBackdrop() {
   const grab = async (wc, b) => {
     if (!wc || !b.width || !b.height) return;
     const img = await wc.capturePage({ x: 0, y: 0, width: b.width, height: b.height });
-    if (!img.isEmpty()) layers.push({ data: img.resize({ width: Math.max(1, Math.round(b.width / 2)) }).toDataURL(), x: b.x, y: b.y, w: b.width, h: b.height });
+    if (!img.isEmpty()) layers.push({ data: 'data:image/jpeg;base64,' + img.resize({ width: Math.max(1, Math.round(b.width / 2)), quality: 'good' }).toJPEG(70).toString('base64'), x: b.x, y: b.y, w: b.width, h: b.height });
   };
   const wb = win.getContentBounds();
   await grab(shellView.webContents, { x: 0, y: 0, width: wb.width, height: wb.height });
@@ -2205,30 +2205,38 @@ const commands = {
       { label: 'New Private Tab', accelerator: 'Ctrl+Shift+N', click: () => createTab({ priv: true }) },
       { label: 'Reopen Closed Tab', accelerator: 'Ctrl+Shift+T', enabled: closedStack.length > 0, click: reopenClosed },
       { type: 'separator' },
-      { label: 'Split View', accelerator: 'Ctrl+Shift+D', click: () => toggleSplit() },
-      { label: 'Reader', accelerator: 'Ctrl+Shift+R', click: () => ui('reader') },
-      { label: 'Find on Page', accelerator: 'Ctrl+F', click: () => ui('find') },
-      { label: 'Capture Page', click: capturePage },
-      { label: 'Translate Page', click: translatePage },
-      { label: 'Float Video', accelerator: 'Ctrl+Shift+P', click: () => commands.floatVideo() },
-      { label: 'Hide Element on Page…', click: () => commands.pickElement() },
-      { label: 'Add to Reading List', accelerator: 'Ctrl+Shift+L', click: () => commands.readingAdd() },
-      { label: 'Add Site as Sidebar Panel', click: () => commands.addPanel() },
-      { type: 'separator' },
-      { label: 'Search Tabs', accelerator: 'Ctrl+Shift+A', click: () => ui('palette', { mode: 'tabs' }) },
-      { label: 'Bookmarks', accelerator: 'Ctrl+Shift+O', click: () => ui('page', { kind: 'bookmarks' }) },
-      { label: 'Reading List', click: () => ui('page', { kind: 'reading' }) },
       { label: 'History', accelerator: 'Ctrl+H', click: () => ui('history') },
       { label: 'Downloads', accelerator: 'Ctrl+J', click: () => ui('downloads') },
-      { label: 'Bookmarks Bar', type: 'checkbox', checked: S.settings.bookmarksBar, accelerator: 'Ctrl+Shift+B', click: () => setSetting('bookmarksBar', !S.settings.bookmarksBar) },
-      { label: 'Tabs on Top', type: 'checkbox', checked: S.settings.tabLayout === 'top', accelerator: 'Ctrl+Shift+S', click: () => setSetting('tabLayout', S.settings.tabLayout === 'side' ? 'top' : 'side') },
-      { label: 'Extensions', click: () => ui('settings', { section: 'extensions' }) },
-      { label: 'Get Extensions…', click: () => createTab({ url: 'https://chromewebstore.google.com/' }) },
+      { label: 'Bookmarks', accelerator: 'Ctrl+Shift+O', click: () => ui('page', { kind: 'bookmarks' }) },
+      { label: 'Reading List', click: () => ui('page', { kind: 'reading' }) },
+      { label: 'Extensions', submenu: [
+        { label: 'Manage Extensions', click: () => ui('settings', { section: 'extensions' }) },
+        { label: 'Get Extensions…', click: () => createTab({ url: 'https://chromewebstore.google.com/' }) },
+      ] },
       { type: 'separator' },
-      { label: 'Zoom In', accelerator: 'Ctrl+=', click: () => zoom(0.5) },
-      { label: 'Zoom Out', accelerator: 'Ctrl+-', click: () => zoom(-0.5) },
-      { label: 'Actual Size', accelerator: 'Ctrl+0', click: () => zoom(0) },
-      { label: 'Web Inspector', accelerator: 'F12', click: () => commands.devtools() },
+      { label: 'Find on Page', accelerator: 'Ctrl+F', click: () => ui('find') },
+      { label: 'Page Tools', submenu: [
+        { label: 'Split View', accelerator: 'Ctrl+Shift+D', click: () => toggleSplit() },
+        { label: 'Reader', accelerator: 'Ctrl+Shift+R', click: () => ui('reader') },
+        { label: 'Capture Page', click: capturePage },
+        { label: 'Translate Page', click: translatePage },
+        { label: 'Float Video', accelerator: 'Ctrl+Shift+P', click: () => commands.floatVideo() },
+        { label: 'Hide Element on Page…', click: () => commands.pickElement() },
+        { type: 'separator' },
+        { label: 'Add to Reading List', accelerator: 'Ctrl+Shift+L', click: () => commands.readingAdd() },
+        { label: 'Add Site as Sidebar Panel', click: () => commands.addPanel() },
+      ] },
+      { label: 'View & Zoom', submenu: [
+        { label: 'Zoom In', accelerator: 'Ctrl+=', click: () => zoom(0.5) },
+        { label: 'Zoom Out', accelerator: 'Ctrl+-', click: () => zoom(-0.5) },
+        { label: 'Actual Size', accelerator: 'Ctrl+0', click: () => zoom(0) },
+        { type: 'separator' },
+        { label: 'Search Tabs', accelerator: 'Ctrl+Shift+A', click: () => ui('palette', { mode: 'tabs' }) },
+        { label: 'Bookmarks Bar', type: 'checkbox', checked: S.settings.bookmarksBar, accelerator: 'Ctrl+Shift+B', click: () => setSetting('bookmarksBar', !S.settings.bookmarksBar) },
+        { label: 'Tabs on Top', type: 'checkbox', checked: S.settings.tabLayout === 'top', accelerator: 'Ctrl+Shift+S', click: () => setSetting('tabLayout', S.settings.tabLayout === 'side' ? 'top' : 'side') },
+        { type: 'separator' },
+        { label: 'Web Inspector', accelerator: 'F12', click: () => commands.devtools() },
+      ] },
       { type: 'separator' },
       { label: 'Settings', accelerator: 'Ctrl+,', click: () => ui('settings') },
     ], { rect, align: 'right' });

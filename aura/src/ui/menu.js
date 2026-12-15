@@ -50,7 +50,6 @@ function build(items, level) {
       return `<div class="item rich ${it.enabled === false ? 'dis' : ''} ${it.danger ? 'danger' : ''}" data-i="${i}"${it.key ? ` data-key="${esc(it.key)}"` : ''}>
         <span class="ico">${svg(it.icon)}</span><span class="two"><span class="lbl">${esc(it.label)}</span>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>${right}</div>`;
     }
-    if (it.info && it.sub) return `<div class="item info note"><span><b>${esc(it.label)}</b>${esc(it.sub)}</span></div>`;
     if (it.info) return `<div class="item info"><span class="lbl">${esc(it.label)}</span></div>`;
     const mark = it.checked ? (it.type === 'radio' ? DOT : CHECK) : '';
     return `<div class="item ${it.enabled === false ? 'dis' : ''} ${it.danger ? 'danger' : ''}" data-i="${i}">
@@ -75,23 +74,27 @@ function applyBackdrop(el) {
 window.menu.onBackdrop(layers => { backdrop = layers; stack.forEach(applyBackdrop); });
 function place(el, x, y, { right = false, flipFrom = null } = {}) {
   document.body.appendChild(el);
-  const W = innerWidth, H = innerHeight, r = el.getBoundingClientRect();
+  const W = innerWidth, H = innerHeight;
+  el.style.maxHeight = Math.max(160, H - 16) + 'px';
+  const r = el.getBoundingClientRect();
   if (right) x -= r.width;
-  if (x + r.width > W - 6) x = flipFrom != null ? flipFrom - r.width : W - r.width - 6;
-  if (y + r.height > H - 6) y = Math.max(6, H - r.height - 6);
-  el.style.left = Math.max(6, x) + 'px';
-  el.style.top = Math.max(6, y) + 'px';
+  if (x + r.width > W - 8) x = flipFrom != null ? flipFrom - r.width : W - r.width - 8;
+  if (y + r.height > H - 8) y = Math.max(8, H - r.height - 8);
+  el.style.left = Math.max(8, x) + 'px';
+  el.style.top = Math.max(8, y) + 'px';
   applyBackdrop(el);
 }
 
 function closeFrom(level) {
   while (stack.length > level) stack.pop().remove();
+  if (level > 0 && stack[level - 1]) stack[level - 1].querySelectorAll('.item.open').forEach(r => r.classList.remove('open'));
 }
 
 function openSub(level, index, rowEl) {
   closeFrom(level + 1);
   const it = stack[level]._items[index];
   if (!it?.submenu || it.enabled === false) return;
+  rowEl?.classList.add('open');
   const r = rowEl.getBoundingClientRect();
   const sub = build(it.submenu, level + 1);
   stack.push(sub);

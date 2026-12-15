@@ -22,15 +22,15 @@ body { font: 13px/1 var(--font); color: var(--fg); -webkit-font-smoothing: antia
 .menu::-webkit-scrollbar { width: 0; }
 /* frosted glass: a blurred snapshot of what's underneath, plus a tint */
 .menu > .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
-.menu > .bg img { position: absolute; filter: blur(32px) saturate(1.7); }
+.menu > .bg img { position: absolute; filter: blur(20px) saturate(1.6); }
 .menu > .bg::after { content: ""; position: absolute; inset: 0; background: var(--tint); }
 .menu.glass { background: transparent; }
 .menu.glass > .bg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .menu { animation-duration: .12s !important; } }
 @keyframes in { from { opacity: 0; transform: scale(.97); } }
-.item { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 6px; border-radius: 6px; white-space: nowrap; }
+.item { height: 29px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 6px; border-radius: 6px; white-space: nowrap; }
 .item .chk { width: 16px; display: flex; justify-content: center; flex: none; }
-.item .lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.item .lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; padding: 2px 0; }
 .item .acc { color: var(--muted); font-size: 12px; margin-left: 18px; }
 .item .sub { color: var(--muted); }
 .item.on:not(.dis) { background: var(--hi); color: var(--hi-fg); }
