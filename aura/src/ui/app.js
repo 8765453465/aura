@@ -47,7 +47,14 @@ const sp = () => st.spaces.find(s => s.id === st.activeSpaceId) || st.spaces[0];
 const activeTab = () => st.tabs[st.activeTabId];
 
 // ───────────────────────── state from main ─────────────────────────
-window.aura.on('state', s => { st = s; render(); if (typeof maybeOnboard === 'function') maybeOnboard(); });
+let trLang = 'en';
+window.aura.on('state', s => {
+  st = s;
+  if ((s.lang || 'en') !== trLang) {
+    trLang = s.lang || 'en';
+    cmd('localeDict').then(r => { window.tr = AuraI18n.make(r?.lang, r?.dict); AuraI18n.watch(document, window.tr); startKey = ''; render(); });
+  }
+  render(); if (typeof maybeOnboard === 'function') maybeOnboard(); });
 window.aura.on('ui', e => {
   switch (e.type) {
     case 'palette': openPalette(e.mode, e.tabId); break;
@@ -59,13 +66,21 @@ window.aura.on('ui', e => {
     case 'downloads': openDownloads(); break;
     case 'reader': openReader(); break;
     case 'toast': toast(e.text, e.action); break;
+    case 'shot': window.openShot?.(e); break;
     case 'hover': hoverUrl = e.url || ''; renderAddr(); break;
     case 'found': $('#findCount').textContent = e.total ? `${e.active} of ${e.total}` : ($('#findInput').value ? 'No matches' : ''); break;
     case 'permission': permQueue.push(e); renderPerm(); break;
     case 'prompt': promptFromMain(e); break;
     case 'peekShots': peekShots = e.shots || []; renderShots(peekShots); break;
     case 'closeTab': closeAnimated(e.id); break;
-    case 'downloadStarted': $('#dlBtn .dot').hidden = false; break;
+    case 'downloadStarted': {
+      $('#dlBtn .dot').hidden = false;
+      const b = $('#tbDl');
+      b.hidden = false;
+      b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+      requestAnimationFrame(() => { if (!overlay) cmd('downloadsPopup', rectOf(b)); });
+      break;
+    }
     case 'extActivate': {
       const r = $('#extBtn').getBoundingClientRect();
       window.browserAction?.activate('persist:aura', { eventType: 'click', extensionId: e.id, tabId: activeTab()?.wcId ?? -1, alignment: 'bottom left', anchorRect: { x: r.left, y: r.top, width: r.width, height: r.height } });
@@ -190,6 +205,13 @@ function renderSidebar() {
     `<button class="space-dot ${s.id === st.activeSpaceId ? 'active' : ''}" style="--c:${esc(s.color)}" data-a="space" data-id="${s.id}" data-space="${s.id}" title="${esc(s.name)}  Ctrl+Shift+${i + 1}"><i></i><span class="nm">${esc(s.name)}</span></button>`).join('');
   const busy = st.downloads.some(d => d.state === 'progressing');
   if (busy) $('#dlBtn .dot').hidden = false;
+  // Toolbar download button: shown once something was downloaded (always in the top-tabs layout), with a progress ring.
+  const tbDl = $('#tbDl');
+  tbDl.hidden = !(st.downloads.length || st.settings.tabLayout === 'top');
+  const act = st.downloads.filter(d => d.state === 'progressing');
+  const tot = act.reduce((n, d) => n + (d.total || 0), 0), got = act.reduce((n, d) => n + (d.received || 0), 0);
+  tbDl.classList.toggle('busy', act.length > 0);
+  tbDl.style.setProperty('--p', act.length ? (tot ? Math.max(4, Math.round(got / tot * 100)) : 30) : 0);
   markKnown();
 }
 function markKnown() {
@@ -334,8 +356,8 @@ function startTile(url, title, favUrl) {
 function renderClock() {
   const c = $('#startClock'); if (!c) return;
   const d = new Date();
-  c.querySelector('.time').textContent = d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-  c.querySelector('.date').textContent = `${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })} · ${GREETING()}`;
+  c.querySelector('.time').textContent = d.toLocaleTimeString(window.tr?.html, { hour: 'numeric', minute: '2-digit' });
+  c.querySelector('.date').textContent = `${d.toLocaleDateString(window.tr?.html, { weekday: 'long', day: 'numeric', month: 'long' })} · ${window.tr ? window.tr(GREETING()) : GREETING()}`;
 }
 function renderStart() {
   const t = activeTab();
@@ -389,15 +411,28 @@ function renderStart() {
   const favs = st.bookmarks.slice(0, 16);
   const favIcons = startData.favs || [];
   const top = startData.top.filter(x => !favs.some(b => hostOf(b.url) === hostOf(x.url))).slice(0, 8);
-  const recent = (startData.recent || []).filter(r => !/duckduckgo\.com\/\?|google\.\w+\/search|bing\.com\/search|aurasearch\.itsmello\.cloud\/search/.test(r.url)).slice(0, 4);
-  const since = new Date(st.stats?.since || Date.now()).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  // One entry per page (and at most two per site), so a long history stays tidy.
+  const seenUrl = new Set(), perHost = {};
+  const recent = (startData.recent || []).filter(r => {
+    if (/duckduckgo\.com\/\?|google\.\w+\/search|bing\.com\/search|aurasearch\.itsmello\.cloud\/search/.test(r.url)) return false;
+    const u = r.url.replace(/#.*$/, ''), h = hostOf(r.url);
+    if (seenUrl.has(u) || (perHost[h] = (perHost[h] || 0) + 1) > 2) return false;
+    seenUrl.add(u); return true;
+  }).slice(0, 6);
+  const recentTitle = r => { const t = (r.title || '').trim(); if (t && !/^https?:\/\//.test(t) && t !== r.url) return t;
+    try { const u = new URL(r.url), host = u.hostname.replace(/^www\./, ''); const parts = u.pathname.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch { return p; } });
+      // A readable last part ("Red_panda", "doc.pdf") makes a fine title; otherwise show the short address.
+      const last = (parts[parts.length - 1] || '').replace(/[_-]+/g, ' ').trim();
+      if (/[a-z]{3}/i.test(last) && !/^(watch|index|view|item|comments|app|page|post|p|search|results)(\.\w+)?$/i.test(last)) return last;
+      return host + (parts.length ? '/' + parts.slice(0, 2).join('/') : ''); } catch { return r.url; } };
+  const since = new Date(st.stats?.since || Date.now()).toLocaleDateString(window.tr?.html, { day: 'numeric', month: 'short' });
   el.innerHTML = `${wallHTML}<div class="start-inner ${fresh ? 'fresh' : ''}">
     ${s.startClock ? `<div class="clock" id="startClock"><div class="time"></div><div class="date"></div></div>` : `<div class="clock small"><div class="date">${GREETING()}</div></div>`}
     ${search}
     ${favs.length && s.startFavourites ? `<section><h2>Favourites</h2><div class="tiles">${favs.map((b, i) => startTile(b.url, b.title, favIcons[i])).join('')}</div></section>` : ''}
     ${top.length && s.startFrequent ? `<section><h2>Frequently Visited</h2><div class="tiles">${top.map(x => startTile(x.url, x.title, x.fav)).join('')}</div></section>` : ''}
-    ${recent.length && s.startRecent ? `<section><h2>Recently Visited</h2><div class="recent">${recent.map(r => `<button class="rcard" data-a="openUrl" data-url="${esc(r.url)}" title="${esc(r.url)}">
-        <span class="rfav">${fav(r.fav || '')}</span><span class="rt"><b>${esc(r.title || hostOf(r.url))}</b><small>${esc(hostOf(r.url).replace(/^www\./, ''))}</small></span></button>`).join('')}</div></section>` : ''}
+    ${recent.length && s.startRecent ? `<section><h2>Recently Visited</h2><div class="recent ${recent.length % 2 ? 'odd' : ''}">${recent.map(r => `<button class="rcard" data-a="openUrl" data-url="${esc(r.url)}" title="${esc(r.url)}">
+        <span class="rfav">${fav(r.fav || '')}</span><span class="rt"><b>${esc(recentTitle(r))}</b><small>${esc(hostOf(r.url).replace(/^www\./, ''))}</small></span></button>`).join('')}</div></section>` : ''}
     ${s.startReport ? `<button class="privacy-pill" data-a="privacyReport">${icon('shield')}<span><b>${st.blockedTotal.toLocaleString()}</b> blocked today</span><span class="dot"></span><span><b>${(st.stats?.blocked || 0).toLocaleString()}</b> since ${esc(since)}</span><span class="dot"></span><span>Nothing about you leaves this PC</span></button>` : ''}
   </div>
   <button class="ib start-custom" data-a="startMenu" title="Customise start page">${icon('sliders')}</button>`;
@@ -478,6 +513,7 @@ const actions = {
   },
   feedItem: el => cmd('openFeedItem', el.dataset.folder, el.dataset.url),
   downloads: () => { $('#dlBtn .dot').hidden = true; openDownloads(); },
+  dlPopup: el => { $('#dlBtn .dot').hidden = true; cmd('downloadsPopup', rectOf(el)); },
   shield: el => cmd('shieldMenu', rectOf(el)),
   startMenu: el => cmd('startMenu', rectOf(el)),
   extMenu: el => cmd('extMenu', rectOf(el)),
@@ -568,7 +604,7 @@ function zoneOf(el) {
   const z = el.closest('[data-zone]');
   return z ? { zone: z.dataset.zone, folderId: z.dataset.folder || null, el: z } : null;
 }
-function clearDrop() { $$('.drop-before,.drop-after,.zone-hot,.drop').forEach(x => x.classList.remove('drop-before', 'drop-after', 'zone-hot', 'drop')); }
+function clearDrop() { $$('.drop-before,.drop-after,.zone-hot,.drop,.drop-group').forEach(x => x.classList.remove('drop-before', 'drop-after', 'zone-hot', 'drop', 'drop-group')); }
 document.addEventListener('dragstart', e => {
   const t = e.target.closest?.('[data-tab]');
   if (!t) return;
@@ -590,7 +626,10 @@ document.addEventListener('dragover', e => {
     const r = over.getBoundingClientRect();
     const horizontal = z.zone === 'pinned' || st.settings.tabLayout === 'top';
     const after = horizontal ? e.clientX > r.x + r.width / 2 : e.clientY > r.y + r.height / 2;
-    over.classList.add(after && !horizontal ? 'drop-after' : 'drop-before');
+    // The middle of a sidebar tab groups the two tabs; its edges reorder as before.
+    const mid = !horizontal && z.zone !== 'pinned' && Math.abs(e.clientY - (r.y + r.height / 2)) < r.height * 0.22;
+    over.dataset.group = mid ? '1' : '';
+    over.classList.add(mid ? 'drop-group' : after && !horizontal ? 'drop-after' : 'drop-before');
     over.dataset.after = after ? '1' : '';
   } else z.el.classList.add('zone-hot');
 });
@@ -606,6 +645,7 @@ document.addEventListener('drop', e => {
   if (!z) return;
   const list = listFor(z.zone, z.folderId);
   const over = e.target.closest('[data-tab]');
+  if (over && over.dataset.group && over.dataset.tab !== id) { over.dataset.group = ''; return cmd('groupTabs', id, over.dataset.tab); }
   let index = list.length;
   if (over && over.dataset.tab !== id && list.includes(over.dataset.tab)) {
     index = list.indexOf(over.dataset.tab) + (over.dataset.after ? 1 : 0);
@@ -685,6 +725,8 @@ const COMMANDS = [
   { k: 'Reader', i: 'reader', s: 'Ctrl+Shift+R', run: () => openReader() },
   { k: 'Find on Page', i: 'search', s: 'Ctrl+F', run: () => openFind() },
   { k: 'Capture Page', i: 'camera', run: () => cmd('capture') },
+  { k: 'Capture Full Page', i: 'expand', run: async () => { const s = await cmd('shotCapture', true); if (s) window.openShot?.(s); } },
+  { k: 'Close Duplicate Tabs', i: 'layers', run: () => cmd('closeDuplicates') },
   { k: 'Translate Page', i: 'translate', run: () => cmd('translate') },
   { k: 'History', i: 'clock', s: 'Ctrl+H', run: () => openHistory() },
   { k: 'Downloads', i: 'download', s: 'Ctrl+J', run: () => openDownloads() },
@@ -807,16 +849,47 @@ function openPalette(mode = 'new', tabId = null) {
 }
 
 // ───────────────────────── find ─────────────────────────
+let shellFind = null;   // set while Ctrl+F searches one of Aura's own pages
+function shellScope() { return pageKind ? $('#page') : !activeTab()?.url ? $('#start') : null; }
+function findInShell(text, forward, next) {
+  CSS.highlights?.delete('aura-find'); CSS.highlights?.delete('aura-find-cur');
+  const scope = shellFind?.root;
+  const say = s => (window.tr || (x => x))(s);
+  if (!scope || !text) { $('#findCount').textContent = text ? say('No matches') : ''; return; }
+  if (!next || shellFind.text !== text) {
+    const q = text.toLowerCase(), ranges = [];
+    const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('script,style,[hidden]') || !n.parentElement.offsetParent ? 2 : 1 });
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue.toLowerCase();
+      for (let i = v.indexOf(q); i >= 0; i = v.indexOf(q, i + q.length)) { const r = new Range(); r.setStart(n, i); r.setEnd(n, i + q.length); ranges.push(r); }
+    }
+    Object.assign(shellFind, { text, ranges, i: 0 });
+  } else if (shellFind.ranges.length) shellFind.i = (shellFind.i + (forward ? 1 : -1) + shellFind.ranges.length) % shellFind.ranges.length;
+  const { ranges, i } = shellFind;
+  if (!ranges.length) { $('#findCount').textContent = say('No matches'); return; }
+  CSS.highlights.set('aura-find', new Highlight(...ranges));
+  CSS.highlights.set('aura-find-cur', new Highlight(ranges[i]));
+  ranges[i].startContainer.parentElement.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  $('#findCount').textContent = say(`${i + 1} of ${ranges.length}`);
+}
 function openFind() {
-  if (!activeTab()?.url) return;
+  if (window.shotOpen?.()) return;
+  const scope = shellScope();
+  if (scope) {
+    // A page with its own search box (History, Bookmarks) uses that.
+    const own = pageKind && $('#page input[type="search"]');
+    if (own) { own.focus(); own.select(); return; }
+    shellFind = { root: scope };
+  } else shellFind = null;
   $('#findbar').classList.add('open');
   const i = $('#findInput');
   i.focus(); i.select();
-  if (i.value) cmd('find', i.value);
+  if (i.value) { if (shellFind) findInShell(i.value); else cmd('find', i.value); }
 }
-function closeFind() { $('#findbar').classList.remove('open'); cmd('find', ''); }
-function find(forward) { const v = $('#findInput').value; if (v) cmd('find', v, { forward, next: true }); }
-$('#findInput').addEventListener('input', e => cmd('find', e.target.value));
+function closeFind() { $('#findbar').classList.remove('open'); if (shellFind) { findInShell(''); shellFind = null; } else cmd('find', ''); }
+function find(forward) { const v = $('#findInput').value; if (!v) return; if (shellFind) findInShell(v, forward, true); else cmd('find', v, { forward, next: true }); }
+$('#findInput').addEventListener('input', e => shellFind ? findInShell(e.target.value) : cmd('find', e.target.value));
 $('#findInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); find(!e.shiftKey); }
   if (e.key === 'Escape') closeFind();
@@ -901,7 +974,7 @@ function openDownloads() {
   $('#overlay').onclick = e => {
     const b = e.target.closest('[data-dl]');
     if (!b) return;
-    const map = { clear: 'clearDownloads', open: 'openDownload', show: 'showDownload', cancel: 'cancelDownload' };
+    const map = { clear: 'clearDownloads', open: 'openDownload', show: 'showDownload', cancel: 'cancelDownload', resume: 'resumeDownload', openwith: 'openDownloadWith' };
     cmd(map[b.dataset.dl], b.dataset.id);
   };
   drawDownloads();
@@ -911,12 +984,13 @@ function drawDownloads() {
   if (!el) return;
   el.innerHTML = st.downloads.length ? st.downloads.map(d => {
     const pct = d.total ? Math.round(d.received / d.total * 100) : 0;
-    const sub = d.state === 'progressing' ? `${fmt(d.received)}${d.total ? ' of ' + fmt(d.total) : ''}` : d.state === 'completed' ? fmt(d.received || d.total) : d.state === 'cancelled' ? 'Cancelled' : 'Failed';
+    const sub = d.state === 'progressing' ? `${fmt(d.received)}${d.total ? ' of ' + fmt(d.total) : ''}` : d.state === 'completed' ? fmt(d.received || d.total) + (d.risky ? ' · can make changes to your PC' : '') : d.state === 'cancelled' ? 'Cancelled' : d.resume || d.stalled ? `Stopped at ${fmt(d.received)}` : 'Connection lost · trying again…';
     return `<div class="list-row"><span class="fav">${icon('download')}</span>
       <span class="main"><b>${esc(d.name)}</b><small>${esc(sub)} · ${esc(hostOf(d.url))}</small>${d.state === 'progressing' ? `<div class="meter"><span style="width:${pct}%"></span></div>` : ''}</span>
       <span class="actions" style="opacity:1">
-        ${d.state === 'completed' ? `<button class="ib xs" data-dl="open" data-id="${d.id}" title="Open">${icon('open')}</button><button class="ib xs" data-dl="show" data-id="${d.id}" title="Show in folder">${icon('folder')}</button>` : ''}
+        ${d.state === 'completed' ? `<button class="ib xs" data-dl="open" data-id="${d.id}" title="Open">${icon('open')}</button><button class="ib xs" data-dl="openwith" data-id="${d.id}" title="Open with…">${icon('sliders')}</button><button class="ib xs" data-dl="show" data-id="${d.id}" title="Show in folder">${icon('folder')}</button>` : ''}
         ${d.state === 'progressing' ? `<button class="ib xs" data-dl="cancel" data-id="${d.id}" title="Cancel">${icon('x')}</button>` : ''}
+        ${d.resume || d.stalled ? `<button class="ib xs" data-dl="resume" data-id="${d.id}" title="Resume">${icon('reload')}</button>` : ''}
       </span></div>`;
   }).join('') : `<div class="empty">Downloads go straight to your Downloads folder.</div>`;
 }

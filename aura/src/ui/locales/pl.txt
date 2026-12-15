@@ -1,0 +1,682 @@
+1	Osobista
+2	Błękit
+3	Lawenda
+4	Mięta
+5	Brzoskwinia
+6	Róż
+7	Masło
+8	Liliowy
+9	Morski
+10	Grafit
+11	Kolor
+12	Ustawienia
+13	Historia
+14	Pobrane
+15	Zakładki
+16	Karty
+17	Otwórz
+18	Anuluj
+19	Zamknij
+20	Usuń
+21	Usuń
+22	Zmień nazwę…
+23	Zapisz
+24	Edytuj
+25	Gotowe
+26	Dalej
+27	Kontynuuj
+28	Wstecz
+29	Dalej
+30	Odśwież
+31	Pokaż
+32	Resetuj
+33	Wyczyść
+34	Zatrzymaj
+35	Więcej
+36	Szukaj
+37	Nazwa
+38	Folder
+39	Przestrzeń
+40	Przestrzenie
+41	Okno
+42	Uruchom ponownie
+43	Wznów
+44	Aktualizuj
+45	Pusto
+46	Nieznane
+47	Dostępna
+48	Sprawdzono
+49	Bieżąca
+50	Uśpiona
+51	Dzisiaj
+52	Wczoraj
+53	Nigdy
+54	Automatycznie
+55	Jasny
+56	Ciemny
+57	Sepia
+58	Mniejsza
+59	Czcionka
+60	Zezwól
+61	Blokuj
+62	Dozwolone
+63	Zablokowane
+64	Zapamiętaj
+65	Enter
+66	Cofnij
+67	Ponów
+68	Wytnij
+69	Kopiuj
+70	Wklej
+71	Zaznacz wszystko
+72	Wklej jako zwykły tekst
+73	Domyślne
+74	Wszystko
+75	Wczytywanie…
+76	Sprawdzanie…
+77	Pasek boczny
+78	Na górze
+79	Nowa karta
+80	Nowa karta
+81	Zamknij kartę
+82	Przywróć zamkniętą kartę
+83	Przywróć zamkniętą kartę
+84	Nowa karta prywatna
+85	Nowa karta prywatna
+86	Następna karta
+87	Poprzednia karta
+88	Szukaj kart we wszystkich przestrzeniach
+89	Szukaj kart we wszystkich przestrzeniach
+90	Szukaj kart
+91	Widok podzielony
+92	Widok podzielony
+93	Przeglądanie
+94	Pasek adresu
+95	Znajdź na stronie
+96	Znajdź na stronie
+97	Czytnik
+98	Pływające wideo
+99	Pływające wideo
+100	Ustaw wideo w pływającym oknie
+101	Zapisywanie
+102	Dodaj tę stronę do zakładek
+103	Dodaj do listy do przeczytania
+104	Lista do przeczytania
+105	Ukryj pasek boczny
+106	Ukryj pasek boczny
+107	Pasek boczny / karty na górze
+108	Pasek zakładek
+109	Pasek zakładek
+110	Narzędzia deweloperskie
+111	Zbadaj
+112	Przejdź do karty
+113	Nowa karta lub wyszukiwanie
+114	Powiększ
+115	Pomniejsz
+116	Rzeczywisty rozmiar
+117	Otwórz link w nowej karcie
+118	Otwórz link w widoku podzielonym
+119	Podgląd linku
+120	Otwórz link w karcie prywatnej
+121	Kopiuj link
+122	Otwórz obraz w nowej karcie
+123	Zapisz obraz…
+124	Kopiuj obraz
+125	Kopiuj adres obrazu
+126	Zrzut strony
+127	Przetłumacz stronę
+128	Otwórz w widoku podzielonym
+129	Odepnij
+130	Duplikuj
+131	Kopiuj adres
+132	Nie usypiaj
+133	Uśpij teraz
+134	Włącz dźwięk
+135	Wycisz
+136	Przenieś do folderu
+137	Nowy folder…
+138	Nowy folder
+139	Nazwa folderu
+140	Usuń z folderu
+141	Przenieś do przestrzeni
+142	Zamknij karty poniżej
+143	Zamknij pozostałe karty
+144	Resetuj przypiętą kartę
+145	Otwórz w nowej karcie
+146	Otwórz w karcie prywatnej
+147	Otwórz w karcie
+148	Otwórz w karcie
+149	Zmień nazwę zakładki
+150	Ukryj element…
+151	Ukryj element na stronie…
+152	Dodaj stronę jako panel boczny
+153	Ustaw bieżącą stronę jako start panelu
+154	Usuń panel
+155	Zamknij panel
+156	Zablokowano wyskakujące okno
+157	Zapisano zrzut strony
+158	Usunięto zakładkę
+159	Dodano do zakładek
+160	Zadziała po ponownym uruchomieniu
+161	Wyczyszczono historię
+162	Wyczyszczono pliki cookie, dane witryn, pamięć podręczną i historię
+163	Rozszerzenie wczytane na tę sesję
+164	Nie udało się wczytać:
+165	Karty w tle są uśpione
+166	Aura nieoczekiwanie się zamknęła. Twoje karty i przestrzenie wróciły.
+167	Aktualizacje nie są skonfigurowane w tej wersji
+168	Aktualizacje działają w zainstalowanej aplikacji
+169	Nie można połączyć się z serwerem aktualizacji
+170	Kliknij coś, aby to ukryć · Esc, aby anulować
+171	Ukryte w tej witrynie
+172	Na tej stronie nie ma wideo do wyświetlenia w okienku
+173	Ta witryna nie pozwala na pływające wideo
+174	Otwórz stronę, aby ją zapisać
+175	Już jest na liście do przeczytania
+176	Zapisano na liście do przeczytania, dostępne offline
+177	Zapisano na liście do przeczytania
+178	Hasło zapisane, chronione przez Windows
+179	Najpierw kliknij w formularz logowania
+180	Silne hasło wpisane i skopiowane. Aura zaproponuje jego zapisanie.
+181	Hasło skopiowane. Zostanie usunięte ze schowka za 30 sekund.
+182	Ten plik nie wygląda na eksport haseł
+183	Czytnik nie jest dostępny dla tej strony
+184	Wyczyszczono dane witryny
+185	Zresetowano uprawnienie
+186	Wyczyszczono pliki cookie
+187	Wyczyszczono pamięć witryn
+188	Wyczyszczono pamięć podręczną
+189	Ta strona przestała działać
+190	Aura utrzymała resztę w działaniu.
+191	Pokaż w folderze
+192	Nie udało się wczytać kanału
+193	Pobieranie zakończone
+194	Ten plik został przeniesiony lub usunięty
+195	Anulowano
+196	Utracono połączenie · ponawianie…
+197	Zatrzymano. Spróbuj pobrać ponownie.
+198	Nic jeszcze nie pobrano
+199	Otwórz folder Pobrane
+200	Zobacz wszystkie pobrane
+201	może wprowadzać zmiany w komputerze
+202	nieznana witryna
+203	Otworzyć {name}?
+204	Ten plik może uruchamiać programy i wprowadzać zmiany w komputerze. Pochodzi z {host}. Otwórz go tylko, jeśli ufasz tej witrynie.
+205	Gotowe · {size} · kliknij, aby otworzyć
+206	Gotowe · {size} · może wprowadzać zmiany w komputerze
+207	Zatrzymano przy {size} · kliknij, aby wznowić
+208	Folder Pobrane
+209	Nowy folder na żywo…
+210	Nowy folder na żywo
+211	Nowy folder na żywo (RSS)
+212	Nowa przestrzeń…
+213	Nowa przestrzeń
+214	Nowa przestrzeń
+215	Karty na górze
+216	Karty na górze / z boku
+217	Własne pliki cookie i loginy
+218	Wspólne pliki cookie i loginy
+219	Wyczyść pliki cookie i dane tej przestrzeni…
+220	Zmień nazwę przestrzeni
+221	Usuń przestrzeń
+222	Zmień nazwę folderu
+223	Odśwież kanał
+224	Oznacz wszystko jako przeczytane
+225	Usuń folder (zachowaj karty)
+226	Usuń folder i zamknij karty
+227	Edytuj tę przestrzeń
+228	Opcje przestrzeni
+229	Nazwa, np. Praca
+230	Pozostań zalogowany w tych samych witrynach. Rozszerzenia tu działają.
+231	Zacznij od nowa
+232	Własne pliki cookie, loginy i dane witryn, oddzielone od innych przestrzeni. Rozszerzenia tu nie działają.
+233	Tego nie można cofnąć.
+234	Przeciągnij, aby zmienić rozmiar
+235	Rozszerzenia
+236	Rozszerzenie
+237	Pełny dostęp
+238	Te rozszerzenia mogą widzieć i zmieniać informacje na odwiedzanych witrynach.
+239	Brak rozszerzeń
+240	Dodaj je z Chrome Web Store. Działają tak samo jak w Chrome.
+241	Odepnij od paska narzędzi
+242	Przypnij do paska narzędzi
+243	Opcje
+244	Zobacz w Chrome Web Store
+245	Usuń z Aury
+246	Zarządzaj rozszerzeniami
+247	Znajdź więcej rozszerzeń
+248	Pobierz rozszerzenia…
+249	Pobierz rozszerzenia
+250	Wybierz folder rozpakowanego rozszerzenia
+251	Usunąć to rozszerzenie?
+252	Kliknij „Dodaj do Chrome” przy dowolnym rozszerzeniu
+253	Wczytaj rozpakowane
+254	Wybierz…
+255	Dla deweloperów
+256	Gładkie
+257	Świt
+258	Ocean
+259	Las
+260	Zachód słońca
+261	Zegar
+262	Ulubione
+263	Najczęściej odwiedzane
+264	Najczęściej odwiedzane
+265	Ostatnio odwiedzane
+266	Ostatnio odwiedzane
+267	Raport prywatności
+268	Raport prywatności
+269	Tapeta
+270	Wybierz obraz…
+271	Obrazy
+272	Dobranoc
+273	Dzień dobry
+274	Dzień dobry
+275	Dobry wieczór
+276	Dostosuj stronę startową
+277	Przeglądanie prywatne
+278	Nie są zapisywane historia, pliki cookie ani dane witryn
+279	Oddzielone od zwykłych kart i loginów
+280	Wszystko znika po zamknięciu ostatniej karty prywatnej
+281	Nic o Tobie nie opuszcza tego komputera
+282	Prywatnie — wyszukaj lub wpisz adres
+283	Wyszukaj lub wpisz adres
+284	Bezpieczne połączenie
+285	Niezabezpieczona
+286	Brak wyników
+287	Kamera i mikrofon
+288	Lokalizacja
+289	Powiadomienia
+290	Schowek
+291	Udostępnianie ekranu
+292	Porty szeregowe
+293	Wykrywanie bezczynności
+294	Połączenie jest bezpieczne
+295	Połączenie nie jest bezpieczne
+296	To, co tu wysyłasz, jest szyfrowane w drodze.
+297	To, co tu wysyłasz, mogą odczytać inni.
+298	Certyfikat zweryfikowany przez Windows.
+299	Nie wpisuj haseł ani danych karty.
+300	Dźwięk
+301	Wyciszono w tej karcie
+302	Dozwolone (domyślnie)
+303	Karta jest uśpiona
+304	Blokuj reklamy i elementy śledzące
+305	Wyłączone wszędzie
+306	Zapomnij tę witrynę po zamknięciu
+307	Usuwa jej pliki cookie i dane, gdy żadna karta jej nie wyświetla
+308	Ochrona przed odciskiem przeglądarki
+309	Zadziała po odświeżeniu
+310	Dostosuj tę witrynę…
+311	Tryb ciemny, czcionki, ukryte elementy, własny CSS
+312	Pliki cookie i dane witryny
+313	Wyczyść i odśwież
+314	Ustawienia witryny
+315	Resetuj (zapytaj następnym razem)
+316	Ta witryna o nic nie prosiła
+317	Przywróć 100%
+318	Wszystkie uprawnienia witryn…
+319	Blokuj w tej witrynie
+320	Blokuj reklamy i elementy śledzące wszędzie
+321	Ukryj pliki cookie innych firm
+322	Ustawienia prywatności…
+323	Informacje o witrynie
+324	Reklamy i elementy śledzące
+325	Nie zezwalaj
+326	Skonfiguruj Windows Hello (PIN, twarz lub odcisk palca) w Ustawieniach Windows, aby chronić hasła.
+327	Hasła
+328	Brak zapisanych haseł dla tej witryny
+329	Zarządzaj hasłami
+330	Zaproponuj silne hasło
+331	Wpisz zapisane hasło…
+332	Pokaż zapisane hasła
+333	Kopiuj zapisane hasło
+334	Importuj hasła (CSV z Chrome, Edge, Brave lub Bitwarden)
+335	Zapisane hasła
+336	Szyfrowane przez Windows, nigdy nie synchronizowane.
+337	Nigdy dla tej witryny
+338	Nie teraz
+339	Kopiuj hasło
+340	Brak zapisanych haseł
+341	Ukryj hasła
+342	Pokaż hasła…
+343	Usunąć to zapisane hasło?
+344	Pamięć i uśpione karty
+345	Usypiaj karty w tle
+346	Wyczyść dane przeglądania
+347	Wyczyścić pliki cookie, dane witryn, pamięć podręczną i historię?
+348	Włącz/wyłącz szkło
+349	Szybkie akcje
+350	Otwórz witrynę
+351	Sugestie
+352	Przełącz na kartę
+353	Akcje
+354	Brak pasujących kart
+355	Ogólne
+356	Prywatność i bezpieczeństwo
+357	Uprawnienia witryn
+358	Wydajność
+359	Wygląd
+360	Skróty klawiszowe
+361	Skróty klawiszowe
+362	Import i synchronizacja
+363	O Aurze
+364	Zamknij (Esc)
+365	Aura jest Twoją domyślną przeglądarką
+366	Własny…
+367	Język
+368	Jak w Windows
+369	Menu, ustawienia i komunikaty
+370	Po uruchomieniu Aury
+371	Przywróć ostatnią sesję
+372	Otwórz nową kartę
+373	Położenie kart
+374	Ctrl+Shift+S przełącza
+375	Pokaż pasek zakładek
+376	Pokaż pełny adres witryny
+377	Zamiast samej nazwy witryny
+378	Domyślna przeglądarka
+379	Otwieraj w Aurze linki z innych aplikacji
+380	Podgląd kart
+381	Najedź na kartę na pasku bocznym, aby ją zobaczyć
+382	Panele trzymają witrynę, np. czat lub odtwarzacz muzyki, otwartą obok tego, co oglądasz.
+383	Wyszukiwarka
+384	Własny adres
+385	Użyj %s jako miejsca na wyszukiwane słowa
+386	Podpowiedzi wyszukiwania
+387	Wyłączone oznacza, że nic nie jest wysyłane podczas pisania
+388	Tłumacz strony na
+389	Strona nowej karty
+390	Zapisuj pliki w
+391	Zmień…
+392	Pytaj, gdzie zapisać każdy plik
+393	Skróty do witryn
+394	Wpisz słowo kluczowe i spację w pasku adresu, np. „yt koty”.
+395	Nowy skrót do witryny
+396	Słowo kluczowe, np. yt
+397	Bez telemetrii, raportów awarii i danych o użyciu
+398	Twój prawdziwy adres IP jest ukryty przed WebRTC
+399	Pingi śledzące linki są blokowane
+400	Żadnych połączeń w tle z usługami Google
+401	Karty prywatne nie zostawiają śladów
+402	Także banery cookie i domeny ze złośliwym oprogramowaniem
+403	Zapobiegaj śledzeniu między witrynami
+404	Witryny nie mogą śledzić Cię plikami cookie innych firm
+405	Usuwaj śledzenie z linków
+406	Usuwa z adresów utm_, fbclid, gclid i podobne
+407	Ukryj, skąd przychodzisz
+408	Inne witryny widzą tylko domenę, nigdy całej strony
+409	Blokuj wyskakujące okna
+410	Okna otwierane bez kliknięcia
+411	Global Privacy Control
+412	Prosi witryny, by nie sprzedawały ani nie udostępniały Twoich danych
+413	Wysyłaj „Nie śledź”
+414	Ochrona przed odciskiem przeglądarki
+415	Uniemożliwia witrynom rozpoznanie komputera po grafice, dźwięku i sprzęcie
+416	Śledzenie
+417	Szyfrowany DNS
+418	Quad9 (Szwajcaria)
+419	Mullvad, z blokowaniem reklam
+420	Wyłączony (DNS systemu Windows)
+421	Ukrywa odwiedzane witryny przed siecią i dostawcą internetu
+422	Nigdy nie wracaj do nieszyfrowanego DNS
+423	Strony raczej się nie wczytają, niż ujawnią dane. Może przeszkadzać w niektórych sieciach firmowych lub szkolnych
+424	Przestań zapominać
+425	Ukryj element na tej stronie
+426	Wybierz…
+427	Klikaj banery, nakładki lub paski boczne, aby usunąć je na dobre. Także w menu prawego przycisku
+428	Moje filtry
+429	Jedna reguła w wierszu, w formacie Adblock Plus / uBlock, np. ||example.com^ lub example.com##.banner
+430	Blokowanie treści
+431	Najpierw próbuj HTTPS
+432	Używa bezpiecznego połączenia, gdy witryna je oferuje
+433	Autoodtwarzanie
+434	Czekaj na moją interakcję
+435	Bezpieczeństwo
+436	Czyść historię po zamknięciu Aury
+437	Czyść pliki cookie i dane witryn po zamknięciu Aury
+438	Za każdym razem zostaniesz wylogowany z witryn
+439	Pliki cookie
+440	Wylogowuje z witryn
+441	Pamięć witryn
+442	Zapisane dane offline i service workery
+443	Pamięć podręczna
+444	Obrazy i pliki przechowywane, by strony ładowały się szybciej
+445	Wyczyść wszystko…
+446	Wyczyść wszystko
+447	Pliki cookie, dane witryn, pamięć podręczna i historia
+448	Twoje dane
+449	Zapisane na tym komputerze, szyfrowane przez Windows, odblokowywane przez Windows Hello
+450	Windows Hello jest gotowe na tym komputerze
+451	Windows Hello nie jest skonfigurowane, więc Aura prosi o potwierdzenie
+452	Proponuj zapisywanie haseł
+453	Aura pyta po zalogowaniu. Nigdy w kartach prywatnych
+454	Wymagaj Windows Hello przed wpisaniem
+455	Hasła są szyfrowane Twoim kontem Windows i nigdy nie opuszczają tego komputera ani nie są synchronizowane.
+456	Żadna witryna jeszcze nie pytała
+457	Zablokuj ponownie
+458	Wyzerować licznik blokad?
+459	Subskrybuj listę filtrów
+460	Wyczyść dane przeglądania…
+461	Usypiaj nieaktywne karty
+462	Po 5 minutach
+463	Po 10 minutach
+464	Po 20 minutach
+465	Po 1 godzinie
+466	Po 4 godzinach
+467	Po 12 godzinach
+468	Po jednym dniu
+469	Po tygodniu
+470	Uśpione karty nie zajmują pamięci
+471	Zamykaj zapomniane karty
+472	Przypięte karty i foldery zostają
+473	Spowalniaj karty w tle
+474	Ukryte karty rzadziej uruchamiają liczniki, by oszczędzać procesor. Karty, których nie widzisz, nic nie rysują
+475	Miniodtwarzacz
+476	Przycisk wysuwania wideo
+477	Najedź na wideo, aby zobaczyć przycisk Wysuń, jak w Edge
+478	Kliknij kartę prawym przyciskiem i wybierz Nie usypiaj, aby ją wykluczyć.
+479	Tryb gry
+480	Gdy przełączysz się na grę, Aura obniża swój priorytet i usypia karty
+481	Wykrywaj gry pełnoekranowe
+482	Włącza tryb gry, nawet gdy Aura jest otwarta na innym ekranie
+483	Wstrzymuj wideo i muzykę po uruchomieniu gry
+484	Akceleracja sprzętowa
+485	Wyłącz, by zostawić GPU dla gier. Wymaga ponownego uruchomienia
+486	Płynne przewijanie
+487	Wymaga ponownego uruchomienia
+488	Gry
+489	Usypianie
+490	Akcenty kredkowe
+491	Ręcznie rysowane litery, bazgrane przyciski i odrobina faktury papieru
+492	Szkło
+493	Adaptacyjne szkło
+494	Okno przyjmuje kolory bieżącej strony
+495	Ogranicz ruch
+496	Wyłącza animacje interfejsu
+497	Przyciemniaj strony, które pozostają jasne
+498	W trybie ciemnym. Wymaga ponownego uruchomienia
+499	Domyślne powiększenie
+500	Ctrl + i Ctrl − zmieniają je dla witryny
+501	Strony
+502	Tapeta nowej karty
+503	Tryb ciemny
+504	Przyciemnij tę witrynę, nawet bez ciemnego motywu
+505	Ukryte elementy
+506	Wybierz element…
+507	Pokaż ponownie
+508	Nic nie jest ukryte. Wybierz coś na stronie, np. baner lub pasek boczny.
+509	Twój CSS
+510	Resetuj witrynę
+511	Odwiedzone witryny, aby pasek adresu mógł je podpowiadać
+512	Otwarte karty
+513	Wczytują się po kliknięciu
+514	Wybierz plik…
+515	Najpierw je wyeksportuj: w Chrome lub Edge otwórz Ustawienia › Hasła › Eksportuj, a potem wybierz ten plik
+516	Przenieś swoje dane
+517	Synchronizacja przez
+518	Synchronizuj przez folder
+519	Wybierz folder w OneDrive lub Dropbox, aby dzielić przestrzenie i zakładki między komputerami
+520	Synchronizacja
+521	Bez konta Aura i bez serwerów Aura: Twoje dane trafiają tylko tam, gdzie je umieścisz.
+522	Wybierz folder w OneDrive, Dropbox lub iCloud Drive
+523	Nie znaleziono nic do zaimportowania
+524	Nie znaleziono nowej historii. Jeśli ta przeglądarka jest otwarta, zamknij ją i spróbuj ponownie.
+525	Nie znaleziono otwartych kart. Jeśli ta przeglądarka jest otwarta, zamknij ją i spróbuj ponownie.
+526	Importuj z innej przeglądarki…
+527	Aura jest aktualna
+528	Nie udało się sprawdzić aktualizacji
+529	Jeszcze nie sprawdzono
+530	Aktualizacje
+531	Uruchom ponownie, aby zaktualizować
+532	Aktualizuj automatycznie
+533	Pobiera po cichu i instaluje po zamknięciu Aury
+534	Wprowadzenie
+535	Pokaż ponownie
+536	Przejdź konfigurację ponownie
+537	Oprogramowanie
+538	Zobacz wszystkie skróty i ustaw własne
+539	Klawiatura
+540	Szukaj w historii
+541	Wyczyść ostatnią godzinę
+542	Wyczyść całą historię…
+543	Wyczyścić całą historię?
+544	Szukaj w zakładkach
+545	Przywrócić wszystkie skróty do ustawień Aury?
+546	Użyj Ctrl lub Alt z klawiszem albo klawisza F.
+547	Stałe klawisze
+548	Zacznij od nowa
+549	Resetuj wszystko
+550	Przywróć wszystkie skróty do ustawień Aury
+551	Naciśnij Esc podczas nagrywania, aby anulować. Jeśli wybierzesz skrót używany przez inną akcję, ta akcja go straci.
+552	Witamy w Aurze
+553	Dopasuj ją do siebie
+554	Zmiany widać od razu. Możesz je później dostosować w Ustawieniach.
+555	Jak w Windows
+556	Jasno i przestronnie
+557	Łagodnie w nocy
+558	Kolor Twojej pierwszej przestrzeni
+559	Gdzie mają być karty?
+560	Naciśnij Ctrl+Shift+S, aby przełączyć w dowolnej chwili.
+561	Reklamy odbijają się
+562	Nic z Twojego przeglądania nie opuszcza tego komputera, chyba że sam to wyślesz.
+563	Strony ładują się szybciej i mniej Cię śledzą.
+564	Szukaj w
+565	Polecane
+566	Przenieś zakładki
+567	Skopiuj je z poprzedniej przeglądarki. Stara przeglądarka pozostanie bez zmian.
+568	Nie znaleziono
+569	Otwieraj linki w Aurze
+570	Windows otworzy stronę Aplikacje domyślne, aby wybrać Aurę.
+571	Ustaw jako domyślną…
+572	Wszystko gotowe
+573	Dodaj zakładkę
+574	Otwórz w nowym oknie
+575	Najpierw otwórz witrynę, a potem dodaj ją jako panel
+576	Dodaj bieżącą witrynę jako panel
+577	Dodaj tę witrynę jako panel
+578	Pobrane pliki trafiają prosto do folderu Pobrane.
+579	Ustaw jako domyślną…
+580	Adres DoH
+581	Brak witryn
+582	Importuj z CSV…
+583	Brak
+584	Brak aktywnych kart
+585	Uruchom Aurę ponownie
+586	Obraz…
+587	Sprawdź teraz
+588	Pusty folder
+589	Spokojna, prywatna przeglądarka dla Windows. Reklamy i elementy śledzące są blokowane od pierwszej strony.
+590	Karty układają się po lewej, z miejscem na długie tytuły.
+591	Klasyczne karty u góry okna.
+592	Kilka przydatnych skrótów:
+593	Pomiń konfigurację
+594	Zaczynamy
+595	Zacznij przeglądać
+596	Język systemu
+597	Kliknij kłódkę w pasku adresu witryny i włącz „Zapomnij tę witrynę po zamknięciu”
+598	Zapomnij po zamknięciu
+599	Aura usuwa pliki cookie i dane tych witryn wkrótce po zamknięciu ich ostatniej karty.
+600	Zawsze włączone
+601	Tych nie można wyłączyć.
+602	Zaloguj się w witrynie, a Aura zaproponuje zapisanie hasła
+603	Tu pojawiają się witryny, dla których wybrano „Nigdy”
+604	Nigdy nie zapisuj dla
+605	Domyślnie
+606	Tu pojawiają się witryny, na które zezwalasz lub które blokujesz
+607	Reklamy dozwolone w
+608	Odtwarzane wideo wysuwa się do małego okna, gdy zmieniasz kartę lub minimalizujesz Aurę
+609	Półprzezroczyste okno
+610	Wypróbuj uBlock Origin Lite, Bitwarden lub Dark Reader
+611	Rozszerzenia widzą odwiedzane strony. Dodawaj tylko te, którym ufasz.
+612	Aura czyta pliki innej przeglądarki na tym komputerze i niczego nie wysyła. Jeśli import nic nie znajdzie, zamknij tę przeglądarkę i spróbuj ponownie. Pliki cookie nie są kopiowane, więc raz zalogujesz się ponownie.
+613	Brak dopasowań.
+614	Historia zostaje na tym komputerze. Na razie pusto.
+615	Naciśnij nowy skrót…
+616	Domyślne witryny
+617	zablokowane elementy śledzące i reklamy
+618	Starszy sygnał; większość witryn go ignoruje
+619	Subskrybuj listę filtrów…
+620	Nic nie jest dozwolone bez pytania. Pełny ekran i blokada kursora (do gier) są zawsze dozwolone.
+621	zablokowane dziś
+622	Pokaż pasek boczny
+623	Naciśnij Ctrl+D na dowolnej stronie, aby dodać ją do zakładek.
+624	Witryny
+625	Uśpij wszystkie karty w tle
+626	Ctrl 1–9 wybiera kartę, Ctrl Shift 1–9 przestrzeń. Ctrl + i Ctrl – powiększają, F5 odświeża, F11 to pełny ekran.
+627	{1} z {2} · {3}%
+628	{1} z {2}
+629	{1} · może wprowadzać zmiany w komputerze
+630	Zatrzymano przy {1}
+631	Pobrano: {1}
+632	1 karta
+633	Karty: {1}
+634	Zablokowane: {1}
+635	Zamknij karty ({1})
+636	Szukaj w {1} lub wpisz adres
+637	od {1}
+638	Od {1} · {2} z {3} zabezpieczeń włączonych
+639	Pamięć · {1} w użyciu
+640	Kolor „{1}”
+641	Zablokowane reklamy i elementy śledzące: {1}
+642	{1} · Znalezione w wyciekach danych ({2}×)
+643	Sprawdzone: {1}
+644	{1} · Używaj innego hasła w każdej witrynie
+645	Zapisane · {1}
+646	Ta witryna nie ma bezpiecznego połączenia
+647	{host} nie obsługuje HTTPS. Każdy w Twojej sieci może zobaczyć lub zmienić to, co tu wysyłasz i odbierasz, łącznie z hasłami.
+648	Wróć
+649	Przejdź do {host} (niezabezpieczona)
+650	Tryb tylko HTTPS jest włączony. Możesz go wyłączyć w Ustawienia › Prywatność i bezpieczeństwo.
+651	Tryb tylko HTTPS
+652	Otwiera każdą witrynę bezpiecznie i ostrzega przed otwarciem takiej, która tego nie umożliwia. Witryny w Twojej sieci lokalnej nie są objęte
+653	Zamknięto zduplikowane karty: {n}
+654	Brak zduplikowanych kart
+655	Grupa
+656	Zamknij zduplikowane karty
+657	Zrzut całej strony
+658	Skopiowano do schowka
+659	Zapisano zrzut ekranu
+660	Rysuj
+661	Strzałka
+662	Ramka
+663	Zakreślacz
+664	Tekst
+665	Grubość linii
+666	Zrzut całej strony
+667	Zapisz jako…
+668	Zrzut ekranu
+669	Otwórz za pomocą…
+670	Sprawdź wycieki haseł
+671	Do Have I Been Pwned trafia tylko 5 pierwszych znaków zaszyfrowanej kopii każdego hasła. Twoje hasła nigdy nie opuszczają tego komputera.
+672	Nie można połączyć się z usługą sprawdzania
+673	Sprawdź połączenie i spróbuj ponownie
+674	Zmień
+675	Nie znaleziono wycieków haseł
+676	Powtórzone hasła
+677	Sprawdzanie haseł
+678	(brak nazwy użytkownika)
+679	Pytaj
+680	Urządzenia MIDI
+681	Urządzenia HID
+682	Urządzenia USB

@@ -1,0 +1,682 @@
+1	Pessoal
+2	Azul-bebé
+3	Lavanda
+4	Menta
+5	Pêssego
+6	Rosado
+7	Manteiga
+8	Lilás
+9	Água
+10	Grafite
+11	Cor
+12	Definições
+13	Histórico
+14	Transferências
+15	Marcadores
+16	Separadores
+17	Abrir
+18	Cancelar
+19	Fechar
+20	Eliminar
+21	Remover
+22	Mudar o nome…
+23	Guardar
+24	Editar
+25	Concluído
+26	Seguinte
+27	Continuar
+28	Retroceder
+29	Avançar
+30	Recarregar
+31	Mostrar
+32	Repor
+33	Limpar
+34	Parar
+35	Mais
+36	Pesquisar
+37	Nome
+38	Pasta
+39	Espaço
+40	Espaços
+41	Janela
+42	Reiniciar
+43	Retomar
+44	Atualizar
+45	Vazio
+46	Desconhecido
+47	Disponível
+48	Verificado
+49	Atual
+50	A dormir
+51	Hoje
+52	Ontem
+53	Nunca
+54	Automático
+55	Claro
+56	Escuro
+57	Sépia
+58	Mais pequeno
+59	Tipo de letra
+60	Permitir
+61	Bloquear
+62	Permitido
+63	Bloqueado
+64	Lembrar
+65	Enter
+66	Anular
+67	Refazer
+68	Cortar
+69	Copiar
+70	Colar
+71	Selecionar tudo
+72	Colar como texto simples
+73	Predefinição
+74	Tudo
+75	A carregar…
+76	A verificar…
+77	Barra lateral
+78	Em cima
+79	Novo separador
+80	Novo separador
+81	Fechar separador
+82	Reabrir separador fechado
+83	Reabrir separador fechado
+84	Novo separador privado
+85	Novo separador privado
+86	Separador seguinte
+87	Separador anterior
+88	Pesquisar separadores em todos os espaços
+89	Pesquisar separadores em todos os espaços
+90	Pesquisar separadores
+91	Vista dividida
+92	Vista dividida
+93	Navegação
+94	Barra de endereço
+95	Procurar na página
+96	Procurar na página
+97	Leitor
+98	Vídeo flutuante
+99	Vídeo flutuante
+100	Pôr um vídeo a flutuar
+101	Guardar
+102	Adicionar esta página aos marcadores
+103	Adicionar à lista de leitura
+104	Lista de leitura
+105	Ocultar barra lateral
+106	Ocultar a barra lateral
+107	Barra lateral / separadores em cima
+108	Barra de marcadores
+109	Barra de marcadores
+110	Ferramentas de programador
+111	Inspecionar
+112	Ir para o separador
+113	Novo separador ou pesquisa
+114	Ampliar
+115	Reduzir
+116	Tamanho real
+117	Abrir ligação num novo separador
+118	Abrir ligação em vista dividida
+119	Pré-visualizar ligação
+120	Abrir ligação num separador privado
+121	Copiar ligação
+122	Abrir imagem num novo separador
+123	Guardar imagem…
+124	Copiar imagem
+125	Copiar endereço da imagem
+126	Capturar página
+127	Traduzir página
+128	Abrir em vista dividida
+129	Desafixar
+130	Duplicar
+131	Copiar endereço
+132	Manter acordado
+133	Pôr a dormir agora
+134	Ativar som
+135	Desativar som
+136	Mover para pasta
+137	Nova pasta…
+138	Nova pasta
+139	Nome da pasta
+140	Remover da pasta
+141	Mover para espaço
+142	Fechar separadores abaixo
+143	Fechar outros separadores
+144	Repor separador fixado
+145	Abrir num novo separador
+146	Abrir num separador privado
+147	Abrir num separador
+148	Abrir num separador
+149	Mudar o nome do marcador
+150	Ocultar elemento…
+151	Ocultar elemento na página…
+152	Adicionar site como painel lateral
+153	Usar esta página como início do painel
+154	Remover painel
+155	Fechar painel
+156	Pop-up bloqueado
+157	Página capturada
+158	Marcador removido
+159	Adicionado aos marcadores
+160	Tem efeito depois de reiniciar
+161	Histórico limpo
+162	Cookies, dados de sites, cache e histórico limpos
+163	Extensão carregada para esta sessão
+164	Não foi possível carregar:
+165	Os separadores em segundo plano estão a dormir
+166	O Aura fechou inesperadamente. Os seus separadores e espaços foram recuperados.
+167	As atualizações não estão configuradas nesta versão
+168	As atualizações funcionam na aplicação instalada
+169	Não foi possível contactar o servidor de atualizações
+170	Clique em algo para o ocultar · Esc para cancelar
+171	Oculto neste site
+172	Não há nenhum vídeo nesta página para pôr a flutuar
+173	Este site não permite pôr o vídeo a flutuar
+174	Abra uma página para a guardar
+175	Já está na lista de leitura
+176	Guardado na lista de leitura, disponível offline
+177	Guardado na lista de leitura
+178	Palavra-passe guardada, protegida pelo Windows
+179	Clique primeiro no formulário de início de sessão
+180	Palavra-passe forte preenchida e copiada. O Aura vai oferecer-se para a guardar.
+181	Palavra-passe copiada. É apagada da área de transferência dentro de 30 segundos.
+182	Esse ficheiro não parece uma exportação de palavras-passe
+183	O leitor não está disponível nesta página
+184	Dados do site limpos
+185	Permissão reposta
+186	Cookies limpos
+187	Armazenamento de sites limpo
+188	Cache limpa
+189	Esta página deixou de funcionar
+190	O Aura manteve tudo o resto a funcionar.
+191	Mostrar na pasta
+192	Não foi possível carregar o feed
+193	Transferência concluída
+194	Esse ficheiro foi movido ou eliminado
+195	Cancelada
+196	Ligação perdida · a tentar novamente…
+197	Parou. Tente transferir novamente.
+198	Ainda não transferiu nada
+199	Abrir a pasta Transferências
+200	Ver todas as transferências
+201	pode fazer alterações ao PC
+202	um site desconhecido
+203	Abrir {name}?
+204	Este ficheiro pode executar programas e fazer alterações ao PC. Veio de {host}. Abra-o apenas se confiar nesse site.
+205	Concluída · {size} · clique para abrir
+206	Concluída · {size} · pode fazer alterações ao PC
+207	Parou em {size} · clique para retomar
+208	Pasta Transferências
+209	Nova pasta dinâmica…
+210	Nova pasta dinâmica
+211	Nova pasta dinâmica (RSS)
+212	Novo espaço…
+213	Novo espaço
+214	Novo espaço
+215	Separadores em cima
+216	Separadores em cima / ao lado
+217	Cookies e sessões próprios
+218	Partilha cookies e sessões
+219	Limpar cookies e dados deste espaço…
+220	Mudar o nome do espaço
+221	Eliminar espaço
+222	Mudar o nome da pasta
+223	Atualizar feed
+224	Marcar tudo como lido
+225	Eliminar pasta (manter separadores)
+226	Eliminar pasta e fechar separadores
+227	Editar este espaço
+228	Opções do espaço
+229	Nome, ex.: Trabalho
+230	Mantém as mesmas sessões iniciadas. As extensões funcionam aqui.
+231	Começar do zero
+232	Cookies, sessões e dados de sites próprios, separados de todos os outros espaços. As extensões não funcionam aqui.
+233	Não é possível anular esta ação.
+234	Arraste para redimensionar
+235	Extensões
+236	Extensão
+237	Acesso total
+238	Estas extensões podem ver e alterar informações nos sites que visita.
+239	Ainda não há extensões
+240	Adicione-as a partir da Chrome Web Store. Funcionam tal como no Chrome.
+241	Desafixar da barra de ferramentas
+242	Afixar na barra de ferramentas
+243	Opções
+244	Ver na Chrome Web Store
+245	Remover do Aura
+246	Gerir extensões
+247	Encontrar mais extensões
+248	Obter extensões…
+249	Obter extensões
+250	Escolha uma pasta de extensão descompactada
+251	Remover esta extensão?
+252	Clique em “Adicionar ao Chrome” em qualquer extensão
+253	Carregar descompactada
+254	Escolher…
+255	Para programadores
+256	Simples
+257	Madrugada
+258	Oceano
+259	Floresta
+260	Pôr do sol
+261	Relógio
+262	Favoritos
+263	Mais visitados
+264	Mais visitados
+265	Visitados recentemente
+266	Visitados recentemente
+267	Relatório de privacidade
+268	Relatório de privacidade
+269	Imagem de fundo
+270	Escolher imagem…
+271	Imagens
+272	Boa noite
+273	Bom dia
+274	Boa tarde
+275	Boa noite
+276	Personalizar página inicial
+277	Navegação privada
+278	Não é guardado histórico, cookies nem dados de sites
+279	Separada dos seus separadores e sessões normais
+280	Tudo é apagado quando fecha o último separador privado
+281	Nada sobre si sai deste PC
+282	Privado — pesquise ou introduza um site
+283	Pesquise ou introduza um site
+284	Ligação segura
+285	Não segura
+286	Sem resultados
+287	Câmara e microfone
+288	Localização
+289	Notificações
+290	Área de transferência
+291	Partilha de ecrã
+292	Portas série
+293	Deteção de inatividade
+294	A ligação é segura
+295	A ligação não é segura
+296	O que envia aqui é encriptado durante o envio.
+297	O que envia aqui pode ser lido por outras pessoas.
+298	Certificado verificado pelo Windows.
+299	Não introduza palavras-passe nem dados de cartões.
+300	Som
+301	Sem som neste separador
+302	Permitido (predefinição)
+303	O separador está a dormir
+304	Bloquear anúncios e rastreadores
+305	Desativado em todo o lado
+306	Esquecer este site quando o fechar
+307	Elimina os cookies e dados quando nenhum separador o tiver aberto
+308	Proteção contra impressão digital
+309	Tem efeito quando recarregar
+310	Personalizar este site…
+311	Modo escuro, tipos de letra, elementos ocultos, o seu próprio CSS
+312	Cookies e dados do site
+313	Limpar e recarregar
+314	Definições do site
+315	Repor (perguntar da próxima vez)
+316	Este site não pediu nada
+317	Repor para 100%
+318	Todas as permissões de sites…
+319	Bloquear neste site
+320	Bloquear anúncios e rastreadores em todo o lado
+321	Ocultar cookies de terceiros
+322	Definições de privacidade…
+323	Informações do site
+324	Anúncios e rastreadores
+325	Não permitir
+326	Configure o Windows Hello (PIN, rosto ou impressão digital) nas Definições do Windows para proteger as suas palavras-passe.
+327	Palavras-passe
+328	Não há palavras-passe guardadas para este site
+329	Gerir palavras-passe
+330	Sugerir palavra-passe forte
+331	Preencher palavra-passe guardada…
+332	Mostrar as palavras-passe guardadas
+333	Copiar uma palavra-passe guardada
+334	Importar palavras-passe (CSV do Chrome, Edge, Brave ou Bitwarden)
+335	Palavras-passe guardadas
+336	Encriptadas pelo Windows, nunca sincronizadas.
+337	Nunca para este site
+338	Agora não
+339	Copiar palavra-passe
+340	Não há palavras-passe guardadas
+341	Ocultar palavras-passe
+342	Mostrar palavras-passe…
+343	Eliminar esta palavra-passe guardada?
+344	Memória e separadores a dormir
+345	Pôr separadores em segundo plano a dormir
+346	Limpar dados de navegação
+347	Limpar cookies, dados de sites, cache e histórico?
+348	Ativar/desativar vidro
+349	Ações rápidas
+350	Abrir site
+351	Sugestões
+352	Mudar para o separador
+353	Ações
+354	Nenhum separador corresponde
+355	Geral
+356	Privacidade e segurança
+357	Permissões de sites
+358	Desempenho
+359	Aspeto
+360	Atalhos de teclado
+361	Atalhos de teclado
+362	Importar e sincronizar
+363	Acerca do Aura
+364	Fechar (Esc)
+365	O Aura é o seu browser predefinido
+366	Personalizado…
+367	Idioma
+368	Igual ao Windows
+369	Menus, definições e mensagens
+370	Quando o Aura abre
+371	Restaurar a última sessão
+372	Abrir um novo separador
+373	Posição dos separadores
+374	Ctrl+Shift+S alterna
+375	Mostrar barra de marcadores
+376	Mostrar o endereço completo do site
+377	Em vez de apenas o nome do site
+378	Browser predefinido
+379	Abrir no Aura as ligações de outras aplicações
+380	Pré-visualizações de separadores
+381	Passe o rato sobre um separador na barra lateral para o ver
+382	Os painéis mantêm um site, como um chat ou leitor de música, aberto ao lado do que estiver a ver.
+383	Motor de pesquisa
+384	Endereço personalizado
+385	Use %s para os termos de pesquisa
+386	Sugestões de pesquisa
+387	Desativado significa que nada é enviado enquanto escreve
+388	Traduzir páginas para
+389	Página de novo separador
+390	Guardar ficheiros em
+391	Alterar…
+392	Perguntar onde guardar cada ficheiro
+393	Atalhos de sites
+394	Escreva uma palavra-chave e um espaço na barra de endereço, ex.: “yt gatos”.
+395	Novo atalho de site
+396	Palavra-chave, ex.: yt
+397	Sem telemetria, relatórios de falhas nem dados de utilização
+398	O seu IP real fica oculto do WebRTC
+399	Os pings de rastreio de ligações são bloqueados
+400	Sem chamadas em segundo plano aos serviços Google
+401	Os separadores privados não deixam rasto
+402	Também avisos de cookies e domínios de malware
+403	Impedir o rastreio entre sites
+404	Os sites não o conseguem seguir com cookies de terceiros
+405	Remover rastreio das ligações
+406	Retira utm_, fbclid, gclid e semelhantes dos endereços
+407	Ocultar de onde vem
+408	Os outros sites só veem o domínio, nunca a página completa
+409	Bloquear pop-ups
+410	Janelas que abrem sem um clique
+411	Global Privacy Control
+412	Pede aos sites que não vendam nem partilhem os seus dados
+413	Enviar “Não rastrear”
+414	Proteção contra impressão digital
+415	Impede que os sites reconheçam o PC pelos gráficos, áudio e hardware
+416	Rastreio
+417	DNS encriptado
+418	Quad9 (Suíça)
+419	Mullvad, com bloqueio de anúncios
+420	Desativado (usar o DNS do Windows)
+421	Oculta os sites que visita da sua rede e do fornecedor de internet
+422	Nunca recorrer a DNS não encriptado
+423	As páginas não carregam em vez de expor dados. Pode não funcionar em algumas redes de trabalho ou escola
+424	Deixar de esquecer
+425	Ocultar um elemento nesta página
+426	Escolher…
+427	Clique em faixas, janelas sobrepostas ou barras laterais para as remover de vez. Também no menu do botão direito
+428	Os meus filtros
+429	Uma regra por linha, no formato Adblock Plus / uBlock, ex.: ||example.com^ ou example.com##.banner
+430	Bloqueio de conteúdo
+431	Experimentar HTTPS primeiro
+432	Usa uma ligação segura quando o site a oferece
+433	Reprodução automática
+434	Esperar até eu interagir
+435	Segurança
+436	Limpar o histórico quando o Aura fecha
+437	Limpar cookies e dados de sites quando o Aura fecha
+438	Vai terminar sessão nos sites de cada vez
+439	Cookies
+440	Termina a sessão nos sites
+441	Armazenamento de sites
+442	Dados offline guardados e service workers
+443	Cache
+444	Imagens e ficheiros guardados para carregar as páginas mais depressa
+445	Limpar tudo…
+446	Limpar tudo
+447	Cookies, dados de sites, cache e histórico
+448	Os seus dados
+449	Guardadas neste PC, encriptadas pelo Windows, desbloqueadas com o Windows Hello
+450	O Windows Hello está pronto neste PC
+451	O Windows Hello não está configurado, por isso o Aura pede-lhe uma confirmação
+452	Oferecer para guardar palavras-passe
+453	O Aura pergunta depois de iniciar sessão. Nunca em separadores privados
+454	Pedir o Windows Hello antes de preencher
+455	As palavras-passe são encriptadas com a sua conta Windows e nunca saem deste PC nem são sincronizadas.
+456	Ainda nenhum site pediu
+457	Bloquear novamente
+458	Repor o contador de bloqueios?
+459	Subscrever uma lista de filtros
+460	Limpar dados de navegação…
+461	Pôr separadores inativos a dormir
+462	Após 5 minutos
+463	Após 10 minutos
+464	Após 20 minutos
+465	Após 1 hora
+466	Após 4 horas
+467	Após 12 horas
+468	Após um dia
+469	Após uma semana
+470	Os separadores a dormir não usam memória
+471	Fechar separadores esquecidos
+472	Os separadores fixados e as pastas são mantidos
+473	Abrandar separadores em segundo plano
+474	Os separadores ocultos executam temporizadores com menos frequência para poupar CPU. Os separadores que não vê não desenham nada
+475	Mini leitor
+476	Botão para destacar vídeos
+477	Aponte para um vídeo para ver o botão Destacar, como no Edge
+478	Clique com o botão direito num separador e escolha Manter acordado para o excluir.
+479	Modo de jogo
+480	Quando muda para um jogo, o Aura baixa a prioridade e põe separadores a dormir
+481	Detetar jogos em ecrã inteiro
+482	Ativa o modo de jogo mesmo com o Aura aberto noutro ecrã
+483	Pausar vídeos e música quando um jogo começa
+484	Aceleração de hardware
+485	Desative para deixar a GPU para os jogos. Requer reinício
+486	Deslocamento suave
+487	Requer reinício
+488	Jogos
+489	Dormir
+490	Toques de lápis de cera
+491	Letras desenhadas à mão, botões rabiscados e um pouco de textura de papel
+492	Vidro
+493	Vidro adaptável
+494	A janela adota as cores da página em que está
+495	Reduzir movimento
+496	Desativa as animações da interface
+497	Escurecer páginas que ficam claras
+498	No modo escuro. Requer reinício
+499	Zoom predefinido das páginas
+500	Ctrl + e Ctrl − alteram-no por site
+501	Páginas
+502	Imagem de fundo do novo separador
+503	Modo escuro
+504	Escurecer este site mesmo que não tenha tema escuro
+505	Elementos ocultos
+506	Escolher um elemento…
+507	Mostrar novamente
+508	Nada oculto. Escolha algo na página para o ocultar, como uma faixa ou uma barra lateral.
+509	O seu CSS
+510	Repor site
+511	Sites que visitou, para a barra de endereço os poder sugerir
+512	Separadores abertos
+513	Carregam quando clica neles
+514	Escolher ficheiro…
+515	Exporte-as primeiro: no Chrome ou Edge abra Definições › Palavras-passe › Exportar e escolha esse ficheiro
+516	Trazer os seus dados
+517	A sincronizar através de
+518	Sincronizar através de uma pasta
+519	Escolha uma pasta no OneDrive ou Dropbox para partilhar espaços e marcadores entre PCs
+520	Sincronização
+521	Sem conta Aura e sem servidores Aura: os seus dados só vão para onde os puser.
+522	Escolha uma pasta no OneDrive, Dropbox ou iCloud Drive
+523	Nada encontrado para importar
+524	Não foi encontrado histórico novo. Se esse browser estiver aberto, feche-o e tente novamente.
+525	Não foram encontrados separadores abertos. Se esse browser estiver aberto, feche-o e tente novamente.
+526	Importar de outro browser…
+527	O Aura está atualizado
+528	Não foi possível procurar atualizações
+529	Ainda não verificado
+530	Atualizações
+531	Reiniciar para atualizar
+532	Atualizar automaticamente
+533	Transfere em silêncio e instala quando fecha o Aura
+534	Visita de boas-vindas
+535	Mostrar novamente
+536	Repetir a configuração inicial
+537	Software
+538	Ver todos os atalhos e definir os seus
+539	Teclado
+540	Pesquisar no histórico
+541	Limpar a última hora
+542	Limpar todo o histórico…
+543	Limpar todo o histórico?
+544	Pesquisar marcadores
+545	Repor todos os atalhos como vieram no Aura?
+546	Use Ctrl ou Alt com uma tecla, ou uma tecla F.
+547	Teclas fixas
+548	Recomeçar
+549	Repor tudo
+550	Repor todos os atalhos como vieram no Aura
+551	Prima Esc durante a gravação para cancelar. Se escolher um atalho usado por outra ação, essa ação perde-o.
+552	Bem-vindo ao Aura
+553	Torne-o seu
+554	As alterações aparecem logo. Pode ajustá-las mais tarde nas Definições.
+555	Segue o Windows
+556	Claro e arejado
+557	Confortável à noite
+558	Cor do seu primeiro espaço
+559	Onde devem ficar os separadores?
+560	Prima Ctrl+Shift+S para alternar quando quiser.
+561	Os anúncios ficam à porta
+562	Nada da sua navegação sai deste computador a menos que o envie.
+563	As páginas carregam mais depressa e seguem-no menos.
+564	Pesquisar com
+565	Recomendado
+566	Traga os seus marcadores
+567	Copie-os do browser que usava antes. O browser antigo fica intacto.
+568	Nenhum encontrado
+569	Abrir ligações no Aura
+570	O Windows vai abrir a página Aplicações predefinidas para escolher o Aura.
+571	Definir como predefinido…
+572	Está tudo pronto
+573	Adicionar aos marcadores
+574	Abrir numa nova janela
+575	Abra primeiro um site e depois adicione-o como painel
+576	Adicionar o site atual como painel
+577	Adicionar este site como painel
+578	As transferências vão diretamente para a pasta Transferências.
+579	Tornar predefinido…
+580	Endereço DoH
+581	Ainda não há sites
+582	Importar de CSV…
+583	Nenhum
+584	Nenhum separador acordado
+585	Reiniciar o Aura
+586	Imagem…
+587	Verificar agora
+588	Pasta vazia
+589	Um browser calmo e privado para Windows. Os anúncios e rastreadores são bloqueados desde a primeira página que abrir.
+590	Os separadores ficam empilhados à esquerda, com espaço para títulos longos.
+591	Separadores clássicos ao longo do topo da janela.
+592	Alguns atalhos úteis:
+593	Saltar configuração
+594	Começar
+595	Começar a navegar
+596	Idioma do sistema
+597	Clique no cadeado na barra de endereço de um site e ative “Esquecer este site quando o fechar”
+598	Esquecer ao fechar
+599	O Aura elimina os cookies e dados destes sites pouco depois de fechar o último separador.
+600	Sempre ativo
+601	Não é possível desativar estas proteções.
+602	Inicie sessão num site e o Aura vai oferecer-se para a guardar
+603	Os sites onde escolheu “Nunca” aparecem aqui
+604	Nunca guardar para
+605	Por predefinição
+606	Os sites que permite ou bloqueia aparecem aqui
+607	Anúncios permitidos em
+608	Um vídeo em reprodução flutua numa pequena janela quando muda de separador ou minimiza o Aura
+609	Uma janela translúcida
+610	Experimente o uBlock Origin Lite, Bitwarden ou Dark Reader
+611	As extensões podem ver as páginas que visita. Adicione apenas as que forem de confiança.
+612	O Aura lê os ficheiros do outro browser neste PC e não envia nada. Se uma importação não encontrar nada, feche esse browser e tente novamente. Os cookies não são copiados, por isso terá de iniciar sessão nos sites uma vez.
+613	Nada corresponde.
+614	O histórico fica neste PC. Ainda não há nada aqui.
+615	Prima o novo atalho…
+616	Predefinição do site
+617	rastreadores e anúncios bloqueados
+618	Sinal antigo; a maioria dos sites ignora-o
+619	Subscrever uma lista de filtros…
+620	Nada é permitido sem lhe perguntar primeiro. O ecrã inteiro e o bloqueio do ponteiro (para jogos) são sempre permitidos.
+621	bloqueados hoje
+622	Mostrar barra lateral
+623	Prima Ctrl+D em qualquer página para a adicionar aos marcadores.
+624	Sites
+625	Pôr todos os separadores em segundo plano a dormir
+626	Ctrl 1–9 escolhe um separador, Ctrl Shift 1–9 um espaço. Ctrl + e Ctrl – fazem zoom, F5 recarrega, F11 é ecrã inteiro.
+627	{1} de {2} · {3}%
+628	{1} de {2}
+629	{1} · pode fazer alterações ao PC
+630	Parou em {1}
+631	Transferido: {1}
+632	1 separador
+633	{1} separadores
+634	{1} bloqueados
+635	Fechar {1} separadores
+636	Pesquise com {1} ou introduza um site
+637	desde {1}
+638	Desde {1} · {2} de {3} proteções ativas
+639	Memória · {1} em uso
+640	Cor de “{1}”
+641	{1} anúncios e rastreadores bloqueados
+642	{1} · Encontrada em fugas de dados ({2}×)
+643	{1} verificadas
+644	{1} · Use uma palavra-passe diferente em cada site
+645	Guardadas · {1}
+646	Este site não tem uma ligação segura
+647	{host} não suporta HTTPS. Qualquer pessoa na sua rede pode ver ou alterar o que envia e recebe aqui, incluindo palavras-passe.
+648	Voltar
+649	Continuar para {host} (não seguro)
+650	O modo só HTTPS está ativo. Pode desativá-lo em Definições › Privacidade e segurança.
+651	Modo só HTTPS
+652	Abre todos os sites de forma segura e avisa antes de abrir um que não o permita. Os sites da sua rede local não são afetados
+653	{n} separadores duplicados fechados
+654	Não há separadores duplicados
+655	Grupo
+656	Fechar separadores duplicados
+657	Capturar página inteira
+658	Copiado para a área de transferência
+659	Captura de ecrã guardada
+660	Desenhar
+661	Seta
+662	Caixa
+663	Realçar
+664	Texto
+665	Espessura da linha
+666	Capturar página inteira
+667	Guardar como…
+668	Captura de ecrã
+669	Abrir com…
+670	Procurar palavras-passe expostas
+671	Só os primeiros 5 caracteres de uma cópia baralhada de cada palavra-passe vão para o Have I Been Pwned. As suas palavras-passe nunca saem deste PC.
+672	Não foi possível contactar o serviço de verificação
+673	Verifique a ligação e tente novamente
+674	Alterar
+675	Não foram encontradas palavras-passe expostas
+676	Palavras-passe repetidas
+677	Verificação de palavras-passe
+678	(sem nome de utilizador)
+679	Perguntar
+680	Dispositivos MIDI
+681	Dispositivos HID
+682	Dispositivos USB

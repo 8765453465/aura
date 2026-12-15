@@ -15,7 +15,7 @@ module.exports = function features(api) {
   // ───────────────────────── defaults ─────────────────────────
   const D = {
     autoUpdate: true, dns: 'quad9', dnsStrict: false, dnsCustom: '', fingerprint: true, fpAllow: [],
-    forgetSites: [], customFilters: '', filterLists: [], autoPip: true, gameDetect: true, gamePauseMedia: true,
+    forgetSites: [], customFilters: '', filterLists: [], autoPip: true, pipButton: true, gameDetect: true, gamePauseMedia: true,
     passwords: true, pwRequireHello: true, pwNever: [], tabPreviews: true, panelWidth: 380,
   };
   for (const [k, v] of Object.entries(D)) if (!(k in S.settings)) S.settings[k] = v;
@@ -85,6 +85,10 @@ module.exports = function features(api) {
 
   // ───────────────────────── fingerprint shield ─────────────────────────
   const runKey = crypto.randomBytes(16);
+  // ───────────────────────── pop-out button & floating state ─────────────────────────
+  ipcMain.on('aura:pipButton', e => { e.returnValue = S.settings.pipButton !== false; });
+  ipcMain.on('aura:pip', (e, on) => { const r = rt.get(api.tabOfWc(e.sender)); if (r) { r.pip = !!on; if (!on) r.autoPip = false; } });
+
   ipcMain.on('aura:fp', (e, host) => {
     const s = S.settings;
     if (!s.fingerprint || s.fpAllow.includes(host)) { e.returnValue = 0; return; }
@@ -224,6 +228,15 @@ module.exports = function features(api) {
     if (!v || v.disablePictureInPicture || document.pictureInPictureElement) return false;
     try { await v.requestPictureInPicture(); return true; } catch { return false; } })()`;
   const PIP_OFF = `document.pictureInPictureElement ? document.exitPictureInPicture().then(() => true, () => false) : false`;
+  // Leaving Aura (minimising) floats a playing video too; coming back docks it again.
+  hooks.onMinimize = () => {
+    const r = rt.get(activeTabId());
+    if (S.settings.autoPip && r?.view && r.audible) r.view.webContents.executeJavaScript(PIP_ON, true).then(ok => { if (ok) { r.pip = true; r.autoPip = true; } }).catch(() => {});
+  };
+  hooks.onRestore = () => {
+    const r = rt.get(activeTabId());
+    if (r?.view && r.autoPip) { r.autoPip = false; r.pip = false; r.view.webContents.executeJavaScript(PIP_OFF, true).catch(() => {}); }
+  };
   hooks.onActivated = (prevId, id) => {
     const prev = prevId && prevId !== id && rt.get(prevId);
     if (S.settings.autoPip && prev?.view && prev.audible) prev.view.webContents.executeJavaScript(PIP_ON, true).then(ok => { if (ok) prev.pip = true; }).catch(() => {});
@@ -659,9 +672,37 @@ $t.Wait(); [Console]::Out.Write($t.Result)`;
     const l = logins.find(x => x.id === id);
     if (!l || !(await verify('Copy a saved password'))) return false;
     clipboard.writeText(dec(l.password));
-    setTimeout(() => { try { if (clipboard.readText() === dec(l.password)) clipboard.clear(); } catch {} }, 30000);
+    // readText() is async in this Electron; comparing its Promise meant the password was never cleared.
+    setTimeout(async () => { try { if (await clipboard.readText() === dec(l.password)) clipboard.clear(); } catch {} }, 30000);
     toast('Password copied. It clears from the clipboard in 30 seconds.');
     return true;
+  };
+  // Leaked and reused passwords. Each password is hashed (SHA-1) on this PC; only the first 5 characters
+  // of the hash go to Have I Been Pwned, which answers with every leaked hash starting that way ("k-anonymity").
+  // The match happens here, so neither the password nor its full hash ever leaves the PC. Runs only when asked.
+  commands.pwLeakCheck = async () => {
+    const crypto = require('crypto');
+    const items = [];
+    for (const l of logins) {
+      try { const h = crypto.createHash('sha1').update(dec(l.password), 'utf8').digest('hex').toUpperCase(); items.push({ l, pre: h.slice(0, 5), suf: h.slice(5), h }); } catch {}
+    }
+    const found = new Map();
+    try {
+      for (const pre of new Set(items.map(i => i.pre))) {
+        const r = await net.fetch('https://api.pwnedpasswords.com/range/' + pre, { headers: { 'Add-Padding': 'true' }, cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        for (const line of (await r.text()).split(/\r?\n/)) { const [suf, n] = line.trim().split(':'); if (+n > 0) found.set(pre + suf, +n); }
+      }
+    } catch { return { error: true }; }
+    const host = l => { try { return new URL(l.origin).hostname; } catch { return l.origin; } };
+    const seen = {};
+    for (const i of items) seen[i.h] = (seen[i.h] || 0) + 1;
+    const pick = i => ({ id: i.l.id, host: host(i.l), origin: i.l.origin, username: i.l.username || '' });
+    return {
+      checked: items.length, at: Date.now(),
+      leaked: items.filter(i => found.has(i.h)).map(i => ({ ...pick(i), count: found.get(i.h) })),
+      reused: items.filter(i => seen[i.h] > 1).map(pick),
+    };
   };
   commands.pwDelete = id => { logins = logins.filter(l => l.id !== id); saveLogins(); push(); };
   commands.pwImport = async () => {

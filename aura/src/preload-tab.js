@@ -1,6 +1,14 @@
 // Runs in every page frame, sandboxed: Alt+click to peek, real-input timestamps
 // for the pop-up blocker, the fingerprint shield and password save/fill.
 const { ipcRenderer, contextBridge } = require('electron');
+// Aura's HTTPS-only warning page: its two buttons ask Aura to go back or open the site anyway.
+if (location.protocol === 'file:' && /\/ui\/https-warning\.html$/.test(location.pathname)) {
+  window.addEventListener('message', e => {
+    if (e.source !== window || !e.data) return;
+    if (e.data.aura === 'allowHttp') ipcRenderer.send('aura:allowHttp');
+    if (e.data.aura === 'warnBack') ipcRenderer.send('aura:warnBack');
+  });
+}
 
 // ───────── fingerprint shield ─────────
 // Sites can recognise you without cookies by reading canvas pixels, audio
@@ -124,3 +132,77 @@ ipcRenderer.on('aura:pw-generate', (_e, password) => {
   const fields = [...scope.querySelectorAll('input[type=password]')].filter(f => visible(f) && (f === active || !f.value));
   fields.forEach(f => setValue(f, password));
 });
+
+// ───────── pop-out button on videos (like Edge) ─────────
+// Point at a playing video and a "Pop out" button appears; it floats the video in its own small window.
+try {
+  if (ipcRenderer.sendSync('aura:pipButton')) {
+    let host = null, btn = null, cur = null, hideT = 0, raf = 0;
+    const hide = () => { if (btn) btn.classList.remove('on'); };
+    const make = () => {
+      host = document.createElement('aura-pip');
+      host.style.cssText = 'all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0;';
+      const root = host.attachShadow({ mode: 'closed' });
+      root.innerHTML = '<style>button{all:initial;position:fixed;translate:-50% 0;display:flex;align-items:center;gap:7px;height:32px;padding:0 14px 0 11px;border-radius:16px;'
+        + 'background:rgba(28,28,30,.84);color:#fff;font:600 12.5px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;cursor:pointer;white-space:nowrap;'
+        + 'box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(12px);opacity:0;transform:translateY(-4px);'
+        + 'transition:opacity .15s,transform .15s;pointer-events:none}button.on{opacity:1;transform:none;pointer-events:auto}button:hover{background:rgba(48,48,52,.94)}'
+        + 'button:focus-visible{outline:2px solid #9cc9f5;outline-offset:2px}svg{width:16px;height:16px;flex:none}</style>'
+        + '<button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        + '<rect x="2" y="4" width="20" height="16" rx="2.5"/><rect x="11.5" y="11" width="8" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg><span>Pop out</span></button>';
+      btn = root.querySelector('button');
+      const stop = e => { e.stopPropagation(); };
+      btn.addEventListener('pointerdown', stop, true);
+      btn.addEventListener('mousedown', stop, true);
+      btn.addEventListener('click', async e => {
+        e.stopPropagation(); e.preventDefault();
+        const v = cur;
+        if (!v) return;
+        try {
+          if (document.pictureInPictureElement === v) await document.exitPictureInPicture();
+          else {
+            const wasPlaying = !v.paused;
+            await v.requestPictureInPicture();
+            // Some players treat the click as pause; keep a playing video playing.
+            for (const ms of [0, 250, 600]) setTimeout(() => { if (wasPlaying && v.paused) v.play().catch(() => {}); }, ms);
+          }
+        } catch {}
+        hide();
+      }, true);
+      btn.addEventListener('mouseleave', () => { clearTimeout(hideT); hideT = setTimeout(hide, 1200); });
+      (document.documentElement || document.body).appendChild(host);
+    };
+    const find = (x, y) => {
+      for (const v of document.querySelectorAll('video')) {
+        if (v.disablePictureInPicture || !v.videoWidth) continue;
+        const r = v.getBoundingClientRect();
+        if (r.width < 240 || r.height < 135) continue;
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return [v, r];
+      }
+      return null;
+    };
+    addEventListener('pointermove', e => {
+      if (raf || e.pointerType === 'touch') return;
+      const x = e.clientX, y = e.clientY;
+      raf = setTimeout(() => {
+        raf = 0;
+        if (document.fullscreenElement) return hide();
+        const hit = find(x, y);
+        if (!hit) { if (!(btn && btn.matches(':hover'))) hide(); return; }
+        if (!host || !host.isConnected) make();
+        cur = hit[0];
+        const r = hit[1];
+        btn.querySelector('span').textContent = document.pictureInPictureElement === cur ? 'Back to tab' : 'Pop out';
+        btn.style.left = Math.round(r.left + r.width / 2) + 'px';
+        btn.style.top = Math.round(Math.max(r.top, 0) + 12) + 'px';
+        btn.classList.add('on');
+        clearTimeout(hideT);
+        hideT = setTimeout(() => { if (!btn.matches(':hover')) hide(); }, 2500);
+      }, 30);
+    }, { passive: true, capture: true });
+    addEventListener('scroll', hide, { passive: true, capture: true });
+  }
+} catch {}
+// Tell Aura when a video floats or docks, so the tab isn't put to sleep while it plays.
+addEventListener('enterpictureinpicture', () => ipcRenderer.send('aura:pip', true), true);
+addEventListener('leavepictureinpicture', () => ipcRenderer.send('aura:pip', false), true);

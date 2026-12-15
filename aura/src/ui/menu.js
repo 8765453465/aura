@@ -6,6 +6,11 @@ const DOT = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="curr
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 
 const IC = {
+  warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+  folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  list: '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   unlock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
   volume: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
@@ -42,7 +47,7 @@ function build(items, level) {
     if (it.info && it.sub) return `<div class="item info note"><span><b>${esc(it.label)}</b>${esc(it.sub)}</span></div>`;
     if (it.icon || it.toggle || it.sub) {
       const right = it.toggle ? `<span class="tg ${it.checked ? 'on' : ''}"></span>` : it.submenu ? `<span class="sub">${CHEV}</span>` : it.external ? `<span class="sub">${svg('open')}</span>` : '';
-      return `<div class="item rich ${it.enabled === false ? 'dis' : ''} ${it.danger ? 'danger' : ''}" data-i="${i}">
+      return `<div class="item rich ${it.enabled === false ? 'dis' : ''} ${it.danger ? 'danger' : ''}" data-i="${i}"${it.key ? ` data-key="${esc(it.key)}"` : ''}>
         <span class="ico">${svg(it.icon)}</span><span class="two"><span class="lbl">${esc(it.label)}</span>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>${right}</div>`;
     }
     if (it.info && it.sub) return `<div class="item info note"><span><b>${esc(it.label)}</b>${esc(it.sub)}</span></div>`;
@@ -113,6 +118,11 @@ function activate(level, index) {
 }
 
 function reset() { closeFrom(0); focus = null; px = py = -1; backdrop = null; }
+
+window.menu.onPatch?.(list => list.forEach(p => {
+  const el = document.querySelector(`.item[data-key="${CSS.escape(p.key)}"] small`);
+  if (el && el.textContent !== p.sub) el.textContent = p.sub;
+}));
 
 window.menu.onShow(d => {
   reset();

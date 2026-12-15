@@ -1,0 +1,682 @@
+1	Kişisel
+2	Bebek mavisi
+3	Lavanta
+4	Nane
+5	Şeftali
+6	Pembe
+7	Tereyağı
+8	Leylak
+9	Su yeşili
+10	Grafit
+11	Renk
+12	Ayarlar
+13	Geçmiş
+14	İndirilenler
+15	Yer imleri
+16	Sekmeler
+17	Aç
+18	İptal
+19	Kapat
+20	Sil
+21	Kaldır
+22	Yeniden adlandır…
+23	Kaydet
+24	Düzenle
+25	Bitti
+26	İleri
+27	Devam
+28	Geri
+29	İleri
+30	Yenile
+31	Göster
+32	Sıfırla
+33	Temizle
+34	Durdur
+35	Daha fazla
+36	Ara
+37	Ad
+38	Klasör
+39	Alan
+40	Alanlar
+41	Pencere
+42	Yeniden başlat
+43	Sürdür
+44	Güncelle
+45	Boş
+46	Bilinmiyor
+47	Mevcut
+48	Denetlendi
+49	Geçerli
+50	Uykuda
+51	Bugün
+52	Dün
+53	Asla
+54	Otomatik
+55	Açık
+56	Koyu
+57	Sepya
+58	Daha küçük
+59	Yazı tipi
+60	İzin ver
+61	Engelle
+62	İzin verildi
+63	Engellendi
+64	Hatırla
+65	Enter
+66	Geri al
+67	Yinele
+68	Kes
+69	Kopyala
+70	Yapıştır
+71	Tümünü seç
+72	Düz metin olarak yapıştır
+73	Varsayılan
+74	Tümü
+75	Yükleniyor…
+76	Denetleniyor…
+77	Kenar çubuğu
+78	Üstte
+79	Yeni sekme
+80	Yeni sekme
+81	Sekmeyi kapat
+82	Kapatılan sekmeyi yeniden aç
+83	Kapatılan sekmeyi yeniden aç
+84	Yeni gizli sekme
+85	Yeni gizli sekme
+86	Sonraki sekme
+87	Önceki sekme
+88	Tüm alanlarda sekme ara
+89	Tüm alanlarda sekme ara
+90	Sekme ara
+91	Bölünmüş görünüm
+92	Bölünmüş görünüm
+93	Gezinme
+94	Adres çubuğu
+95	Sayfada bul
+96	Sayfada bul
+97	Okuyucu
+98	Kayan video
+99	Kayan video
+100	Bir videoyu kayan pencerede oynat
+101	Kaydetme
+102	Bu sayfayı yer imlerine ekle
+103	Okuma listesine ekle
+104	Okuma listesi
+105	Kenar çubuğunu gizle
+106	Kenar çubuğunu gizle
+107	Kenar çubuğu / sekmeler üstte
+108	Yer imleri çubuğu
+109	Yer imleri çubuğu
+110	Geliştirici araçları
+111	İncele
+112	Sekmeye git
+113	Yeni sekme veya arama
+114	Yakınlaştır
+115	Uzaklaştır
+116	Gerçek boyut
+117	Bağlantıyı yeni sekmede aç
+118	Bağlantıyı bölünmüş görünümde aç
+119	Bağlantıyı önizle
+120	Bağlantıyı gizli sekmede aç
+121	Bağlantıyı kopyala
+122	Resmi yeni sekmede aç
+123	Resmi kaydet…
+124	Resmi kopyala
+125	Resim adresini kopyala
+126	Sayfayı yakala
+127	Sayfayı çevir
+128	Bölünmüş görünümde aç
+129	Sabitlemeyi kaldır
+130	Çoğalt
+131	Adresi kopyala
+132	Uyanık tut
+133	Şimdi uyut
+134	Sesi aç
+135	Sessize al
+136	Klasöre taşı
+137	Yeni klasör…
+138	Yeni klasör
+139	Klasör adı
+140	Klasörden çıkar
+141	Alana taşı
+142	Alttaki sekmeleri kapat
+143	Diğer sekmeleri kapat
+144	Sabitlenmiş sekmeyi sıfırla
+145	Yeni sekmede aç
+146	Gizli sekmede aç
+147	Bir sekmede aç
+148	Bir sekmede aç
+149	Yer imini yeniden adlandır
+150	Öğeyi gizle…
+151	Sayfadaki öğeyi gizle…
+152	Siteyi yan panel olarak ekle
+153	Geçerli sayfayı panelin ana sayfası yap
+154	Paneli kaldır
+155	Paneli kapat
+156	Açılır pencere engellendi
+157	Sayfa yakalandı
+158	Yer imi kaldırıldı
+159	Yer imlerine eklendi
+160	Yeniden başlattıktan sonra etkili olur
+161	Geçmiş temizlendi
+162	Çerezler, site verileri, önbellek ve geçmiş temizlendi
+163	Uzantı bu oturum için yüklendi
+164	Yüklenemedi:
+165	Arka plandaki sekmeler uykuda
+166	Aura beklenmedik şekilde kapandı. Sekmeleriniz ve alanlarınız geri geldi.
+167	Bu sürümde güncellemeler ayarlanmamış
+168	Güncellemeler yüklü uygulamada çalışır
+169	Güncelleme sunucusuna ulaşılamadı
+170	Gizlemek için bir şeye tıklayın · İptal için Esc
+171	Bu sitede gizlendi
+172	Bu sayfada kayan pencerede oynatılacak video yok
+173	Bu site videosunun kayan pencerede oynatılmasına izin vermiyor
+174	Kaydetmek için bir sayfa açın
+175	Zaten okuma listenizde
+176	Okuma listesine kaydedildi, çevrimdışı kullanılabilir
+177	Okuma listesine kaydedildi
+178	Parola kaydedildi, Windows tarafından korunuyor
+179	Önce giriş formuna tıklayın
+180	Güçlü parola dolduruldu ve kopyalandı. Aura kaydetmeyi önerecek.
+181	Parola kopyalandı. 30 saniye içinde panodan silinecek.
+182	Bu dosya bir parola dışa aktarımına benzemiyor
+183	Okuyucu bu sayfa için kullanılamıyor
+184	Site verileri temizlendi
+185	İzin sıfırlandı
+186	Çerezler temizlendi
+187	Site depolaması temizlendi
+188	Önbellek temizlendi
+189	Bu sayfa çalışmayı durdurdu
+190	Aura geri kalan her şeyi çalışır durumda tuttu.
+191	Klasörde göster
+192	Akış yüklenemedi
+193	İndirme tamamlandı
+194	Bu dosya taşınmış veya silinmiş
+195	İptal edildi
+196	Bağlantı kesildi · yeniden deneniyor…
+197	Durdu. Yeniden indirmeyi deneyin.
+198	Henüz bir şey indirilmedi
+199	İndirilenler klasörünü aç
+200	Tüm indirilenleri gör
+201	bilgisayarınızda değişiklik yapabilir
+202	bilinmeyen bir site
+203	{name} açılsın mı?
+204	Bu dosya program çalıştırabilir ve bilgisayarınızda değişiklik yapabilir. {host} kaynağından geldi. Yalnızca bu siteye güveniyorsanız açın.
+205	Bitti · {size} · açmak için tıklayın
+206	Bitti · {size} · bilgisayarınızda değişiklik yapabilir
+207	{size} noktasında durdu · sürdürmek için tıklayın
+208	İndirilenler klasörü
+209	Yeni canlı klasör…
+210	Yeni canlı klasör
+211	Yeni canlı klasör (RSS)
+212	Yeni alan…
+213	Yeni alan
+214	Yeni alan
+215	Sekmeler üstte
+216	Sekmeler üstte / yanda
+217	Kendi çerezleri ve oturumları
+218	Çerezleri ve oturumları paylaşır
+219	Bu alanın çerezlerini ve verilerini temizle…
+220	Alanı yeniden adlandır
+221	Alanı sil
+222	Klasörü yeniden adlandır
+223	Akışı yenile
+224	Tümünü okundu işaretle
+225	Klasörü sil (sekmeleri koru)
+226	Klasörü sil ve sekmeleri kapat
+227	Bu alanı düzenle
+228	Alan seçenekleri
+229	Ad, ör. İş
+230	Aynı sitelerde oturumunuz açık kalsın. Uzantılar burada çalışır.
+231	Sıfırdan başla
+232	Kendi çerezleri, oturumları ve site verileri; diğer tüm alanlardan ayrı. Uzantılar burada çalışmaz.
+233	Bu işlem geri alınamaz.
+234	Yeniden boyutlandırmak için sürükleyin
+235	Uzantılar
+236	Uzantı
+237	Tam erişim
+238	Bu uzantılar ziyaret ettiğiniz sitelerdeki bilgileri görebilir ve değiştirebilir.
+239	Henüz uzantı yok
+240	Chrome Web Mağazası'ndan ekleyin. Chrome'daki gibi çalışırlar.
+241	Araç çubuğundan kaldır
+242	Araç çubuğuna sabitle
+243	Seçenekler
+244	Chrome Web Mağazası'nda görüntüle
+245	Aura'dan kaldır
+246	Uzantıları yönet
+247	Daha fazla uzantı bul
+248	Uzantı edin…
+249	Uzantı edin
+250	Paketlenmemiş bir uzantı klasörü seçin
+251	Bu uzantı kaldırılsın mı?
+252	Herhangi bir uzantıda “Chrome'a ekle”ye tıklayın
+253	Paketlenmemiş yükle
+254	Seç…
+255	Geliştiriciler için
+256	Düz
+257	Şafak
+258	Okyanus
+259	Orman
+260	Gün batımı
+261	Saat
+262	Favoriler
+263	En çok ziyaret edilenler
+264	En çok ziyaret edilenler
+265	Son ziyaret edilenler
+266	Son ziyaret edilenler
+267	Gizlilik raporu
+268	Gizlilik raporu
+269	Duvar kâğıdı
+270	Resim seç…
+271	Resimler
+272	İyi geceler
+273	Günaydın
+274	İyi günler
+275	İyi akşamlar
+276	Başlangıç sayfasını özelleştir
+277	Gizli gezinme
+278	Geçmiş, çerez veya site verisi tutulmaz
+279	Normal sekmelerinizden ve oturumlarınızdan ayrı
+280	Son gizli sekme kapanınca her şey silinir
+281	Sizinle ilgili hiçbir şey bu bilgisayardan çıkmaz
+282	Gizli — arayın veya bir web sitesi yazın
+283	Arayın veya bir web sitesi yazın
+284	Güvenli bağlantı
+285	Güvenli değil
+286	Sonuç yok
+287	Kamera ve mikrofon
+288	Konum
+289	Bildirimler
+290	Pano
+291	Ekran paylaşımı
+292	Seri bağlantı noktaları
+293	Boşta kalma algılama
+294	Bağlantı güvenli
+295	Bağlantı güvenli değil
+296	Buradan gönderdikleriniz yolda şifrelenir.
+297	Buradan gönderdiklerinizi başkaları okuyabilir.
+298	Sertifika Windows tarafından doğrulandı.
+299	Parola veya kart bilgisi girmeyin.
+300	Ses
+301	Bu sekmede sessiz
+302	İzin verildi (varsayılan)
+303	Sekme uykuda
+304	Reklamları ve izleyicileri engelle
+305	Her yerde kapalı
+306	Kapattığımda bu siteyi unut
+307	Hiçbir sekmede açık kalmayınca çerezlerini ve verilerini siler
+308	Parmak izi koruması
+309	Yenileyince etkili olur
+310	Bu siteyi özelleştir…
+311	Koyu mod, yazı tipleri, gizli öğeler, kendi CSS'iniz
+312	Çerezler ve site verileri
+313	Temizle ve yenile
+314	Site ayarları
+315	Sıfırla (bir dahaki sefere sor)
+316	Bu site hiçbir şey istemedi
+317	%100'e sıfırla
+318	Tüm site izinleri…
+319	Bu sitede engelle
+320	Reklamları ve izleyicileri her yerde engelle
+321	Üçüncü taraf çerezleri gizle
+322	Gizlilik ayarları…
+323	Site bilgileri
+324	Reklamlar ve izleyiciler
+325	İzin verme
+326	Parolalarınızı korumak için Windows Ayarları'nda Windows Hello'yu (PIN, yüz veya parmak izi) kurun.
+327	Parolalar
+328	Bu site için kayıtlı parola yok
+329	Parolaları yönet
+330	Güçlü parola öner
+331	Kayıtlı parolayı doldur…
+332	Kayıtlı parolalarınızı gösterin
+333	Kayıtlı bir parolayı kopyala
+334	Parolaları içe aktar (Chrome, Edge, Brave veya Bitwarden CSV'si)
+335	Kayıtlı parolalar
+336	Windows ile şifrelenir, asla eşitlenmez.
+337	Bu site için asla
+338	Şimdi değil
+339	Parolayı kopyala
+340	Kayıtlı parola yok
+341	Parolaları gizle
+342	Parolaları göster…
+343	Bu kayıtlı parola silinsin mi?
+344	Bellek ve uyuyan sekmeler
+345	Arka plandaki sekmeleri uyut
+346	Tarama verilerini temizle
+347	Çerezler, site verileri, önbellek ve geçmiş temizlensin mi?
+348	Camı aç/kapat
+349	Hızlı işlemler
+350	Web sitesini aç
+351	Öneriler
+352	Sekmeye geç
+353	İşlemler
+354	Eşleşen sekme yok
+355	Genel
+356	Gizlilik ve güvenlik
+357	Site izinleri
+358	Performans
+359	Görünüm
+360	Klavye kısayolları
+361	Klavye kısayolları
+362	İçe aktar ve eşitle
+363	Aura hakkında
+364	Kapat (Esc)
+365	Aura varsayılan tarayıcınız
+366	Özel…
+367	Dil
+368	Windows ile aynı
+369	Menüler, ayarlar ve mesajlar
+370	Aura açıldığında
+371	Son oturumu geri yükle
+372	Yeni sekme aç
+373	Sekme konumu
+374	Ctrl+Shift+S değiştirir
+375	Yer imleri çubuğunu göster
+376	Tam web adresini göster
+377	Yalnızca site adı yerine
+378	Varsayılan tarayıcı
+379	Diğer uygulamalardaki bağlantıları Aura'da aç
+380	Sekme önizlemeleri
+381	Görmek için kenar çubuğundaki bir sekmenin üzerine gelin
+382	Paneller, sohbet veya müzik çalar gibi bir siteyi baktığınız şeyin yanında açık tutar.
+383	Arama motoru
+384	Özel adres
+385	Arama terimleri için %s kullanın
+386	Arama önerileri
+387	Kapalıyken yazarken hiçbir şey gönderilmez
+388	Sayfaları şu dile çevir
+389	Yeni sekme sayfası
+390	Dosyaları şuraya kaydet
+391	Değiştir…
+392	Her dosyanın nereye kaydedileceğini sor
+393	Site kısayolları
+394	Adres çubuğuna bir anahtar kelime ve boşluk yazın, ör. “yt kediler”.
+395	Yeni site kısayolu
+396	Anahtar kelime, ör. yt
+397	Telemetri, çökme raporu veya kullanım verisi yok
+398	Gerçek IP adresiniz WebRTC'den gizlenir
+399	Bağlantı izleme pingleri engellenir
+400	Google hizmetlerine arka plan çağrısı yok
+401	Gizli sekmeler iz bırakmaz
+402	Çerez uyarıları ve kötü amaçlı alan adları da
+403	Siteler arası izlemeyi önle
+404	Siteler sizi üçüncü taraf çerezlerle takip edemez
+405	Bağlantılardaki izlemeyi kaldır
+406	Adreslerden utm_, fbclid, gclid ve benzerlerini siler
+407	Nereden geldiğinizi gizle
+408	Diğer siteler yalnızca alan adını görür, sayfanın tamamını asla
+409	Açılır pencereleri engelle
+410	Tıklamadan açılan pencereler
+411	Global Privacy Control
+412	Sitelerden verilerinizi satmamalarını veya paylaşmamalarını ister
+413	“İzleme” isteği gönder
+414	Parmak izi koruması
+415	Sitelerin bilgisayarınızı grafik, ses ve donanımından tanımasını engeller
+416	İzleme
+417	Şifreli DNS
+418	Quad9 (İsviçre)
+419	Mullvad, reklam engellemeli
+420	Kapalı (Windows DNS'ini kullan)
+421	Ziyaret ettiğiniz siteleri ağınızdan ve internet sağlayıcınızdan gizler
+422	Asla şifresiz DNS'e geri dönme
+423	Sayfalar veri sızdırmak yerine açılmaz. Bazı iş veya okul ağlarında sorun çıkarabilir
+424	Unutmayı durdur
+425	Bu sayfadaki bir öğeyi gizle
+426	Seç…
+427	Afişlere, katmanlara veya kenar çubuklarına tıklayarak onları kalıcı olarak kaldırın. Sağ tık menüsünde de var
+428	Filtrelerim
+429	Satır başına bir kural, Adblock Plus / uBlock biçiminde, ör. ||example.com^ veya example.com##.banner
+430	İçerik engelleme
+431	Önce HTTPS dene
+432	Site sunuyorsa güvenli bağlantı kullanır
+433	Otomatik oynatma
+434	Etkileşim kurana kadar bekle
+435	Güvenlik
+436	Aura kapanınca geçmişi temizle
+437	Aura kapanınca çerezleri ve site verilerini temizle
+438	Her seferinde sitelerden çıkış yapmış olursunuz
+439	Çerezler
+440	Sitelerden çıkış yapmanızı sağlar
+441	Site depolaması
+442	Kayıtlı çevrimdışı veriler ve service worker'lar
+443	Önbellek
+444	Sayfaları daha hızlı yüklemek için tutulan resimler ve dosyalar
+445	Tümünü temizle…
+446	Tümünü temizle
+447	Çerezler, site verileri, önbellek ve geçmiş
+448	Verileriniz
+449	Bu bilgisayarda kayıtlı, Windows ile şifreli, Windows Hello ile açılır
+450	Windows Hello bu bilgisayarda hazır
+451	Windows Hello kurulu değil, bu yüzden Aura bunun yerine onay ister
+452	Parolaları kaydetmeyi öner
+453	Aura giriş yaptıktan sonra sorar. Gizli sekmelerde asla
+454	Doldurmadan önce Windows Hello iste
+455	Parolalar Windows hesabınızla şifrelenir ve bu bilgisayardan asla çıkmaz, eşitlenmez.
+456	Henüz hiçbir site sormadı
+457	Yeniden engelle
+458	Engelleme sayacı sıfırlansın mı?
+459	Bir filtre listesine abone ol
+460	Tarama verilerini temizle…
+461	Etkin olmayan sekmeleri uyut
+462	5 dakika sonra
+463	10 dakika sonra
+464	20 dakika sonra
+465	1 saat sonra
+466	4 saat sonra
+467	12 saat sonra
+468	Bir gün sonra
+469	Bir hafta sonra
+470	Uyuyan sekmeler bellek kullanmaz
+471	Unutulan sekmeleri kapat
+472	Sabitlenmiş sekmeler ve klasörler korunur
+473	Arka plandaki sekmeleri yavaşlat
+474	Gizli sekmeler CPU tasarrufu için zamanlayıcıları daha seyrek çalıştırır. Görmediğiniz sekmeler hiçbir şey çizmez
+475	Mini oynatıcı
+476	Videolarda çıkarma düğmesi
+477	Edge'deki gibi Çıkar düğmesini görmek için bir videonun üzerine gelin
+478	Bir sekmeye sağ tıklayıp Uyanık tut'u seçerek hariç tutun.
+479	Oyun modu
+480	Bir oyuna geçtiğinizde Aura önceliğini düşürür ve sekmeleri uyutur
+481	Tam ekran oyunları algıla
+482	Aura başka bir ekranda açık kalsa bile oyun modunu açar
+483	Oyun başlayınca video ve müziği duraklat
+484	Donanım hızlandırma
+485	GPU'yu oyunlara bırakmak için kapatın. Yeniden başlatma gerekir
+486	Yumuşak kaydırma
+487	Yeniden başlatma gerekir
+488	Oyun
+489	Uyku
+490	Pastel boya dokunuşları
+491	Elle çizilmiş harfler, karalama düğmeler ve biraz kâğıt dokusu
+492	Cam
+493	Uyarlanabilir cam
+494	Pencere bulunduğunuz sayfanın renklerini alır
+495	Hareketi azalt
+496	Arayüz animasyonlarını kapatır
+497	Açık kalan sayfaları koyulaştır
+498	Koyu modda. Yeniden başlatma gerekir
+499	Varsayılan sayfa yakınlaştırması
+500	Ctrl + ve Ctrl − bunu site başına değiştirir
+501	Sayfalar
+502	Yeni sekme duvar kâğıdı
+503	Koyu mod
+504	Koyu teması olmasa bile bu siteyi koyulaştır
+505	Gizli öğeler
+506	Bir öğe seç…
+507	Yeniden göster
+508	Gizli bir şey yok. Afiş veya kenar çubuğu gibi gizlenecek bir şey seçin.
+509	CSS'iniz
+510	Siteyi sıfırla
+511	Adres çubuğunun önerebilmesi için ziyaret ettiğiniz siteler
+512	Açık sekmeler
+513	Tıkladığınızda yüklenir
+514	Dosya seç…
+515	Önce dışa aktarın: Chrome veya Edge'de Ayarlar › Parolalar › Dışa aktar'ı açıp o dosyayı seçin
+516	Verilerinizi getirin
+517	Eşitleme yolu
+518	Bir klasörle eşitle
+519	Alanları ve yer imlerini bilgisayarlar arasında paylaşmak için OneDrive veya Dropbox'ta bir klasör seçin
+520	Eşitleme
+521	Aura hesabı ve Aura sunucusu yok: verileriniz yalnızca koyduğunuz yere gider.
+522	OneDrive, Dropbox veya iCloud Drive'da bir klasör seçin
+523	İçe aktarılacak bir şey bulunamadı
+524	Yeni geçmiş bulunamadı. O tarayıcı açıksa kapatıp yeniden deneyin.
+525	Açık sekme bulunamadı. O tarayıcı açıksa kapatıp yeniden deneyin.
+526	Başka bir tarayıcıdan içe aktar…
+527	Aura güncel
+528	Güncellemeler denetlenemedi
+529	Henüz denetlenmedi
+530	Güncellemeler
+531	Güncellemek için yeniden başlat
+532	Otomatik güncelle
+533	Sessizce indirir ve Aura'yı kapattığınızda kurar
+534	Hoş geldin turu
+535	Yeniden göster
+536	Kurulumu yeniden yap
+537	Yazılım
+538	Tüm kısayolları görün ve kendinizinkini belirleyin
+539	Klavye
+540	Geçmişte ara
+541	Son saati temizle
+542	Tüm geçmişi temizle…
+543	Tüm geçmiş temizlensin mi?
+544	Yer imlerinde ara
+545	Tüm kısayollar Aura'nın varsayılanlarına dönsün mü?
+546	Ctrl veya Alt ile bir tuş ya da bir F tuşu kullanın.
+547	Sabit tuşlar
+548	Baştan başla
+549	Tümünü sıfırla
+550	Tüm kısayolları Aura'nın varsayılanlarına döndür
+551	Kayıt sırasında iptal için Esc'ye basın. Başka bir işlemin kullandığı kısayolu seçerseniz o işlem kısayolunu kaybeder.
+552	Aura'ya hoş geldiniz
+553	Kendinize göre ayarlayın
+554	Değişiklikler hemen görünür. Daha sonra Ayarlar'dan düzenleyebilirsiniz.
+555	Windows'u izler
+556	Aydınlık ve ferah
+557	Gece göz yormaz
+558	İlk alanınızın rengi
+559	Sekmeler nerede olsun?
+560	İstediğiniz zaman değiştirmek için Ctrl+Shift+S'ye basın.
+561	Reklamlar sekip gider
+562	Gönderdikleriniz dışında gezinmenizle ilgili hiçbir şey bu bilgisayardan çıkmaz.
+563	Sayfalar daha hızlı yüklenir ve sizi daha az izler.
+564	Şununla ara
+565	Önerilen
+566	Yer imlerinizi getirin
+567	Önceki tarayıcınızdan kopyalayın. Eski tarayıcınız değişmez.
+568	Bulunamadı
+569	Bağlantıları Aura'da aç
+570	Aura'yı seçebilmeniz için Windows Varsayılan uygulamalar sayfasını açacak.
+571	Varsayılan yap…
+572	Her şey hazır
+573	Yer imi ekle
+574	Yeni pencerede aç
+575	Önce bir web sitesi açın, sonra panel olarak ekleyin
+576	Geçerli siteyi panel olarak ekle
+577	Bu siteyi panel olarak ekle
+578	İndirilenler doğrudan İndirilenler klasörünüze gider.
+579	Varsayılan yap…
+580	DoH adresi
+581	Henüz site yok
+582	CSV'den içe aktar…
+583	Yok
+584	Uyanık sekme yok
+585	Aura'yı yeniden başlat
+586	Resim…
+587	Şimdi denetle
+588	Boş klasör
+589	Windows için sakin ve gizli bir tarayıcı. Reklamlar ve izleyiciler açtığınız ilk sayfadan itibaren engellenir.
+590	Sekmeler solda alt alta dizilir, uzun başlıklara yer kalır.
+591	Pencerenin üstünde klasik sekmeler.
+592	İşe yarar birkaç kısayol:
+593	Kurulumu atla
+594	Başlayalım
+595	Gezinmeye başla
+596	Sistem dili
+597	Bir sitenin adres çubuğundaki kilide tıklayın ve “Kapattığımda bu siteyi unut”u açın
+598	Kapatınca unut
+599	Aura bu sitelerin çerezlerini ve verilerini son sekmeleri kapandıktan kısa süre sonra siler.
+600	Her zaman açık
+601	Bunlar kapatılamaz.
+602	Bir siteye giriş yapın, Aura kaydetmeyi önerecek
+603	“Asla” seçtiğiniz siteler burada görünür
+604	Şunlar için asla kaydedilmez
+605	Varsayılan olarak
+606	İzin verdiğiniz veya engellediğiniz siteler burada görünür
+607	Reklamlara izin verilen yerler
+608	Sekme değiştirdiğinizde veya Aura'yı küçülttüğünüzde oynayan video küçük bir pencerede kayar
+609	Yarı saydam bir pencere
+610	uBlock Origin Lite, Bitwarden veya Dark Reader'ı deneyin
+611	Uzantılar ziyaret ettiğiniz sayfaları görebilir. Yalnızca güvendiklerinizi ekleyin.
+612	Aura diğer tarayıcının bu bilgisayardaki dosyalarını okur ve hiçbir şey yüklemez. İçe aktarma bir şey bulamazsa o tarayıcıyı kapatıp yeniden deneyin. Çerezler kopyalanmaz, bu yüzden sitelere bir kez yeniden giriş yaparsınız.
+613	Eşleşme yok.
+614	Geçmiş bu bilgisayarda kalır. Henüz bir şey yok.
+615	Yeni kısayola basın…
+616	Site varsayılanı
+617	izleyici ve reklam engellendi
+618	Eski bir sinyal; çoğu site yok sayar
+619	Bir filtre listesine abone ol…
+620	Size sormadan hiçbir şeye izin verilmez. Tam ekran ve işaretçi kilidi (oyunlar için) her zaman serbesttir.
+621	bugün engellendi
+622	Kenar çubuğunu göster
+623	Herhangi bir sayfada yer imi eklemek için Ctrl+D'ye basın.
+624	Siteler
+625	Arka plandaki tüm sekmeleri uyut
+626	Ctrl 1–9 bir sekme, Ctrl Shift 1–9 bir alan seçer. Ctrl + ve Ctrl – yakınlaştırır, F5 yeniler, F11 tam ekrandır.
+627	{1} / {2} · %{3}
+628	{1} / {2}
+629	{1} · bilgisayarınızda değişiklik yapabilir
+630	{1} noktasında durdu
+631	İndirildi: {1}
+632	1 sekme
+633	{1} sekme
+634	{1} engellendi
+635	{1} sekmeyi kapat
+636	{1} ile arayın veya bir web sitesi yazın
+637	{1} tarihinden beri
+638	{1} tarihinden beri · {3} korumanın {2} tanesi açık
+639	Bellek · {1} kullanımda
+640	“{1}” rengi
+641	{1} reklam ve izleyici engellendi
+642	{1} · Veri sızıntılarında bulundu ({2}×)
+643	{1} denetlendi
+644	{1} · Her sitede farklı bir parola kullanın
+645	Kayıtlı · {1}
+646	Bu sitenin güvenli bağlantısı yok
+647	{host} HTTPS desteklemiyor. Ağınızdaki herkes burada gönderip aldıklarınızı, parolalar dahil, görebilir veya değiştirebilir.
+648	Geri dön
+649	{host} sitesine devam et (güvenli değil)
+650	Yalnızca HTTPS modu açık. Ayarlar › Gizlilik ve güvenlik bölümünden kapatabilirsiniz.
+651	Yalnızca HTTPS modu
+652	Her siteyi güvenli açar ve açamadığı birini açmadan önce uyarır. Kendi ağınızdaki siteler etkilenmez
+653	{n} yinelenen sekme kapatıldı
+654	Yinelenen sekme yok
+655	Grup
+656	Yinelenen sekmeleri kapat
+657	Tüm sayfayı yakala
+658	Panoya kopyalandı
+659	Ekran görüntüsü kaydedildi
+660	Çiz
+661	Ok
+662	Kutu
+663	Vurgula
+664	Metin
+665	Çizgi kalınlığı
+666	Tüm sayfayı yakala
+667	Farklı kaydet…
+668	Ekran görüntüsü
+669	Birlikte aç…
+670	Sızdırılmış parolaları denetle
+671	Have I Been Pwned'e her parolanın karıştırılmış bir kopyasının yalnızca ilk 5 karakteri gider. Parolalarınız bu bilgisayardan asla çıkmaz.
+672	Denetim hizmetine ulaşılamadı
+673	Bağlantınızı kontrol edip yeniden deneyin
+674	Değiştir
+675	Sızdırılmış parola bulunamadı
+676	Tekrar kullanılan parolalar
+677	Parola denetimi
+678	(kullanıcı adı yok)
+679	Sor
+680	MIDI aygıtları
+681	HID aygıtları
+682	USB aygıtları

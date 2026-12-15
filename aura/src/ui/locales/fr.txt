@@ -1,0 +1,682 @@
+1	Personnel
+2	Bleu layette
+3	Lavande
+4	Menthe
+5	Pêche
+6	Rose poudré
+7	Beurre
+8	Lilas
+9	Turquoise
+10	Graphite
+11	Couleur
+12	Paramètres
+13	Historique
+14	Téléchargements
+15	Favoris
+16	Onglets
+17	Ouvrir
+18	Annuler
+19	Fermer
+20	Supprimer
+21	Retirer
+22	Renommer…
+23	Enregistrer
+24	Modifier
+25	Terminé
+26	Suivant
+27	Continuer
+28	Précédent
+29	Suivant
+30	Actualiser
+31	Afficher
+32	Réinitialiser
+33	Effacer
+34	Arrêter
+35	Plus
+36	Rechercher
+37	Nom
+38	Dossier
+39	Espace
+40	Espaces
+41	Fenêtre
+42	Redémarrer
+43	Reprendre
+44	Mettre à jour
+45	Vide
+46	Inconnu
+47	Disponible
+48	Vérifié
+49	Actuel
+50	En veille
+51	Aujourd’hui
+52	Hier
+53	Jamais
+54	Automatique
+55	Clair
+56	Sombre
+57	Sépia
+58	Plus petit
+59	Police
+60	Autoriser
+61	Bloquer
+62	Autorisé
+63	Bloqué
+64	Mémoriser
+65	Entrée
+66	Annuler
+67	Rétablir
+68	Couper
+69	Copier
+70	Coller
+71	Tout sélectionner
+72	Coller en texte brut
+73	Par défaut
+74	Tout
+75	Chargement…
+76	Vérification…
+77	Barre latérale
+78	En haut
+79	Nouvel onglet
+80	Nouvel onglet
+81	Fermer l’onglet
+82	Rouvrir l’onglet fermé
+83	Rouvrir l’onglet fermé
+84	Nouvel onglet privé
+85	Nouvel onglet privé
+86	Onglet suivant
+87	Onglet précédent
+88	Rechercher des onglets dans tous les espaces
+89	Rechercher des onglets dans tous les espaces
+90	Rechercher des onglets
+91	Vue partagée
+92	Vue partagée
+93	Navigation
+94	Barre d’adresse
+95	Rechercher dans la page
+96	Rechercher dans la page
+97	Lecteur
+98	Vidéo flottante
+99	Vidéo flottante
+100	Faire flotter une vidéo
+101	Enregistrement
+102	Ajouter cette page aux favoris
+103	Ajouter à la liste de lecture
+104	Liste de lecture
+105	Masquer la barre latérale
+106	Masquer la barre latérale
+107	Barre latérale / onglets en haut
+108	Barre des favoris
+109	Barre des favoris
+110	Outils de développement
+111	Inspecter
+112	Aller à l’onglet
+113	Nouvel onglet ou recherche
+114	Zoom avant
+115	Zoom arrière
+116	Taille réelle
+117	Ouvrir le lien dans un nouvel onglet
+118	Ouvrir le lien en vue partagée
+119	Aperçu du lien
+120	Ouvrir le lien dans un onglet privé
+121	Copier le lien
+122	Ouvrir l’image dans un nouvel onglet
+123	Enregistrer l’image…
+124	Copier l’image
+125	Copier l’adresse de l’image
+126	Capturer la page
+127	Traduire la page
+128	Ouvrir en vue partagée
+129	Détacher
+130	Dupliquer
+131	Copier l’adresse
+132	Garder actif
+133	Mettre en veille
+134	Réactiver le son
+135	Couper le son
+136	Déplacer vers un dossier
+137	Nouveau dossier…
+138	Nouveau dossier
+139	Nom du dossier
+140	Retirer du dossier
+141	Déplacer vers un espace
+142	Fermer les onglets en dessous
+143	Fermer les autres onglets
+144	Réinitialiser l’onglet épinglé
+145	Ouvrir dans un nouvel onglet
+146	Ouvrir dans un onglet privé
+147	Ouvrir dans un onglet
+148	Ouvrir dans un onglet
+149	Renommer le favori
+150	Masquer un élément…
+151	Masquer un élément de la page…
+152	Ajouter le site comme panneau latéral
+153	Définir cette page comme accueil du panneau
+154	Retirer le panneau
+155	Fermer le panneau
+156	Fenêtre pop-up bloquée
+157	Page capturée
+158	Favori supprimé
+159	Ajouté aux favoris
+160	Prend effet après redémarrage
+161	Historique effacé
+162	Cookies, données de sites, cache et historique effacés
+163	Extension chargée pour cette session
+164	Impossible de charger :
+165	Les onglets en arrière-plan sont en veille
+166	Aura s’est fermé de façon inattendue. Vos onglets et espaces sont de retour.
+167	Les mises à jour ne sont pas configurées pour cette version
+168	Les mises à jour fonctionnent dans l’application installée
+169	Impossible de joindre le serveur de mises à jour
+170	Cliquez sur un élément pour le masquer · Échap pour annuler
+171	Masqué sur ce site
+172	Aucune vidéo à faire flotter sur cette page
+173	Ce site ne permet pas de faire flotter sa vidéo
+174	Ouvrez une page pour l’enregistrer
+175	Déjà dans votre liste de lecture
+176	Enregistré dans la liste de lecture, disponible hors ligne
+177	Enregistré dans la liste de lecture
+178	Mot de passe enregistré, protégé par Windows
+179	Cliquez d’abord dans le formulaire de connexion
+180	Mot de passe fort rempli et copié. Aura proposera de l’enregistrer.
+181	Mot de passe copié. Il sera effacé du presse-papiers dans 30 secondes.
+182	Ce fichier ne ressemble pas à un export de mots de passe
+183	Le lecteur n’est pas disponible pour cette page
+184	Données du site effacées
+185	Autorisation réinitialisée
+186	Cookies effacés
+187	Stockage des sites effacé
+188	Cache effacé
+189	Cette page a cessé de fonctionner
+190	Aura a gardé tout le reste en marche.
+191	Afficher dans le dossier
+192	Impossible de charger le flux
+193	Téléchargement terminé
+194	Ce fichier a été déplacé ou supprimé
+195	Annulé
+196	Connexion perdue · nouvelle tentative…
+197	Interrompu. Réessayez de le télécharger.
+198	Rien de téléchargé pour l’instant
+199	Ouvrir le dossier Téléchargements
+200	Voir tous les téléchargements
+201	peut modifier votre PC
+202	un site inconnu
+203	Ouvrir {name} ?
+204	Ce fichier peut lancer des programmes et modifier votre PC. Il provient de {host}. Ne l’ouvrez que si vous faites confiance à ce site.
+205	Terminé · {size} · cliquez pour ouvrir
+206	Terminé · {size} · peut modifier votre PC
+207	Arrêté à {size} · cliquez pour reprendre
+208	Dossier Téléchargements
+209	Nouveau dossier dynamique…
+210	Nouveau dossier dynamique
+211	Nouveau dossier dynamique (RSS)
+212	Nouvel espace…
+213	Nouvel espace
+214	Nouvel espace
+215	Onglets en haut
+216	Onglets en haut / sur le côté
+217	Cookies et connexions propres
+218	Partage les cookies et connexions
+219	Effacer les cookies et données de cet espace…
+220	Renommer l’espace
+221	Supprimer l’espace
+222	Renommer le dossier
+223	Actualiser le flux
+224	Tout marquer comme lu
+225	Supprimer le dossier (garder les onglets)
+226	Supprimer le dossier et fermer les onglets
+227	Modifier cet espace
+228	Options de l’espace
+229	Nom, p. ex. Travail
+230	Restez connecté aux mêmes sites. Les extensions fonctionnent ici.
+231	Repartir de zéro
+232	Ses propres cookies, connexions et données de sites, séparés de tous les autres espaces. Les extensions ne fonctionnent pas ici.
+233	Cette action est irréversible.
+234	Faites glisser pour redimensionner
+235	Extensions
+236	Extension
+237	Accès complet
+238	Ces extensions peuvent voir et modifier des informations sur les sites que vous visitez.
+239	Aucune extension pour l’instant
+240	Ajoutez-les depuis le Chrome Web Store. Elles fonctionnent comme dans Chrome.
+241	Détacher de la barre d’outils
+242	Épingler à la barre d’outils
+243	Options
+244	Voir dans le Chrome Web Store
+245	Retirer d’Aura
+246	Gérer les extensions
+247	Trouver plus d’extensions
+248	Obtenir des extensions…
+249	Obtenir des extensions
+250	Choisissez un dossier d’extension décompressée
+251	Retirer cette extension ?
+252	Cliquez sur « Ajouter à Chrome » sur n’importe quelle extension
+253	Charger l’extension décompressée
+254	Choisir…
+255	Pour les développeurs
+256	Uni
+257	Aube
+258	Océan
+259	Forêt
+260	Coucher de soleil
+261	Horloge
+262	Favoris
+263	Les plus visités
+264	Les plus visités
+265	Visités récemment
+266	Visités récemment
+267	Rapport de confidentialité
+268	Rapport de confidentialité
+269	Fond d’écran
+270	Choisir une image…
+271	Images
+272	Bonne nuit
+273	Bonjour
+274	Bon après-midi
+275	Bonsoir
+276	Personnaliser la page d’accueil
+277	Navigation privée
+278	Aucun historique, cookie ou donnée de site n’est conservé
+279	Séparée de vos onglets et connexions habituels
+280	Tout est effacé à la fermeture du dernier onglet privé
+281	Rien sur vous ne quitte ce PC
+282	Privé — recherchez ou saisissez un site
+283	Recherchez ou saisissez un site
+284	Connexion sécurisée
+285	Non sécurisé
+286	Aucun résultat
+287	Caméra et micro
+288	Position
+289	Notifications
+290	Presse-papiers
+291	Partage d’écran
+292	Ports série
+293	Détection d’inactivité
+294	La connexion est sécurisée
+295	La connexion n’est pas sécurisée
+296	Ce que vous envoyez ici est chiffré pendant le transfert.
+297	Ce que vous envoyez ici pourrait être lu par d’autres.
+298	Certificat vérifié par Windows.
+299	Ne saisissez ni mots de passe ni données de carte.
+300	Son
+301	Son coupé sur cet onglet
+302	Autorisé (par défaut)
+303	L’onglet est en veille
+304	Bloquer les publicités et traqueurs
+305	Désactivé partout
+306	Oublier ce site quand je le ferme
+307	Supprime ses cookies et données dès qu’aucun onglet ne l’affiche
+308	Protection contre l’empreinte
+309	Prend effet à l’actualisation
+310	Personnaliser ce site…
+311	Mode sombre, polices, éléments masqués, votre propre CSS
+312	Cookies et données du site
+313	Effacer et actualiser
+314	Paramètres du site
+315	Réinitialiser (demander la prochaine fois)
+316	Ce site n’a rien demandé
+317	Revenir à 100 %
+318	Toutes les autorisations des sites…
+319	Bloquer sur ce site
+320	Bloquer les publicités et traqueurs partout
+321	Masquer les cookies tiers
+322	Paramètres de confidentialité…
+323	Informations sur le site
+324	Publicités et traqueurs
+325	Ne pas autoriser
+326	Configurez Windows Hello (code PIN, visage ou empreinte) dans les Paramètres Windows pour protéger vos mots de passe.
+327	Mots de passe
+328	Aucun mot de passe enregistré pour ce site
+329	Gérer les mots de passe
+330	Suggérer un mot de passe fort
+331	Remplir un mot de passe enregistré…
+332	Afficher vos mots de passe enregistrés
+333	Copier un mot de passe enregistré
+334	Importer des mots de passe (CSV de Chrome, Edge, Brave ou Bitwarden)
+335	Mots de passe enregistrés
+336	Chiffrés par Windows, jamais synchronisés.
+337	Jamais pour ce site
+338	Pas maintenant
+339	Copier le mot de passe
+340	Aucun mot de passe enregistré
+341	Masquer les mots de passe
+342	Afficher les mots de passe…
+343	Supprimer ce mot de passe enregistré ?
+344	Mémoire et onglets en veille
+345	Mettre en veille les onglets en arrière-plan
+346	Effacer les données de navigation
+347	Effacer les cookies, données de sites, cache et historique ?
+348	Activer/désactiver le verre
+349	Actions rapides
+350	Ouvrir le site
+351	Suggestions
+352	Passer à l’onglet
+353	Actions
+354	Aucun onglet ne correspond
+355	Général
+356	Confidentialité et sécurité
+357	Autorisations des sites
+358	Performances
+359	Apparence
+360	Raccourcis clavier
+361	Raccourcis clavier
+362	Importer et synchroniser
+363	À propos d’Aura
+364	Fermer (Échap)
+365	Aura est votre navigateur par défaut
+366	Personnalisé…
+367	Langue
+368	Comme Windows
+369	Menus, paramètres et messages
+370	À l’ouverture d’Aura
+371	Restaurer la dernière session
+372	Ouvrir un nouvel onglet
+373	Position des onglets
+374	Ctrl+Shift+S pour basculer
+375	Afficher la barre des favoris
+376	Afficher l’adresse complète du site
+377	Au lieu du seul nom du site
+378	Navigateur par défaut
+379	Ouvrir dans Aura les liens des autres applications
+380	Aperçus des onglets
+381	Survolez un onglet de la barre latérale pour le voir
+382	Les panneaux gardent un site, comme un chat ou un lecteur de musique, ouvert à côté de ce que vous consultez.
+383	Moteur de recherche
+384	Adresse personnalisée
+385	Utilisez %s pour les termes de recherche
+386	Suggestions de recherche
+387	Désactivé : rien n’est envoyé pendant que vous tapez
+388	Traduire les pages en
+389	Page Nouvel onglet
+390	Enregistrer les fichiers dans
+391	Modifier…
+392	Demander où enregistrer chaque fichier
+393	Raccourcis de sites
+394	Tapez un mot-clé et un espace dans la barre d’adresse, p. ex. « yt chats ».
+395	Nouveau raccourci de site
+396	Mot-clé, p. ex. yt
+397	Aucune télémétrie, aucun rapport de plantage ni donnée d’utilisation
+398	Votre véritable IP est cachée à WebRTC
+399	Les pings de suivi des liens sont bloqués
+400	Aucun appel en arrière-plan aux services Google
+401	Les onglets privés ne laissent aucune trace
+402	Également les bannières de cookies et domaines malveillants
+403	Empêcher le suivi intersites
+404	Les sites ne peuvent pas vous suivre avec des cookies tiers
+405	Retirer le suivi des liens
+406	Supprime utm_, fbclid, gclid et autres des adresses
+407	Masquer votre provenance
+408	Les autres sites ne voient que le domaine, jamais la page complète
+409	Bloquer les pop-ups
+410	Fenêtres qui s’ouvrent sans clic
+411	Global Privacy Control
+412	Demande aux sites de ne pas vendre ni partager vos données
+413	Envoyer « Ne pas me pister »
+414	Protection contre l’empreinte
+415	Empêche les sites de reconnaître votre PC par ses graphismes, son audio et son matériel
+416	Suivi
+417	DNS chiffré
+418	Quad9 (Suisse)
+419	Mullvad, avec blocage des publicités
+420	Désactivé (DNS de Windows)
+421	Cache les sites que vous visitez à votre réseau et à votre fournisseur d’accès
+422	Ne jamais revenir à un DNS non chiffré
+423	Les pages échouent plutôt que de fuiter. Peut gêner certains réseaux d’entreprise ou d’école
+424	Ne plus oublier
+425	Masquer un élément de cette page
+426	Choisir…
+427	Cliquez sur des bannières, fenêtres superposées ou barres latérales pour les supprimer définitivement. Aussi dans le menu du clic droit
+428	Mes filtres
+429	Une règle par ligne, au format Adblock Plus / uBlock, p. ex. ||example.com^ ou example.com##.banner
+430	Blocage de contenu
+431	Essayer HTTPS d’abord
+432	Utilise une connexion sécurisée quand le site en propose une
+433	Lecture automatique
+434	Attendre une interaction
+435	Sécurité
+436	Effacer l’historique à la fermeture d’Aura
+437	Effacer les cookies et données de sites à la fermeture d’Aura
+438	Vous serez déconnecté des sites à chaque fois
+439	Cookies
+440	Vous déconnecte des sites
+441	Stockage des sites
+442	Données hors ligne enregistrées et service workers
+443	Cache
+444	Images et fichiers gardés pour charger les pages plus vite
+445	Tout effacer…
+446	Tout effacer
+447	Cookies, données de sites, cache et historique
+448	Vos données
+449	Enregistrés sur ce PC, chiffrés par Windows, déverrouillés avec Windows Hello
+450	Windows Hello est prêt sur ce PC
+451	Windows Hello n’est pas configuré, Aura vous demande donc une confirmation
+452	Proposer d’enregistrer les mots de passe
+453	Aura demande après votre connexion. Jamais dans les onglets privés
+454	Demander Windows Hello avant de remplir
+455	Les mots de passe sont chiffrés avec votre compte Windows et ne quittent jamais ce PC ni ne sont synchronisés.
+456	Aucun site n’a encore demandé
+457	Bloquer à nouveau
+458	Réinitialiser le compteur de blocages ?
+459	S’abonner à une liste de filtres
+460	Effacer les données de navigation…
+461	Mettre en veille les onglets inactifs
+462	Après 5 minutes
+463	Après 10 minutes
+464	Après 20 minutes
+465	Après 1 heure
+466	Après 4 heures
+467	Après 12 heures
+468	Après un jour
+469	Après une semaine
+470	Les onglets en veille n’utilisent pas de mémoire
+471	Fermer les onglets délaissés
+472	Les onglets épinglés et les dossiers sont conservés
+473	Ralentir les onglets en arrière-plan
+474	Les onglets masqués exécutent moins souvent leurs minuteurs pour économiser le processeur. Les onglets invisibles ne dessinent rien
+475	Mini-lecteur
+476	Bouton pour détacher les vidéos
+477	Pointez une vidéo pour afficher le bouton Détacher, comme dans Edge
+478	Faites un clic droit sur un onglet et choisissez Garder actif pour l’exclure.
+479	Mode jeu
+480	Quand vous passez à un jeu, Aura baisse sa priorité et met des onglets en veille
+481	Détecter les jeux en plein écran
+482	Active le mode jeu même si Aura reste ouvert sur un autre écran
+483	Mettre en pause vidéos et musique au lancement d’un jeu
+484	Accélération matérielle
+485	Désactivez-la pour laisser le GPU aux jeux. Redémarrage requis
+486	Défilement fluide
+487	Redémarrage requis
+488	Jeux
+489	Veille
+490	Touches de craie grasse
+491	Lettres dessinées à la main, boutons griffonnés et un léger grain de papier
+492	Verre
+493	Verre adaptatif
+494	La fenêtre prend les couleurs de la page affichée
+495	Réduire les animations
+496	Désactive les animations de l’interface
+497	Assombrir les pages qui restent claires
+498	En mode sombre. Redémarrage requis
+499	Zoom par défaut
+500	Ctrl + et Ctrl − le modifient par site
+501	Pages
+502	Fond du nouvel onglet
+503	Mode sombre
+504	Assombrir ce site même sans thème sombre
+505	Éléments masqués
+506	Choisir un élément…
+507	Afficher à nouveau
+508	Rien n’est masqué. Choisissez un élément de la page à masquer, comme une bannière ou une barre latérale.
+509	Votre CSS
+510	Réinitialiser le site
+511	Les sites visités, pour que la barre d’adresse les suggère
+512	Onglets ouverts
+513	Ils se chargent quand vous cliquez dessus
+514	Choisir un fichier…
+515	Exportez-les d’abord : dans Chrome ou Edge, ouvrez Paramètres › Mots de passe › Exporter, puis choisissez ce fichier
+516	Importer vos données
+517	Synchronisation via
+518	Synchroniser via un dossier
+519	Choisissez un dossier OneDrive ou Dropbox pour partager espaces et favoris entre PC
+520	Synchronisation
+521	Pas de compte Aura ni de serveurs Aura : vos données ne vont que là où vous les mettez.
+522	Choisissez un dossier OneDrive, Dropbox ou iCloud Drive
+523	Rien à importer
+524	Aucun nouvel historique trouvé. Si ce navigateur est ouvert, fermez-le et réessayez.
+525	Aucun onglet ouvert trouvé. Si ce navigateur est ouvert, fermez-le et réessayez.
+526	Importer depuis un autre navigateur…
+527	Aura est à jour
+528	Impossible de rechercher des mises à jour
+529	Pas encore vérifié
+530	Mises à jour
+531	Redémarrer pour mettre à jour
+532	Mettre à jour automatiquement
+533	Se télécharge discrètement et s’installe à la fermeture d’Aura
+534	Visite de bienvenue
+535	Afficher à nouveau
+536	Refaire la configuration
+537	Logiciel
+538	Voir tous les raccourcis et créer les vôtres
+539	Clavier
+540	Rechercher dans l’historique
+541	Effacer la dernière heure
+542	Effacer tout l’historique…
+543	Effacer tout l’historique ?
+544	Rechercher dans les favoris
+545	Remettre tous les raccourcis comme à l’origine ?
+546	Utilisez Ctrl ou Alt avec une touche, ou une touche F.
+547	Touches fixes
+548	Recommencer
+549	Tout réinitialiser
+550	Remettre tous les raccourcis comme à l’origine
+551	Appuyez sur Échap pendant l’enregistrement pour annuler. Si vous choisissez un raccourci déjà utilisé par une autre action, celle-ci le perd.
+552	Bienvenue dans Aura
+553	Personnalisez-le
+554	Les changements s’appliquent tout de suite. Vous pourrez les ajuster plus tard dans les Paramètres.
+555	Suit Windows
+556	Lumineux et aéré
+557	Doux la nuit
+558	Couleur de votre premier espace
+559	Où placer les onglets ?
+560	Appuyez sur Ctrl+Shift+S pour basculer quand vous voulez.
+561	Les publicités rebondissent
+562	Rien de votre navigation ne quitte cet ordinateur, sauf si vous l’envoyez.
+563	Les pages se chargent plus vite et vous suivent moins.
+564	Rechercher avec
+565	Recommandé
+566	Importez vos favoris
+567	Copiez-les depuis votre ancien navigateur. Celui-ci reste intact.
+568	Aucun trouvé
+569	Ouvrir les liens dans Aura
+570	Windows va ouvrir la page Applications par défaut pour que vous choisissiez Aura.
+571	Définir par défaut…
+572	Tout est prêt
+573	Ajouter aux favoris
+574	Ouvrir dans une nouvelle fenêtre
+575	Ouvrez d’abord un site, puis ajoutez-le comme panneau
+576	Ajouter le site actuel comme panneau
+577	Ajouter ce site comme panneau
+578	Les téléchargements vont directement dans votre dossier Téléchargements.
+579	Définir par défaut…
+580	Adresse DoH
+581	Aucun site pour l’instant
+582	Importer depuis un CSV…
+583	Aucun
+584	Aucun onglet actif
+585	Redémarrer Aura
+586	Image…
+587	Vérifier maintenant
+588	Dossier vide
+589	Un navigateur calme et privé pour Windows. Publicités et traqueurs sont bloqués dès la première page.
+590	Les onglets s’empilent à gauche, avec de la place pour les titres longs.
+591	Des onglets classiques en haut de la fenêtre.
+592	Quelques raccourcis utiles :
+593	Passer la configuration
+594	Commencer
+595	Commencer à naviguer
+596	Langue du système
+597	Cliquez sur le cadenas dans la barre d’adresse d’un site et activez « Oublier ce site quand je le ferme »
+598	Oublier à la fermeture
+599	Aura supprime les cookies et données de ces sites peu après la fermeture de leur dernier onglet.
+600	Toujours actif
+601	Elles ne peuvent pas être désactivées.
+602	Connectez-vous à un site et Aura proposera de l’enregistrer
+603	Les sites pour lesquels vous avez choisi « Jamais » apparaissent ici
+604	Jamais enregistré pour
+605	Par défaut
+606	Les sites que vous autorisez ou bloquez apparaissent ici
+607	Publicités autorisées sur
+608	Une vidéo en cours flotte dans une petite fenêtre quand vous changez d’onglet ou réduisez Aura
+609	Une fenêtre translucide
+610	Essayez uBlock Origin Lite, Bitwarden ou Dark Reader
+611	Les extensions peuvent voir les pages que vous visitez. N’ajoutez que celles en qui vous avez confiance.
+612	Aura lit les fichiers de l’autre navigateur sur ce PC et n’envoie rien. Si une importation ne trouve rien, fermez ce navigateur et réessayez. Les cookies ne sont pas copiés : vous vous reconnecterez une fois aux sites.
+613	Aucune correspondance.
+614	L’historique reste sur ce PC. Rien pour l’instant.
+615	Appuyez sur le nouveau raccourci…
+616	Valeur du site
+617	traqueurs et publicités bloqués
+618	Ancien signal ; la plupart des sites l’ignorent
+619	S’abonner à une liste de filtres…
+620	Rien n’est autorisé sans vous demander d’abord. Le plein écran et le verrouillage du pointeur (pour les jeux) sont toujours autorisés.
+621	bloqués aujourd’hui
+622	Afficher la barre latérale
+623	Appuyez sur Ctrl+D sur n’importe quelle page pour l’ajouter aux favoris.
+624	Sites
+625	Mettre en veille tous les onglets en arrière-plan
+626	Ctrl 1–9 choisit un onglet, Ctrl Shift 1–9 un espace. Ctrl + et Ctrl – zooment, F5 actualise, F11 passe en plein écran.
+627	{1} sur {2} · {3} %
+628	{1} sur {2}
+629	{1} · peut modifier votre PC
+630	Arrêté à {1}
+631	Téléchargé : {1}
+632	1 onglet
+633	{1} onglets
+634	{1} bloqués
+635	Fermer {1} onglets
+636	Rechercher avec {1} ou saisir un site
+637	depuis le {1}
+638	Depuis le {1} · {2} protections sur {3} actives
+639	Mémoire · {1} utilisés
+640	Couleur de « {1} »
+641	{1} publicités et traqueurs bloqués
+642	{1} · Trouvé dans des fuites de données ({2}×)
+643	{1} vérifiés
+644	{1} · Utilisez un mot de passe différent pour chaque site
+645	Enregistrés · {1}
+646	Ce site n’a pas de connexion sécurisée
+647	{host} ne prend pas en charge HTTPS. N’importe qui sur votre réseau pourrait voir ou modifier ce que vous envoyez et recevez ici, y compris vos mots de passe.
+648	Revenir en arrière
+649	Continuer vers {host} (non sécurisé)
+650	Le mode HTTPS uniquement est activé. Vous pouvez le désactiver dans Paramètres › Confidentialité et sécurité.
+651	Mode HTTPS uniquement
+652	Ouvre chaque site de façon sécurisée et prévient avant d’en ouvrir un qui ne le permet pas. Les sites de votre réseau local ne sont pas concernés
+653	{n} onglets en double fermés
+654	Aucun onglet en double
+655	Groupe
+656	Fermer les onglets en double
+657	Capturer toute la page
+658	Copié dans le presse-papiers
+659	Capture enregistrée
+660	Dessiner
+661	Flèche
+662	Cadre
+663	Surligner
+664	Texte
+665	Épaisseur du trait
+666	Capturer toute la page
+667	Enregistrer sous…
+668	Capture d’écran
+669	Ouvrir avec…
+670	Rechercher les mots de passe divulgués
+671	Seuls les 5 premiers caractères d’une copie brouillée de chaque mot de passe sont envoyés à Have I Been Pwned. Vos mots de passe ne quittent jamais ce PC.
+672	Impossible de joindre le service de vérification
+673	Vérifiez votre connexion et réessayez
+674	Modifier
+675	Aucun mot de passe divulgué trouvé
+676	Mots de passe réutilisés
+677	Vérification des mots de passe
+678	(sans nom d’utilisateur)
+679	Demander
+680	Périphériques MIDI
+681	Périphériques HID
+682	Périphériques USB

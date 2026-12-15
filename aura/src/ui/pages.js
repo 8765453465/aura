@@ -92,7 +92,8 @@ async function settingsBody(section) {
     case 'general': {
       const engines = [...Object.entries(st.engines), ['custom', 'Custom…']];
       return group(
-        row('When Aura opens', select('startup', s.startup, [['restore', 'Restore last session'], ['new', 'Open a new tab']]))
+        row('Language', select('language', s.language || 'auto', [['auto', 'Match Windows'], ...AuraI18n.LANGS.map(([code, name]) => [code, name])]), 'Menus, settings and messages')
+        + row('When Aura opens', select('startup', s.startup, [['restore', 'Restore last session'], ['new', 'Open a new tab']]))
         + row('Tab position', select('tabLayout', s.tabLayout, [['side', 'Sidebar'], ['top', 'Top']]), 'Ctrl+Shift+S switches')
         + row('Show bookmarks bar', sw('bookmarksBar', s.bookmarksBar))
         + row('Show full website address', sw('fullUrl', s.fullUrl), 'Instead of just the site name')
@@ -121,7 +122,7 @@ async function settingsBody(section) {
           'Site shortcuts', 'Type a keyword and a space in the address bar, e.g. “yt cats”.');
     }
     case 'privacy': {
-      const since = new Date(st.stats?.since || Date.now()).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+      const since = new Date(st.stats?.since || Date.now()).toLocaleDateString(window.tr?.html, { day: 'numeric', month: 'long', year: 'numeric' });
       const on = [s.adblock, s.blockThirdPartyCookies, s.gpc, s.httpsFirst, s.stripTracking, s.trimReferrer, s.blockPopups].filter(Boolean).length;
       const always = [['No telemetry, crash reports or usage data'], ['Your real IP is hidden from WebRTC'], ['Link-tracking pings are blocked'], ['No background calls to Google services'], ['Private tabs leave nothing behind']];
       return `<div class="hero">${icon('shield')}<div><b>${(st.stats?.blocked || 0).toLocaleString()}</b> trackers and ads blocked<small>Since ${esc(since)} · ${on} of 7 protections on</small></div>${btn('Reset', 'resetStats')}</div>`
@@ -147,6 +148,7 @@ async function settingsBody(section) {
         + `<div class="row"><button class="link" data-sa="addList">${icon('plus')} Subscribe to a filter list…</button></div>`, 'Content blocking')
         + group(
         row('Try HTTPS first', sw('httpsFirst', s.httpsFirst), 'Uses a secure connection when a site offers one')
+        + row('HTTPS-only mode', sw('httpsOnly', !!s.httpsOnly), 'Opens every site securely and warns before one that can’t. Sites on your own network are left alone')
         + row('Autoplay', select('autoplay', s.autoplay, [['allow', 'Allow'], ['block', 'Wait until I interact']])), 'Security')
         + group(
         row('Clear history when Aura closes', sw('clearHistoryOnExit', s.clearHistoryOnExit))
@@ -172,6 +174,13 @@ async function settingsBody(section) {
           : row('No saved passwords', '', 'Sign in to a site and Aura will offer to save it'),
           `Saved · ${list.length}`)
         + `<div class="page-actions">${list.length ? btn(pwKey === 'reveal' ? 'Hide Passwords' : 'Show Passwords…', 'pwReveal') : ''}${btn('Import from CSV…', 'pwImport')}</div>`
+        + (list.length ? group(row('Check for leaked passwords', btn(leakBusy ? 'Checking…' : 'Check Now', 'pwLeak'), 'Only the first 5 characters of a scrambled copy of each password go to Have I Been Pwned. Your passwords never leave this PC.')
+          + (leakResult?.error ? row('Couldn’t reach the leak check service', '', 'Check your connection and try again')
+            : leakResult ? (leakResult.leaked.length
+              ? leakResult.leaked.map(l => row(esc(l.host.replace(/^www\./, '')), `<button class="btn sm" data-sa="openUrl" data-arg="${esc(l.origin)}">${'Change'}</button>`, `${esc(l.username || '(no username)')} · ${'Found in data leaks'} (${Number(l.count).toLocaleString(window.tr?.html)}×)`, `<span class="lead leak">${icon('warn')}</span>`)).join('')
+              : row('No leaked passwords found', '', `${'Checked'} ${leakResult.checked}`, `<span class="lead ok">${icon('check')}</span>`))
+              + (leakResult.reused.length ? row('Reused passwords', '', leakResult.reused.map(l => esc(l.host.replace(/^www\./, ''))).join(', ') + ' · ' + 'Use a different password on each site') : '')
+            : ''), 'Password check') : '')
         + group(s.pwNever.length ? s.pwNever.map(h => row(h, `<button class="ib xs" data-sa="unnever" data-arg="${esc(h)}" title="Remove">${icon('x')}</button>`)).join('') : row('None', '', 'Sites where you chose “Never” show up here'), 'Never saved for');
     }
     case 'permissions': {
@@ -197,7 +206,8 @@ async function settingsBody(section) {
         row('Put inactive tabs to sleep', select('sleepAfterMin', s.sleepAfterMin, [[5, 'After 5 minutes'], [10, 'After 10 minutes'], [20, 'After 20 minutes'], [60, 'After 1 hour'], [240, 'After 4 hours'], [0, 'Never']]), 'Sleeping tabs use no memory')
         + row('Close tabs left alone', select('archiveAfterHours', s.archiveAfterHours, [[0, 'Never'], [12, 'After 12 hours'], [24, 'After a day'], [168, 'After a week']]), 'Pinned tabs and folders are kept')
         + row('Slow down background tabs', sw('throttleBackground', s.throttleBackground), 'Hidden tabs run timers less often to save CPU. Tabs you can’t see draw no frames at all')
-        + row('Mini player', sw('autoPip', s.autoPip), 'A playing video floats in a small window when you switch tabs'), 'Tabs', 'Right-click a tab and choose Keep Awake to exclude it.')
+        + row('Mini player', sw('autoPip', s.autoPip), 'A playing video floats in a small window when you switch tabs or minimise Aura')
+        + row('Pop-out button on videos', sw('pipButton', s.pipButton !== false), 'Point at a video to get a Pop out button, like in Edge'), 'Tabs', 'Right-click a tab and choose Keep Awake to exclude it.')
         + group(
           row('Game mode', sw('gameMode', s.gameMode), 'When you switch to a game, Aura lowers its priority and sleeps tabs')
           + (s.gameMode ? row('Detect fullscreen games', sw('gameDetect', s.gameDetect), 'Turns game mode on even while Aura stays open on another screen') : '')
@@ -260,7 +270,7 @@ async function drawHistoryPage(el, fresh) {
   for (const h of items) {
     const d = new Date(h.t);
     const today = new Date(); const y = new Date(Date.now() - 86400000);
-    const label = d.toDateString() === today.toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const label = d.toDateString() === today.toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : d.toLocaleDateString(window.tr?.html, { weekday: 'long', month: 'long', day: 'numeric' });
     if (!groups.length || groups[groups.length - 1][0] !== label) groups.push([label, []]);
     groups[groups.length - 1][1].push(h);
   }
@@ -270,7 +280,7 @@ async function drawHistoryPage(el, fresh) {
       <div class="search-field">${icon('search')}<input id="histQ" placeholder="Search history" value="${esc(pageHistoryQuery)}" spellcheck="false"></div></div>
     ${groups.length ? groups.map(([label, list]) => group(list.map(h => `<div class="row hist" data-url="${esc(h.url)}">
         <span class="lead">${fav(h.fav || '')}</span><div class="rt"><div>${esc(h.title || h.url)}</div><small>${esc(hostOf(h.url))}</small></div>
-        <span class="muted mono">${new Date(h.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
+        <span class="muted mono">${new Date(h.t).toLocaleTimeString(window.tr?.html, { hour: '2-digit', minute: '2-digit' })}</span>
         <button class="ib xs hover-only" data-del="${esc(h.url)}" title="Remove">${icon('x')}</button></div>`).join(''), label)).join('')
       : `<div class="empty">${pageHistoryQuery ? 'Nothing matches.' : 'History stays on this PC. Nothing here yet.'}</div>`}
     <div class="page-actions">${btn('Clear Last Hour', 'clearHour')}${btn('Clear All History…', 'clearAll', '', 'danger')}</div>
@@ -370,6 +380,8 @@ $('#page').addEventListener('click', async e => {
     pwCopy: () => cmd('pwCopy', arg),
     pwDel: async () => { if (await ask('Delete this saved password?', 'Delete', true)) { await cmd('pwDelete', arg); refresh(); } },
     pwImport: async () => { await cmd('pwImport'); refresh(); },
+    pwLeak: async () => { if (leakBusy) return; leakBusy = true; refresh(); leakResult = await cmd('pwLeakCheck'); leakBusy = false; refresh(); },
+    openUrl: () => { closePage(); cmd('navigate', arg, { newTab: true }); },
     checkUpdates: () => cmd('checkUpdates'),
     onboarding: () => openOnboarding(),
     installUpdate: () => cmd('installUpdate'),
@@ -382,7 +394,7 @@ $('#page').addEventListener('click', async e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pageKind && !overlay) { e.preventDefault(); closePage(); } });
 
 // ───────────────────────── bookmarks manager ─────────────────────────
-let pageBmQuery = '', pwKey = '';
+let pageBmQuery = '', pwKey = '', leakResult = null, leakBusy = false;
 function drawBookmarksPage(el, fresh) {
   const q = pageBmQuery.toLowerCase();
   const list = st.bookmarks.filter(b => !q || (b.title + ' ' + b.url + ' ' + (b.folder || '')).toLowerCase().includes(q));
@@ -403,7 +415,7 @@ function drawReadingPage(el, fresh) {
   const items = st.readingList || [];
   const unread = items.filter(i => !i.read), read = items.filter(i => i.read);
   const rowOf = i => `<div class="row rlrow" data-rid="${i.id}">
-      <span class="lead">${fav(i.fav)}</span><div class="rt"><div>${esc(i.title)}</div><small>${esc(hostOf(i.url).replace(/^www\./, ''))} · ${new Date(i.added).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}${i.offline ? ' · Saved offline' : ''}</small></div>
+      <span class="lead">${fav(i.fav)}</span><div class="rt"><div>${esc(i.title)}</div><small>${esc(hostOf(i.url).replace(/^www\./, ''))} · ${new Date(i.added).toLocaleDateString(window.tr?.html, { day: 'numeric', month: 'short' })}${i.offline ? ' · Saved offline' : ''}</small></div>
       <button class="ib xs hover-only" data-rread="${i.id}" title="${i.read ? 'Mark unread' : 'Mark read'}">${icon(i.read ? 'reader' : 'check')}</button>
       <button class="ib xs hover-only" data-rdel="${i.id}" title="Remove">${icon('x')}</button></div>`;
   el.innerHTML = `<button class="page-close" data-pclose title="Close (Esc)">${icon('x')}</button><div class="page-main solo"><div class="page-inner ${fresh ? 'fade' : ''}">

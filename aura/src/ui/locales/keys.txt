@@ -1,0 +1,682 @@
+1	Personal
+2	Baby Blue
+3	Lavender
+4	Mint
+5	Peach
+6	Blush
+7	Butter
+8	Lilac
+9	Aqua
+10	Graphite
+11	Colour
+12	Settings
+13	History
+14	Downloads
+15	Bookmarks
+16	Tabs
+17	Open
+18	Cancel
+19	Close
+20	Delete
+21	Remove
+22	Rename…
+23	Save
+24	Edit
+25	Done
+26	Next
+27	Continue
+28	Back
+29	Forward
+30	Reload
+31	Show
+32	Reset
+33	Clear
+34	Stop
+35	More
+36	Search
+37	Name
+38	Folder
+39	Space
+40	Spaces
+41	Window
+42	Restart
+43	Resume
+44	Update
+45	Empty
+46	Unknown
+47	Available
+48	Verified
+49	Current
+50	Asleep
+51	Today
+52	Yesterday
+53	Never
+54	Auto
+55	Light
+56	Dark
+57	Sepia
+58	Smaller
+59	Font
+60	Allow
+61	Block
+62	Allowed
+63	Blocked
+64	Remember
+65	Enter
+66	Undo
+67	Redo
+68	Cut
+69	Copy
+70	Paste
+71	Select All
+72	Paste as Plain Text
+73	Default
+74	Everything
+75	Loading…
+76	Checking…
+77	Sidebar
+78	Top
+79	New tab
+80	New Tab
+81	Close tab
+82	Reopen closed tab
+83	Reopen Closed Tab
+84	New private tab
+85	New Private Tab
+86	Next tab
+87	Previous tab
+88	Search tabs in all spaces
+89	Search tabs in every space
+90	Search Tabs
+91	Split view
+92	Split View
+93	Browsing
+94	Address bar
+95	Find on page
+96	Find on Page
+97	Reader
+98	Float video
+99	Float Video
+100	Float a video
+101	Saving
+102	Bookmark this page
+103	Add to Reading List
+104	Reading List
+105	Hide sidebar
+106	Hide the sidebar
+107	Sidebar / top tabs
+108	Bookmarks bar
+109	Bookmarks Bar
+110	Web Inspector
+111	Inspect
+112	Go to tab
+113	New tab or search
+114	Zoom In
+115	Zoom Out
+116	Actual Size
+117	Open Link in New Tab
+118	Open Link in Split View
+119	Peek at Link
+120	Open Link in Private Tab
+121	Copy Link
+122	Open Image in New Tab
+123	Save Image…
+124	Copy Image
+125	Copy Image Address
+126	Capture Page
+127	Translate Page
+128	Open in Split View
+129	Unpin
+130	Duplicate
+131	Copy Address
+132	Keep Awake
+133	Sleep Now
+134	Unmute
+135	Mute
+136	Move to Folder
+137	New Folder…
+138	New Folder
+139	Folder name
+140	Remove from Folder
+141	Move to Space
+142	Close Tabs Below
+143	Close Other Tabs
+144	Reset Pinned Tab
+145	Open in New Tab
+146	Open in Private Tab
+147	Open in Tab
+148	Open in tab
+149	Rename Bookmark
+150	Hide Element…
+151	Hide Element on Page…
+152	Add Site as Sidebar Panel
+153	Set Current Page as Panel Home
+154	Remove Panel
+155	Close panel
+156	Pop-up blocked
+157	Page captured
+158	Bookmark removed
+159	Bookmarked
+160	Takes effect after restart
+161	History cleared
+162	Cookies, site data, cache and history cleared
+163	Extension loaded for this session
+164	Could not load:
+165	Background tabs are asleep
+166	Aura closed unexpectedly. Your tabs and spaces are back.
+167	Updates aren’t set up for this build
+168	Updates work in the installed app
+169	Couldn’t reach the update server
+170	Click something to hide it · Esc to cancel
+171	Hidden on this site
+172	No video on this page to float
+173	This site doesn’t allow floating its video
+174	Open a page to save it
+175	Already in your Reading List
+176	Saved to Reading List, available offline
+177	Saved to Reading List
+178	Password saved, protected by Windows
+179	Click into the sign-in form first
+180	Strong password filled and copied. Aura will offer to save it.
+181	Password copied. It clears from the clipboard in 30 seconds.
+182	That file doesn’t look like a password export
+183	Reader isn’t available for this page
+184	Site data cleared
+185	Permission reset
+186	Cookies cleared
+187	Site storage cleared
+188	Cache cleared
+189	This page stopped working
+190	Aura kept everything else running.
+191	Show in folder
+192	Could not load feed
+193	Download complete
+194	That file was moved or deleted
+195	Cancelled
+196	Connection lost · trying again…
+197	Stopped. Try downloading it again.
+198	Nothing downloaded yet
+199	Open Downloads folder
+200	See all downloads
+201	can make changes to your PC
+202	an unknown site
+203	Open {name}?
+204	This file can run programs and make changes to your PC. It came from {host}. Open it only if you trust that site.
+205	Done · {size} · click to open
+206	Done · {size} · can make changes to your PC
+207	Stopped at {size} · click to resume
+208	Downloads folder
+209	New Live Folder…
+210	New Live Folder
+211	New Live Folder (RSS)
+212	New Space…
+213	New Space
+214	New space
+215	Tabs on Top
+216	Tabs on Top / Side
+217	Own cookies and sign-ins
+218	Shares cookies and sign-ins
+219	Clear This Space’s Cookies and Data…
+220	Rename Space
+221	Delete Space
+222	Rename Folder
+223	Refresh Feed
+224	Mark All Read
+225	Delete Folder (keep tabs)
+226	Delete Folder and Close Tabs
+227	Edit This Space
+228	Space options
+229	Name, e.g. Work
+230	Stay signed in to the same sites. Extensions work here.
+231	Start fresh
+232	Its own cookies, sign-ins and site data, kept apart from every other space. Extensions don’t run here.
+233	This can’t be undone.
+234	Drag to resize
+235	Extensions
+236	Extension
+237	Full access
+238	These extensions can see and change information on sites you visit.
+239	No extensions yet
+240	Add them from the Chrome Web Store. They work just like in Chrome.
+241	Unpin from Toolbar
+242	Pin to Toolbar
+243	Options
+244	View in Chrome Web Store
+245	Remove from Aura
+246	Manage Extensions
+247	Find More Extensions
+248	Get Extensions…
+249	Get Extensions
+250	Choose an unpacked extension folder
+251	Remove this extension?
+252	Click “Add to Chrome” on any extension
+253	Load unpacked
+254	Choose…
+255	For developers
+256	Plain
+257	Dawn
+258	Ocean
+259	Forest
+260	Sunset
+261	Clock
+262	Favourites
+263	Frequently Visited
+264	Frequently visited
+265	Recently Visited
+266	Recently visited
+267	Privacy Report
+268	Privacy report
+269	Wallpaper
+270	Choose Picture…
+271	Images
+272	Good night
+273	Good morning
+274	Good afternoon
+275	Good evening
+276	Customise start page
+277	Private Browsing
+278	No history, cookies or site data are kept
+279	Separate from your normal tabs and sign-ins
+280	Everything is wiped when the last private tab closes
+281	Nothing about you leaves this PC
+282	Private — search or enter website
+283	Search or enter website
+284	Secure connection
+285	Not secure
+286	No matches
+287	Camera & microphone
+288	Location
+289	Notifications
+290	Clipboard
+291	Screen sharing
+292	Serial ports
+293	Idle detection
+294	Connection is secure
+295	Connection is not secure
+296	What you send here is encrypted in transit.
+297	What you send here could be read by others.
+298	Certificate verified by Windows.
+299	Don’t enter passwords or card details.
+300	Sound
+301	Muted on this tab
+302	Allowed (default)
+303	Tab is asleep
+304	Block ads and trackers
+305	Off everywhere
+306	Forget this site when I close it
+307	Deletes its cookies and data once no tab has it open
+308	Fingerprint protection
+309	Takes effect when you reload
+310	Customise this site…
+311	Dark mode, fonts, hidden elements, your own CSS
+312	Cookies and site data
+313	Clear and reload
+314	Site settings
+315	Reset (ask next time)
+316	This site hasn’t asked for anything
+317	Reset to 100%
+318	All site permissions…
+319	Block on this site
+320	Block ads and trackers everywhere
+321	Hide third-party cookies
+322	Privacy Settings…
+323	Site information
+324	Ads and trackers
+325	Don’t Allow
+326	Set up Windows Hello (a PIN, face or fingerprint) in Windows Settings to protect your passwords.
+327	Passwords
+328	No saved passwords for this site
+329	Manage Passwords
+330	Suggest Strong Password
+331	Fill Saved Password…
+332	Show your saved passwords
+333	Copy a saved password
+334	Import passwords (CSV from Chrome, Edge, Brave or Bitwarden)
+335	Saved passwords
+336	Encrypted by Windows, never synced.
+337	Never for This Site
+338	Not Now
+339	Copy password
+340	No saved passwords
+341	Hide Passwords
+342	Show Passwords…
+343	Delete this saved password?
+344	Memory & Sleeping Tabs
+345	Sleep Background Tabs
+346	Clear Browsing Data
+347	Clear cookies, site data, cache and history?
+348	Toggle Glass
+349	Quick Actions
+350	Open website
+351	Suggestions
+352	Switch to tab
+353	Actions
+354	No tabs match
+355	General
+356	Privacy & Security
+357	Site Permissions
+358	Performance
+359	Appearance
+360	Keyboard Shortcuts
+361	Keyboard shortcuts
+362	Import & Sync
+363	About Aura
+364	Close (Esc)
+365	Aura is your default
+366	Custom…
+367	Language
+368	Match Windows
+369	Menus, settings and messages
+370	When Aura opens
+371	Restore last session
+372	Open a new tab
+373	Tab position
+374	Ctrl+Shift+S switches
+375	Show bookmarks bar
+376	Show full website address
+377	Instead of just the site name
+378	Default browser
+379	Open links from other apps in Aura
+380	Tab previews
+381	Hover a tab in the sidebar to see it
+382	Panels keep a site, like a chat or music player, open beside whatever you’re browsing.
+383	Search engine
+384	Custom address
+385	Use %s for the search terms
+386	Search suggestions
+387	Off means nothing is sent while you type
+388	Translate pages into
+389	New tab page
+390	Save files to
+391	Change…
+392	Ask where to save each file
+393	Site shortcuts
+394	Type a keyword and a space in the address bar, e.g. “yt cats”.
+395	New Site Shortcut
+396	Keyword, e.g. yt
+397	No telemetry, crash reports or usage data
+398	Your real IP is hidden from WebRTC
+399	Link-tracking pings are blocked
+400	No background calls to Google services
+401	Private tabs leave nothing behind
+402	Also cookie banners and malware domains
+403	Prevent cross-site tracking
+404	Sites can’t follow you with third-party cookies
+405	Remove tracking from links
+406	Strips utm_, fbclid, gclid and similar from addresses
+407	Hide where you came from
+408	Other sites only see the domain, never the full page
+409	Block pop-ups
+410	Windows that open without a click
+411	Global Privacy Control
+412	Tells sites not to sell or share your data
+413	Send “Do Not Track”
+414	Fingerprinting protection
+415	Stops sites recognising your PC from its graphics, audio and hardware
+416	Tracking
+417	Encrypted DNS
+418	Quad9 (Switzerland)
+419	Mullvad, with ad blocking
+420	Off (use Windows DNS)
+421	Hides the sites you visit from your network and internet provider
+422	Never fall back to unencrypted DNS
+423	Pages fail to load rather than leak. May break some work or school networks
+424	Stop forgetting
+425	Hide an element on this page
+426	Pick…
+427	Click banners, pop-overs or sidebars to remove them for good. Also in the right-click menu
+428	My filters
+429	One rule per line, in Adblock Plus / uBlock format, e.g. ||example.com^ or example.com##.banner
+430	Content blocking
+431	Try HTTPS first
+432	Uses a secure connection when a site offers one
+433	Autoplay
+434	Wait until I interact
+435	Security
+436	Clear history when Aura closes
+437	Clear cookies and site data when Aura closes
+438	You’ll be signed out of sites each time
+439	Cookies
+440	Signs you out of sites
+441	Site storage
+442	Saved offline data and service workers
+443	Cache
+444	Images and files kept to load pages faster
+445	Clear All…
+446	Clear All
+447	Cookies, site data, cache and history
+448	Your data
+449	Saved on this PC, encrypted by Windows, unlocked with Windows Hello
+450	Windows Hello is ready on this PC
+451	Windows Hello isn’t set up, so Aura asks you to confirm instead
+452	Offer to save passwords
+453	Aura asks after you sign in. Never in private tabs
+454	Ask for Windows Hello before filling
+455	Passwords are encrypted with your Windows account and never leave this PC or get synced.
+456	No site has asked yet
+457	Block again
+458	Reset the blocked counter?
+459	Subscribe to a Filter List
+460	Clear Browsing Data…
+461	Put inactive tabs to sleep
+462	After 5 minutes
+463	After 10 minutes
+464	After 20 minutes
+465	After 1 hour
+466	After 4 hours
+467	After 12 hours
+468	After a day
+469	After a week
+470	Sleeping tabs use no memory
+471	Close tabs left alone
+472	Pinned tabs and folders are kept
+473	Slow down background tabs
+474	Hidden tabs run timers less often to save CPU. Tabs you can’t see draw no frames at all
+475	Mini player
+476	Pop-out button on videos
+477	Point at a video to get a Pop out button, like in Edge
+478	Right-click a tab and choose Keep Awake to exclude it.
+479	Game mode
+480	When you switch to a game, Aura lowers its priority and sleeps tabs
+481	Detect fullscreen games
+482	Turns game mode on even while Aura stays open on another screen
+483	Pause videos and music when a game starts
+484	Hardware acceleration
+485	Turn off to leave the GPU to games. Needs a restart
+486	Smooth scrolling
+487	Needs a restart
+488	Gaming
+489	Sleep
+490	Crayon touches
+491	Hand-drawn letters, scribbled buttons and a little paper grain
+492	Glass
+493	Adaptive glass
+494	The window takes on the colours of the page you’re on
+495	Reduce motion
+496	Turns off interface animations
+497	Darken pages that stay light
+498	In dark mode. Needs a restart
+499	Default page zoom
+500	Ctrl + and Ctrl − change it per site
+501	Pages
+502	New tab wallpaper
+503	Dark mode
+504	Darken this site even if it has no dark theme
+505	Hidden elements
+506	Pick an Element…
+507	Show again
+508	Nothing hidden. Pick something on the page to hide it, like a banner or a sidebar.
+509	Your CSS
+510	Reset Site
+511	Sites you visited, so the address bar can suggest them
+512	Open tabs
+513	They load when you click them
+514	Choose File…
+515	Export them first: in Chrome or Edge open Settings › Passwords › Export, then pick that file
+516	Bring things over
+517	Syncing through
+518	Sync through a folder
+519	Pick a folder in OneDrive or Dropbox to share spaces and bookmarks between PCs
+520	Sync
+521	No Aura account and no Aura servers: your data only goes where you put it.
+522	Choose a folder in OneDrive, Dropbox or iCloud Drive
+523	Nothing found to import
+524	No new history found. If that browser is open, close it and try again.
+525	No open tabs found. If that browser is open, close it and try again.
+526	Import from Another Browser…
+527	Aura is up to date
+528	Couldn’t check for updates
+529	Not checked yet
+530	Updates
+531	Restart to Update
+532	Update automatically
+533	Downloads quietly and installs when you close Aura
+534	Welcome tour
+535	Show Again
+536	Walk through setup again
+537	Software
+538	See every shortcut and set your own
+539	Keyboard
+540	Search history
+541	Clear Last Hour
+542	Clear All History…
+543	Clear all history?
+544	Search bookmarks
+545	Put every shortcut back to how Aura came?
+546	Use Ctrl or Alt with a key, or an F key.
+547	Fixed keys
+548	Start over
+549	Reset All
+550	Put every shortcut back to how Aura came
+551	Press Esc while recording to cancel. If you pick a shortcut that another action uses, that action loses it.
+552	Welcome to Aura
+553	Make it yours
+554	Changes show up right away. You can adjust them later in Settings.
+555	Follows Windows
+556	Bright and airy
+557	Easy at night
+558	Colour of your first space
+559	Where should tabs live?
+560	Press Ctrl+Shift+S to switch whenever you like.
+561	Ads bounce right off
+562	Nothing about your browsing leaves this computer unless you send it.
+563	Pages load faster and follow you around less.
+564	Search with
+565	Recommended
+566	Bring your bookmarks
+567	Copy them from the browser you used before. Your old browser is left untouched.
+568	None found
+569	Open links in Aura
+570	Windows will open its Default apps page so you can choose Aura.
+571	Set as Default…
+572	You’re all set
+573	Bookmark
+574	Open in New Window
+575	Open a website first, then add it as a panel
+576	Add current site as a panel
+577	Add this site as a panel
+578	Downloads go straight to your Downloads folder.
+579	Make Default…
+580	DoH address
+581	No sites yet
+582	Import from CSV…
+583	None
+584	No tabs awake
+585	Restart Aura
+586	Picture…
+587	Check Now
+588	Empty folder
+589	A calm, private browser for Windows. Ads and trackers are blocked from the very first page you open.
+590	Tabs stack down the left, with room for long titles.
+591	Classic tabs across the top of the window.
+592	A few shortcuts worth knowing:
+593	Skip setup
+594	Get Started
+595	Start Browsing
+596	System language
+597	Click the lock in the address bar on a site and turn on “Forget this site when I close it”
+598	Forget when closed
+599	Aura deletes these sites’ cookies and data a moment after their last tab closes.
+600	Always on
+601	These can’t be turned off.
+602	Sign in to a site and Aura will offer to save it
+603	Sites where you chose “Never” show up here
+604	Never saved for
+605	By default
+606	Sites you allow or block show up here
+607	Ads allowed on
+608	A playing video floats in a small window when you switch tabs or minimise Aura
+609	A translucent window
+610	Try uBlock Origin Lite, Bitwarden or Dark Reader
+611	Extensions can see the pages you visit. Only add ones you trust.
+612	Aura reads the other browser’s files on this PC and uploads nothing. If an import finds nothing, close that browser and try again. Cookies aren’t copied, so you sign in to sites once.
+613	Nothing matches.
+614	History stays on this PC. Nothing here yet.
+615	Press the new shortcut…
+616	Site default
+617	trackers and ads blocked
+618	Older signal; most sites ignore it
+619	Subscribe to a filter list…
+620	Nothing is allowed without asking you first. Fullscreen and pointer lock (for games) are always allowed.
+621	blocked today
+622	Show sidebar
+623	Press Ctrl+D on any page to bookmark it.
+624	Sites
+625	Sleep all background tabs
+626	Ctrl 1–9 picks a tab, Ctrl Shift 1–9 a space. Ctrl + and Ctrl – zoom, F5 reloads, F11 is full screen.
+627	{1} of {2} · {3}%
+628	{1} of {2}
+629	{1} · can make changes to your PC
+630	Stopped at {1}
+631	Downloaded {1}
+632	1 tab
+633	{1} tabs
+634	{1} blocked
+635	Close {1} tabs
+636	Search {1} or enter website
+637	since {1}
+638	Since {1} · {2} of {3} protections on
+639	Memory · {1} in use
+640	Colour of “{1}”
+641	{1} ads and trackers blocked
+642	{1} · Found in data leaks ({2}×)
+643	Checked {1}
+644	{1} · Use a different password on each site
+645	Saved · {1}
+646	This site doesn’t have a secure connection
+647	{host} doesn’t support HTTPS. Anyone on your network could see or change what you send and receive here, including passwords.
+648	Go back
+649	Continue to {host} (not secure)
+650	HTTPS-only mode is on. You can turn it off in Settings › Privacy & Security.
+651	HTTPS-only mode
+652	Opens every site securely and warns before one that can’t. Sites on your own network are left alone
+653	Closed {n} duplicate tabs
+654	No duplicate tabs
+655	Group
+656	Close Duplicate Tabs
+657	Capture Full Page
+658	Copied to the clipboard
+659	Screenshot saved
+660	Draw
+661	Arrow
+662	Box
+663	Highlight
+664	Text
+665	Line width
+666	Capture full page
+667	Save As…
+668	Screenshot
+669	Open with…
+670	Check for leaked passwords
+671	Only the first 5 characters of a scrambled copy of each password go to Have I Been Pwned. Your passwords never leave this PC.
+672	Couldn’t reach the leak check service
+673	Check your connection and try again
+674	Change
+675	No leaked passwords found
+676	Reused passwords
+677	Password check
+678	(no username)
+679	Ask
+680	MIDI devices
+681	HID devices
+682	USB devices

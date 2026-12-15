@@ -1,9 +1,24 @@
 // Aura — a calm, private browser for Windows, built on Chromium (via Electron).
 const {
   app, BaseWindow, WebContentsView, session, ipcMain, Menu, nativeTheme,
-  dialog, shell, clipboard, webContents: WebContents, net, screen,
+  dialog, shell, clipboard, webContents: WebContents, net, screen, Notification,
 } = require('electron');
 const path = require('path');
+const I18N = require('./ui/i18n.js');
+// Interface language: English in the code, others from ui/i18n.js. Set once the app is ready.
+let tr = s => s;
+let langDict = null;
+function applyLang() {
+  const code = I18N.pick(S.settings.language, app.getLocale());
+  langDict = null;
+  if (code !== 'en') {
+    try {
+      const dir = path.join(__dirname, 'ui', 'locales');
+      langDict = I18N.parse(require('fs').readFileSync(path.join(dir, 'keys.txt'), 'utf8'), require('fs').readFileSync(path.join(dir, code + '.txt'), 'utf8'));
+    } catch {}
+  }
+  tr = I18N.make(langDict ? code : 'en', langDict);
+}
 const fs = require('fs');
 const os = require('os');
 const { JsonFile } = require('./store');
@@ -42,9 +57,9 @@ const OLD_COLORS = { '#0a84ff': '#9cc9f5', '#30d158': '#9ad9bd', '#ff9f0a': '#f7
 const firstSpace = { id: 'sp-' + uid(), name: 'Personal', color: '#9cc9f5', icon: '', pinned: [], folders: [], tabs: [], activeTabId: null };
 const DEFAULTS = {
   settings: {
-    searchEngine: 'aura', suggestions: true, customSearch: '',
+    searchEngine: 'aura', suggestions: true, customSearch: '', language: 'auto',
     tabLayout: 'side', sidebarOpen: true, sidebarWidth: 252, bookmarksBar: false,
-    adblock: true, blockThirdPartyCookies: true, gpc: true, httpsFirst: true,
+    adblock: true, blockThirdPartyCookies: true, gpc: true, httpsFirst: true, httpsOnly: false,
     sleepAfterMin: 20, archiveAfterHours: 0, gameMode: true, hardwareAcceleration: true,
     glass: true, crayon: true,
     reduceMotion: false, darkenPages: false, theme: 'system', wallpaper: { type: 'gradient', value: 'graphite' }, look: 2,
@@ -90,6 +105,8 @@ store.serialize = () => {
 // ─────────────────── switches set before the engine starts ───────────────────
 // No crash reporting, no phoning home, no hyperlink-auditing pings.
 app.commandLine.appendSwitch('no-pings');
+// Middle-click autoscroll, as in Chrome and Edge on Windows (Electron leaves it off).
+app.commandLine.appendSwitch('enable-blink-features', 'MiddleClickAutoscroll');
 app.commandLine.appendSwitch('disable-domain-reliability');
 app.commandLine.appendSwitch('disable-breakpad');
 app.commandLine.appendSwitch('disable-component-update');
@@ -150,7 +167,7 @@ const hostOf = url => { try { return new URL(url).hostname; } catch { return '';
 const isWeb = url => /^(https?|file|chrome-extension):/i.test(url || '');
 
 function ui(type, data = {}) { shellView?.webContents.send('ui', { type, ...data }); }
-function toast(text, action) { ui('toast', { text, action }); }
+function toast(text, action) { ui('toast', { text: tr(text), action: action && { ...action, label: tr(action.label) } }); }
 
 let pushTimer = null;
 // State goes to the interface at most ~30 times a second; background counters
@@ -185,7 +202,7 @@ function snapshot() {
     };
   }
   const out = {
-    settings: S.settings, engines: Object.fromEntries(Object.entries(ENGINES).map(([k, v]) => [k, v.name])),
+    settings: S.settings, lang: tr.lang || 'en', engines: Object.fromEntries(Object.entries(ENGINES).map(([k, v]) => [k, v.name])),
     spaces: S.spaces, activeSpaceId: S.activeSpaceId, tabs, activeTabId: activeTabId(),
     bookmarks: S.bookmarks, split, focusedSplit, fullscreenTabId, peek: peek && { url: peek.url, title: peek.title },
     downloads: downloads.map(d => ({ ...d, item: undefined })), blockedTotal: blockedTotals.session, stats: S.stats,
@@ -277,7 +294,7 @@ function ensureView(id, adoptWebContents = null) {
   const sess = sessionFor(t);
   const view = adoptWebContents
     ? new WebContentsView({ webContents: adoptWebContents })
-    : new WebContentsView({ webPreferences: { session: sess, sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false,
+    : new WebContentsView({ webPreferences: { session: sess, sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false, plugins: true,
         autoplayPolicy: S.settings.autoplay === 'block' ? 'document-user-activation-required' : 'no-user-gesture-required', backgroundThrottling: S.settings.throttleBackground } });
   view.setBorderRadius(10);
   view.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1e' : '#ffffff');
@@ -291,8 +308,20 @@ function ensureView(id, adoptWebContents = null) {
   return view;
 }
 
+// …and a page that paints no background of its own and has no dark theme gets white paper behind it, as in
+// every browser. Without this, plain pages showed black text on Aura's dark grey.
+function paperBackdrop(id, wc) {
+  const probe = `(() => { const see = c => c && c !== 'transparent' && !/^rgba\\(.*,\\s*0\\)$/.test(c);
+    const h = getComputedStyle(document.documentElement), b = document.body && getComputedStyle(document.body);
+    return see(h.backgroundColor) || see(b && b.backgroundColor) || /dark/.test(h.colorScheme); })()`;
+  wc.executeJavaScriptInIsolatedWorld(999, [{ code: probe }]).then(own => {
+    if (!own && !wc.isDestroyed()) rt.get(id)?.view?.setBackgroundColor('#ffffff');
+  }).catch(() => {});
+}
+
 function wireTab(id, wc) {
   wcToTab.set(wc.id, id);
+  H.wireTab?.(id, wc);
   const r = () => rt.get(id) || {};
   const t = () => T(id);
   wc.setWebRTCIPHandlingPolicy('default_public_interface_only');
@@ -310,6 +339,9 @@ function wireTab(id, wc) {
   wc.on('did-stop-loading', () => { r().loading = false; push(); if (id === activeTabId()) ambientSoon(); });
   const nav = (e, url, code, _status, isMainFrame = true) => {
     if (!t() || !isMainFrame) return;
+    // Aura's own pages (the HTTPS-only warning) show the site they are about and stay out of history.
+    const shown = H.displayUrl?.(url, wc);
+    if (shown) url = shown;
     const before = t().url;
     t().url = url;
     if (before !== url) H.onNavigated?.(id, before, url);
@@ -318,7 +350,7 @@ function wireTab(id, wc) {
     if (e && code !== undefined) r().blocked = 0;
     const z = S.zoom[hostOf(url)] ?? S.settings.defaultZoom;
     wc.setZoomLevel(z || 0);
-    if (!t().private) addHistory(url, wc.getTitle());
+    if (!t().private && !shown) addHistory(url, wc.getTitle());
     push();
   };
   wc.on('did-navigate', (e, url, code) => nav(e, url, code));
@@ -335,7 +367,9 @@ function wireTab(id, wc) {
   wc.on('context-menu', (e, params) => pageMenu(id, wc, params));
   wc.on('enter-html-full-screen', () => { fullscreenTabId = id; win.setFullScreen(true); layout(); push(); });
   wc.on('leave-html-full-screen', () => { fullscreenTabId = null; win.setFullScreen(false); layout(); push(); });
-  wc.on('dom-ready', () => { if (/^https?:|^file:/.test(wc.getURL())) wc.insertCSS(SCROLLBAR_CSS).catch(() => {}); H.domReady?.(wc); });
+  wc.on('dom-ready', () => { if (/^https?:|^file:/.test(wc.getURL())) { wc.insertCSS(SCROLLBAR_CSS).catch(() => {}); paperBackdrop(id, wc); } H.domReady?.(wc); });
+  // Each new page starts on the dark backdrop (no white flash in dark mode)…
+  wc.on('did-start-navigation', d => { if (d.isMainFrame && !d.isSameDocument) rt.get(id)?.view?.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1e' : '#ffffff'); });
   wc.on('will-navigate', (e, url) => {
     if (!isWeb(url) && !/^(about|data|blob|javascript):/i.test(url)) { e.preventDefault(); openExternalAsk(url); return; }
     const clean = cleanUrl(url);
@@ -970,6 +1004,7 @@ function tabMenu(id) {
     { type: 'separator' },
     { label: 'Close Tabs Below', click: () => { const list = sp.tabs; const i = list.indexOf(id); list.slice(i + 1).forEach(x => closeTab(x)); } },
     { label: 'Close Other Tabs', click: () => sp.tabs.filter(x => x !== id).forEach(x => closeTab(x)) },
+    { label: 'Close Duplicate Tabs', click: () => commands.closeDuplicates?.() },
     { label: pinned ? 'Reset Pinned Tab' : 'Close', click: () => closeTab(id) },
   ];
   popup(template);
@@ -1003,8 +1038,8 @@ function popup(template, opts = {}) {
     const id = ++n;
     menuMap.set(id, it);
     const sub = it.submenu && (Array.isArray(it.submenu) ? it.submenu : it.submenu.items);
-    return { id, label: it.label || ROLE_LABELS[it.role] || '', enabled: it.enabled !== false, checked: !!it.checked, type: it.type, info: !!it.info,
-      header: !!it.header, icon: it.icon, sub: it.sub, toggle: !!it.toggle, external: !!it.external,
+    return { id, key: it.key, label: tr(it.label || ROLE_LABELS[it.role] || ''), enabled: it.enabled !== false, checked: !!it.checked, type: it.type, info: !!it.info,
+      header: !!it.header, icon: it.icon, sub: tr(it.sub), toggle: !!it.toggle, external: !!it.external,
       ext: !!it.ext, img: it.img, pinned: !!it.pinned, pinId: it.pinClick ? (() => { const p = ++n; menuMap.set(p, { click: it.pinClick }); return p; })() : undefined,
       accel: it.accelerator || ROLE_KEYS[it.role] || '', danger: !!it.danger, swatch: it.swatch || '', submenu: sub && sub.length ? ser(sub) : null };
   }).filter(Boolean).filter((x, i, a) => !(x.sep && (i === 0 || a[i - 1].sep || i === a.length - 1)));
@@ -1070,6 +1105,8 @@ async function readerArticle() {
 }
 
 async function capturePage() {
+  // Opens the screenshot editor (notes, arrows, copy). The old direct save stays as a fallback.
+  if (H.capture) return H.capture(false);
   const id = activeTabId(), wc = rt.get(id)?.view?.webContents;
   if (!wc) return;
   const dir = path.join(app.getPath('pictures'), 'Aura Captures');
@@ -1289,6 +1326,7 @@ function readSync() {
 const RESTART_KEYS = ['darkenPages', 'hardwareAcceleration'];
 function setSetting(key, value) {
   setImmediate(() => H.settingChanged?.(key));
+  if (key === 'language') setImmediate(applyLang);
   if (key === 'throttleBackground') for (const r of rt.values()) r.view?.webContents.setBackgroundThrottling(!!value);
   if (key === 'defaultZoom') for (const [tid, r] of rt) if (r.view && !(hostOf(T(tid)?.url) in S.zoom)) r.view.webContents.setZoomLevel(value);
   if (key === 'adblockAllow' && blocker) {
@@ -1361,6 +1399,9 @@ function hardenSession(sess) {
     return S.permissions[`${hostOf(origin)}|${permission}`] === true;
   });
   sess.on('will-download', (e, item, wc) => {
+    // A download resumed with "Resume" comes back here with its path already set: keep its row.
+    const again = item.getSavePath() && downloads.find(x => x.resume && x.file === item.getSavePath());
+    if (again) { again.resume = null; again.state = 'progressing'; watchDownload(again, item, sess); push(); return; }
     const dir = S.settings.downloadDir && fs.existsSync(S.settings.downloadDir) ? S.settings.downloadDir : app.getPath('downloads');
     let name = item.getFilename(), file = path.join(dir, name), n = 1;
     while (fs.existsSync(file)) { const ext = path.extname(name); file = path.join(dir, `${path.basename(name, ext)} (${n++})${ext}`); }
@@ -1370,15 +1411,128 @@ function hardenSession(sess) {
       file = picked;
     }
     item.setSavePath(file);
-    const d = { id: 'd-' + uid(), name: path.basename(file), file, url: item.getURL(), state: 'progressing', received: 0, total: item.getTotalBytes(), t: Date.now() };
-    Object.defineProperty(d, 'item', { value: item, enumerable: false });
+    const d = { id: 'd-' + uid(), name: path.basename(file), file, url: item.getURL(), state: 'progressing', received: 0, total: item.getTotalBytes(), t: Date.now(),
+      risky: RISKY_FILE.test(file), priv: sess === privateSession };
+    let ref = '';
+    try { ref = wc?.getURL?.() || ''; } catch {}
+    // A download never becomes the tab's page: keep the page it was on, so restoring the session doesn't download it again.
+    const owner = tabOfWc(wc), ot = owner && T(owner);
+    if (ot && ot.url === item.getURL()) { ot.url = ref || ''; if (!ref) ot.title = ''; push(); }
+    Object.defineProperty(d, 'ref', { value: ref, enumerable: false, writable: true });
     downloads.unshift(d);
     if (downloads.length > 100) downloads.pop();
-    item.on('updated', (ev, st) => { d.state = st; d.received = item.getReceivedBytes(); d.total = item.getTotalBytes(); push(); });
-    item.once('done', (ev, st) => { d.state = st; d.received = item.getReceivedBytes(); push(); if (st === 'completed') toast(`Downloaded ${d.name}`, { label: 'Open', cmd: 'openDownload', arg: d.id }); });
+    watchDownload(d, item, sess);
     ui('downloadStarted');
     push();
   });
+}
+
+// ── Download safety and recovery ──
+// Files that can run code or change Windows settings get a warning before Aura opens them.
+const RISKY_FILE = /\.(exe|msi|msix|msixbundle|appx|appxbundle|bat|cmd|com|scr|pif|ps1|psm1|vbs|vbe|js|jse|wsf|wsh|hta|cpl|jar|reg|lnk|dll|sys|inf|iso|img|vhd|vhdx|application|appref-ms|msp|mst|scf|url|chm|py|pyw)$/i;
+// Like Edge and Chrome, tag finished files as coming from the internet ("Mark of the Web"),
+// so Windows SmartScreen and Office check them before they run. Private-window downloads keep no addresses.
+function markFromInternet(d) {
+  const clean = u => String(u || '').replace(/[\r\n]/g, '');
+  const web = u => /^https?:/i.test(u) ? clean(u) : 'about:internet';
+  const lines = ['[ZoneTransfer]', 'ZoneId=3'];
+  if (!d.priv) { if (d.ref && /^https?:/i.test(d.ref)) lines.push('ReferrerUrl=' + clean(d.ref)); lines.push('HostUrl=' + web(d.url)); }
+  try { fs.writeFileSync(d.file + ':Zone.Identifier', lines.join('\r\n') + '\r\n'); } catch {}
+}
+function watchDownload(d, item, sess) {
+  Object.defineProperty(d, 'item', { value: item, enumerable: false, configurable: true, writable: true });
+  d.tries = 0; d.stalled = false;
+  item.on('updated', (ev, st) => {
+    const before = d.received;
+    d.state = st; d.received = item.getReceivedBytes(); d.total = item.getTotalBytes();
+    if (st === 'interrupted') {
+      // A dropped connection: pick up where it stopped, a few times; then wait for "Resume".
+      if (item.canResume() && d.tries < 4) {
+        d.tries++;
+        setTimeout(() => { if (item.getState() === 'interrupted' && item.canResume()) item.resume(); else { d.stalled = true; push(); patchDownloads(true); } }, 1500 * d.tries);
+      } else d.stalled = true;
+    } else if (st === 'progressing' && d.received > before) { d.stalled = false; d.tries = Math.min(d.tries, 2); }
+    push(); patchDownloads();
+  });
+  item.once('done', (ev, st) => {
+    d.state = st; d.received = item.getReceivedBytes();
+    if (st === 'interrupted') {
+      // Keep what is needed to continue it later with "Resume".
+      d.resume = { path: d.file, urlChain: item.getURLChain(), offset: item.getReceivedBytes(), length: item.getTotalBytes(),
+        lastModified: item.getLastModifiedTime(), eTag: item.getETag(), startTime: item.getStartTime(), mimeType: item.getMimeType() };
+      Object.defineProperty(d, 'sess', { value: sess, enumerable: false, configurable: true, writable: true });
+    }
+    if (st === 'completed') {
+      markFromInternet(d);
+      toast(`Downloaded ${d.name}`, { label: 'Open', cmd: 'openDownload', arg: d.id });
+      // Aura in the background: say so with a Windows notification.
+      if (win && !win.isFocused() && Notification.isSupported()) {
+        const n = new Notification({ title: tr('Download complete'), body: d.name + (d.risky ? ' — ' + tr('can make changes to your PC') : '') });
+        n.on('click', () => { if (win.isMinimized()) win.restore(); win.focus(); shell.showItemInFolder(d.file); });
+        n.show();
+      }
+    }
+    push(); patchDownloads(true);
+  });
+}
+async function confirmRisky(d) {
+  if (!d.risky) return true;
+  {
+    const host = hostOf(d.url) || tr('an unknown site');
+    const { response } = await dialog.showMessageBox(win, { type: 'warning', buttons: [tr('Open'), tr('Cancel')], defaultId: 1, cancelId: 1, noLink: true,
+      title: 'Aura', message: tr('Open {name}?').replace('{name}', d.name),
+      detail: tr('This file can run programs and make changes to your PC. It came from {host}. Open it only if you trust that site.').replace('{host}', host) });
+    return response === 0;
+  }
+}
+async function openDownloadSafe(d) {
+  if (!d || d.state !== 'completed') return;
+  if (!fs.existsSync(d.file)) return toast(tr('That file was moved or deleted'));
+  if (!(await confirmRisky(d))) return;
+  shell.openPath(d.file);
+}
+async function openDownloadWith(d) {
+  if (!d || d.state !== 'completed') return;
+  if (!fs.existsSync(d.file)) return toast(tr('That file was moved or deleted'));
+  if (!(await confirmRisky(d))) return;
+  H.openWith?.(d.file);
+}
+function resumeDownload(d) {
+  if (!d) return;
+  if (d.item && d.item.getState() === 'interrupted' && d.item.canResume()) { d.stalled = false; d.tries = 0; d.state = 'progressing'; d.item.resume(); push(); patchDownloads(true); return; }
+  if (!d.resume || !d.sess) return;
+  if (!fs.existsSync(d.file) && !fs.existsSync(d.file + '.crdownload')) d.resume.offset = 0;
+  d.state = 'progressing'; push();
+  d.sess.createInterruptedDownload(d.resume);
+}
+
+// ── Downloads popup: opens under the toolbar button when a download starts, like Edge and Chrome ──
+const dlSize = n => n > 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+function dlStatus(d) {
+  if (d.state === 'progressing') return d.total ? `${dlSize(d.received)} of ${dlSize(d.total)} · ${Math.round(d.received / d.total * 100)}%` : `${dlSize(d.received)} so far`;
+  if (d.state === 'completed') return d.risky ? tr('Done · {size} · can make changes to your PC').replace('{size}', dlSize(d.received || d.total)) : tr('Done · {size} · click to open').replace('{size}', dlSize(d.received || d.total));
+  if (d.state === 'cancelled') return tr('Cancelled');
+  if (d.state === 'interrupted') return d.resume || d.stalled ? tr('Stopped at {size} · click to resume').replace('{size}', dlSize(d.received)) : tr('Connection lost · trying again…');
+  return tr('Stopped. Try downloading it again.');
+}
+let dlPopupOpen = false, dlPatchTimer = null;
+function downloadsPopup(rect) {
+  const list = downloads.slice(0, 5);
+  const dir = S.settings.downloadDir && fs.existsSync(S.settings.downloadDir) ? S.settings.downloadDir : app.getPath('downloads');
+  dlPopupOpen = true;
+  popup([
+    { label: 'Downloads', header: true },
+    ...(list.length ? list.map(d => ({ key: d.id, label: d.name, icon: d.state === 'completed' ? (d.risky ? 'warn' : 'file') : 'download', sub: dlStatus(d),
+      click: () => { if (d.state === 'completed') openDownloadSafe(d); else if (d.resume || d.stalled) resumeDownload(d); } })) : [{ label: 'Nothing downloaded yet', info: true }]),
+    { type: 'separator' },
+    { label: 'Open Downloads folder', icon: 'folder', click: () => (list[0]?.state === 'completed' ? shell.showItemInFolder(list[0].file) : shell.openPath(dir)) },
+    { label: 'See all downloads', icon: 'list', click: () => ui('downloads') },
+  ], { rect, align: 'right', wide: true, onClose: () => { dlPopupOpen = false; } });
+}
+function patchDownloads(now) {
+  if (!dlPopupOpen || !menuView) return;
+  const send = () => { dlPatchTimer = null; if (dlPopupOpen) menuView.webContents.send('menu-patch', downloads.slice(0, 5).map(d => ({ key: d.id, sub: dlStatus(d) }))); };
+  if (now) { clearTimeout(dlPatchTimer); send(); } else if (!dlPatchTimer) dlPatchTimer = setTimeout(send, 400);
 }
 
 async function setupAdblock() {
@@ -1735,7 +1889,10 @@ const commands = {
     return out;
   },
   resolve: q => resolveInput(q),
-  openDownload: id => { const d = downloads.find(d => d.id === id); if (d) shell.openPath(d.file); },
+  openDownload: id => openDownloadSafe(downloads.find(d => d.id === id)),
+  resumeDownload: id => resumeDownload(downloads.find(d => d.id === id)),
+  localeDict: () => ({ lang: tr.lang || 'en', dict: langDict }),
+  openDownloadWith: id => openDownloadWith(downloads.find(d => d.id === id)),
   showDownload: id => { const d = downloads.find(d => d.id === id); if (d) shell.showItemInFolder(d.file); },
   cancelDownload: id => downloads.find(d => d.id === id)?.item?.cancel(),
   clearDownloads: () => { for (let i = downloads.length - 1; i >= 0; i--) if (downloads[i].state !== 'progressing') downloads.splice(i, 1); push(); },
@@ -1830,6 +1987,7 @@ const commands = {
       ] },
     ], { rect, wide: true });
   },
+  downloadsPopup: rect => downloadsPopup(rect),
   shieldMenu: rect => {
     const t = T(activeTabId());
     const host = hostOf(t?.url);
@@ -1902,6 +2060,12 @@ const commands = {
   });
   for (const [k, fn] of Object.entries(F.commands)) if (!commands[k]) commands[k] = fn;
   H = F.hooks;
+  const TL = require('./tools')({
+    S, T, rt, ui, toast, push, hostOf, activeTabId, closeTab, moveTab, activeSpace, space, win: () => win, tr: () => tr,
+    addFolder: (name, opts) => commands.addFolder(name, opts),
+  });
+  for (const [k, fn] of Object.entries(TL.commands)) if (!commands[k]) commands[k] = fn;
+  Object.assign(H, TL.hooks);
 }
 ipcMain.handle('cmd', async (e, name, args) => {
   if (!shellView || e.sender !== shellView.webContents) return null;
@@ -1987,6 +2151,8 @@ function createWindow() {
     clearTimeout(blurTimer);
     blurTimer = setTimeout(() => { setPriority(true); sweep({ aggressive: true }); }, 15000);
   });
+  win.on('minimize', () => H.onMinimize?.());
+  win.on('restore', () => H.onRestore?.());
   win.on('focus', () => { clearTimeout(blurTimer); setPriority(false); H.onFocus?.(); ui('active', { on: true }); ambientSoon(); });
   win.on('closed', () => { store.flush(); historyStore.flush(); app.quit(); });
 }
@@ -2011,6 +2177,14 @@ function restoreActive() {
 
 // ───────────────────────── boot ─────────────────────────
 app.whenReady().then(async () => {
+  applyLang();
+  // Native message boxes speak the interface language too.
+  const showBox = dialog.showMessageBox.bind(dialog);
+  dialog.showMessageBox = (a, b) => {
+    const o = b || a;
+    if (o && typeof o === 'object') { o.message = tr(o.message); o.detail = tr(o.detail); if (o.buttons) o.buttons = o.buttons.map(tr); }
+    return b ? showBox(a, b) : showBox(a);
+  };
   readSync();
   // Sanity: drop dangling ids.
   for (const sp of S.spaces) {

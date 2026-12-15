@@ -1,0 +1,682 @@
+1	Personal
+2	Azul bebé
+3	Lavanda
+4	Menta
+5	Melocotón
+6	Rosado
+7	Mantequilla
+8	Lila
+9	Aguamarina
+10	Grafito
+11	Color
+12	Configuración
+13	Historial
+14	Descargas
+15	Marcadores
+16	Pestañas
+17	Abrir
+18	Cancelar
+19	Cerrar
+20	Eliminar
+21	Quitar
+22	Cambiar nombre…
+23	Guardar
+24	Editar
+25	Listo
+26	Siguiente
+27	Continuar
+28	Atrás
+29	Adelante
+30	Recargar
+31	Mostrar
+32	Restablecer
+33	Borrar
+34	Detener
+35	Más
+36	Buscar
+37	Nombre
+38	Carpeta
+39	Espacio
+40	Espacios
+41	Ventana
+42	Reiniciar
+43	Reanudar
+44	Actualizar
+45	Vacío
+46	Desconocido
+47	Disponible
+48	Verificado
+49	Actual
+50	Dormida
+51	Hoy
+52	Ayer
+53	Nunca
+54	Automático
+55	Claro
+56	Oscuro
+57	Sepia
+58	Más pequeño
+59	Fuente
+60	Permitir
+61	Bloquear
+62	Permitido
+63	Bloqueado
+64	Recordar
+65	Intro
+66	Deshacer
+67	Rehacer
+68	Cortar
+69	Copiar
+70	Pegar
+71	Seleccionar todo
+72	Pegar como texto sin formato
+73	Predeterminado
+74	Todo
+75	Cargando…
+76	Comprobando…
+77	Barra lateral
+78	Arriba
+79	Nueva pestaña
+80	Nueva pestaña
+81	Cerrar pestaña
+82	Reabrir pestaña cerrada
+83	Reabrir pestaña cerrada
+84	Nueva pestaña privada
+85	Nueva pestaña privada
+86	Pestaña siguiente
+87	Pestaña anterior
+88	Buscar pestañas en todos los espacios
+89	Buscar pestañas en todos los espacios
+90	Buscar pestañas
+91	Vista dividida
+92	Vista dividida
+93	Navegación
+94	Barra de direcciones
+95	Buscar en la página
+96	Buscar en la página
+97	Lector
+98	Vídeo flotante
+99	Vídeo flotante
+100	Hacer flotar un vídeo
+101	Guardar
+102	Añadir esta página a marcadores
+103	Añadir a la lista de lectura
+104	Lista de lectura
+105	Ocultar barra lateral
+106	Ocultar la barra lateral
+107	Barra lateral / pestañas arriba
+108	Barra de marcadores
+109	Barra de marcadores
+110	Herramientas de desarrollo
+111	Inspeccionar
+112	Ir a la pestaña
+113	Nueva pestaña o búsqueda
+114	Acercar
+115	Alejar
+116	Tamaño real
+117	Abrir enlace en una pestaña nueva
+118	Abrir enlace en vista dividida
+119	Vista previa del enlace
+120	Abrir enlace en una pestaña privada
+121	Copiar enlace
+122	Abrir imagen en una pestaña nueva
+123	Guardar imagen…
+124	Copiar imagen
+125	Copiar dirección de la imagen
+126	Capturar página
+127	Traducir página
+128	Abrir en vista dividida
+129	Desfijar
+130	Duplicar
+131	Copiar dirección
+132	Mantener despierta
+133	Dormir ahora
+134	Activar sonido
+135	Silenciar
+136	Mover a carpeta
+137	Nueva carpeta…
+138	Nueva carpeta
+139	Nombre de la carpeta
+140	Quitar de la carpeta
+141	Mover a espacio
+142	Cerrar pestañas de abajo
+143	Cerrar otras pestañas
+144	Restablecer pestaña fijada
+145	Abrir en una pestaña nueva
+146	Abrir en una pestaña privada
+147	Abrir en una pestaña
+148	Abrir en una pestaña
+149	Cambiar nombre del marcador
+150	Ocultar elemento…
+151	Ocultar elemento de la página…
+152	Añadir sitio como panel lateral
+153	Usar esta página como inicio del panel
+154	Quitar panel
+155	Cerrar panel
+156	Ventana emergente bloqueada
+157	Página capturada
+158	Marcador eliminado
+159	Añadido a marcadores
+160	Se aplica después de reiniciar
+161	Historial borrado
+162	Cookies, datos de sitios, caché e historial borrados
+163	Extensión cargada para esta sesión
+164	No se pudo cargar:
+165	Las pestañas en segundo plano están dormidas
+166	Aura se cerró inesperadamente. Tus pestañas y espacios se han recuperado.
+167	Las actualizaciones no están configuradas en esta versión
+168	Las actualizaciones funcionan en la aplicación instalada
+169	No se pudo contactar con el servidor de actualizaciones
+170	Haz clic en algo para ocultarlo · Esc para cancelar
+171	Oculto en este sitio
+172	No hay ningún vídeo en esta página que hacer flotar
+173	Este sitio no permite hacer flotar su vídeo
+174	Abre una página para guardarla
+175	Ya está en tu lista de lectura
+176	Guardado en la lista de lectura, disponible sin conexión
+177	Guardado en la lista de lectura
+178	Contraseña guardada, protegida por Windows
+179	Haz clic primero en el formulario de inicio de sesión
+180	Contraseña segura rellenada y copiada. Aura te ofrecerá guardarla.
+181	Contraseña copiada. Se borrará del portapapeles en 30 segundos.
+182	Ese archivo no parece una exportación de contraseñas
+183	El lector no está disponible para esta página
+184	Datos del sitio borrados
+185	Permiso restablecido
+186	Cookies borradas
+187	Almacenamiento de sitios borrado
+188	Caché borrada
+189	Esta página dejó de funcionar
+190	Aura mantuvo todo lo demás funcionando.
+191	Mostrar en la carpeta
+192	No se pudo cargar el feed
+193	Descarga completada
+194	Ese archivo se movió o se eliminó
+195	Cancelada
+196	Conexión perdida · reintentando…
+197	Se detuvo. Intenta descargarlo de nuevo.
+198	Aún no has descargado nada
+199	Abrir la carpeta Descargas
+200	Ver todas las descargas
+201	puede hacer cambios en tu PC
+202	un sitio desconocido
+203	¿Abrir {name}?
+204	Este archivo puede ejecutar programas y hacer cambios en tu PC. Procede de {host}. Ábrelo solo si confías en ese sitio.
+205	Listo · {size} · haz clic para abrir
+206	Listo · {size} · puede hacer cambios en tu PC
+207	Detenida en {size} · haz clic para reanudar
+208	Carpeta Descargas
+209	Nueva carpeta dinámica…
+210	Nueva carpeta dinámica
+211	Nueva carpeta dinámica (RSS)
+212	Nuevo espacio…
+213	Nuevo espacio
+214	Nuevo espacio
+215	Pestañas arriba
+216	Pestañas arriba / al lado
+217	Cookies e inicios de sesión propios
+218	Comparte cookies e inicios de sesión
+219	Borrar cookies y datos de este espacio…
+220	Cambiar nombre del espacio
+221	Eliminar espacio
+222	Cambiar nombre de la carpeta
+223	Actualizar feed
+224	Marcar todo como leído
+225	Eliminar carpeta (mantener pestañas)
+226	Eliminar carpeta y cerrar pestañas
+227	Editar este espacio
+228	Opciones del espacio
+229	Nombre, p. ej. Trabajo
+230	Mantén la sesión en los mismos sitios. Las extensiones funcionan aquí.
+231	Empezar de cero
+232	Sus propias cookies, sesiones y datos de sitios, separados de los demás espacios. Las extensiones no funcionan aquí.
+233	Esta acción no se puede deshacer.
+234	Arrastra para cambiar el tamaño
+235	Extensiones
+236	Extensión
+237	Acceso total
+238	Estas extensiones pueden ver y cambiar información en los sitios que visitas.
+239	Aún no hay extensiones
+240	Añádelas desde Chrome Web Store. Funcionan igual que en Chrome.
+241	Desfijar de la barra de herramientas
+242	Fijar en la barra de herramientas
+243	Opciones
+244	Ver en Chrome Web Store
+245	Quitar de Aura
+246	Administrar extensiones
+247	Buscar más extensiones
+248	Obtener extensiones…
+249	Obtener extensiones
+250	Elige una carpeta de extensión descomprimida
+251	¿Quitar esta extensión?
+252	Haz clic en “Añadir a Chrome” en cualquier extensión
+253	Cargar descomprimida
+254	Elegir…
+255	Para desarrolladores
+256	Sencillo
+257	Amanecer
+258	Océano
+259	Bosque
+260	Atardecer
+261	Reloj
+262	Favoritos
+263	Más visitados
+264	Más visitados
+265	Visitados recientemente
+266	Visitados recientemente
+267	Informe de privacidad
+268	Informe de privacidad
+269	Fondo
+270	Elegir imagen…
+271	Imágenes
+272	Buenas noches
+273	Buenos días
+274	Buenas tardes
+275	Buenas noches
+276	Personalizar página de inicio
+277	Navegación privada
+278	No se guarda historial, cookies ni datos de sitios
+279	Separada de tus pestañas y sesiones normales
+280	Todo se borra al cerrar la última pestaña privada
+281	Nada sobre ti sale de este PC
+282	Privado — busca o escribe un sitio web
+283	Busca o escribe un sitio web
+284	Conexión segura
+285	No seguro
+286	Sin resultados
+287	Cámara y micrófono
+288	Ubicación
+289	Notificaciones
+290	Portapapeles
+291	Compartir pantalla
+292	Puertos serie
+293	Detección de inactividad
+294	La conexión es segura
+295	La conexión no es segura
+296	Lo que envías aquí está cifrado durante el envío.
+297	Lo que envías aquí podrían leerlo otras personas.
+298	Certificado verificado por Windows.
+299	No introduzcas contraseñas ni datos de tarjetas.
+300	Sonido
+301	Silenciado en esta pestaña
+302	Permitido (predeterminado)
+303	La pestaña está dormida
+304	Bloquear anuncios y rastreadores
+305	Desactivado en todas partes
+306	Olvidar este sitio al cerrarlo
+307	Elimina sus cookies y datos cuando ninguna pestaña lo tenga abierto
+308	Protección contra huella digital
+309	Se aplica al recargar
+310	Personalizar este sitio…
+311	Modo oscuro, fuentes, elementos ocultos, tu propio CSS
+312	Cookies y datos del sitio
+313	Borrar y recargar
+314	Configuración del sitio
+315	Restablecer (preguntar la próxima vez)
+316	Este sitio no ha pedido nada
+317	Restablecer al 100%
+318	Todos los permisos de sitios…
+319	Bloquear en este sitio
+320	Bloquear anuncios y rastreadores en todas partes
+321	Ocultar cookies de terceros
+322	Configuración de privacidad…
+323	Información del sitio
+324	Anuncios y rastreadores
+325	No permitir
+326	Configura Windows Hello (PIN, rostro o huella) en Configuración de Windows para proteger tus contraseñas.
+327	Contraseñas
+328	No hay contraseñas guardadas para este sitio
+329	Administrar contraseñas
+330	Sugerir contraseña segura
+331	Rellenar contraseña guardada…
+332	Mostrar tus contraseñas guardadas
+333	Copiar una contraseña guardada
+334	Importar contraseñas (CSV de Chrome, Edge, Brave o Bitwarden)
+335	Contraseñas guardadas
+336	Cifradas por Windows, nunca sincronizadas.
+337	Nunca para este sitio
+338	Ahora no
+339	Copiar contraseña
+340	No hay contraseñas guardadas
+341	Ocultar contraseñas
+342	Mostrar contraseñas…
+343	¿Eliminar esta contraseña guardada?
+344	Memoria y pestañas dormidas
+345	Dormir pestañas en segundo plano
+346	Borrar datos de navegación
+347	¿Borrar cookies, datos de sitios, caché e historial?
+348	Activar o desactivar cristal
+349	Acciones rápidas
+350	Abrir sitio web
+351	Sugerencias
+352	Cambiar a la pestaña
+353	Acciones
+354	Ninguna pestaña coincide
+355	General
+356	Privacidad y seguridad
+357	Permisos de sitios
+358	Rendimiento
+359	Apariencia
+360	Atajos de teclado
+361	Atajos de teclado
+362	Importar y sincronizar
+363	Acerca de Aura
+364	Cerrar (Esc)
+365	Aura es tu navegador predeterminado
+366	Personalizado…
+367	Idioma
+368	Igual que Windows
+369	Menús, configuración y mensajes
+370	Al abrir Aura
+371	Restaurar la última sesión
+372	Abrir una pestaña nueva
+373	Posición de las pestañas
+374	Ctrl+Shift+S alterna
+375	Mostrar barra de marcadores
+376	Mostrar la dirección completa del sitio
+377	En lugar de solo el nombre del sitio
+378	Navegador predeterminado
+379	Abrir en Aura los enlaces de otras aplicaciones
+380	Vista previa de pestañas
+381	Pasa el ratón por una pestaña de la barra lateral para verla
+382	Los paneles mantienen un sitio, como un chat o un reproductor de música, abierto junto a lo que estés viendo.
+383	Motor de búsqueda
+384	Dirección personalizada
+385	Usa %s para los términos de búsqueda
+386	Sugerencias de búsqueda
+387	Desactivado significa que no se envía nada mientras escribes
+388	Traducir páginas a
+389	Página de nueva pestaña
+390	Guardar archivos en
+391	Cambiar…
+392	Preguntar dónde guardar cada archivo
+393	Atajos de sitios
+394	Escribe una palabra clave y un espacio en la barra de direcciones, p. ej. “yt gatos”.
+395	Nuevo atajo de sitio
+396	Palabra clave, p. ej. yt
+397	Sin telemetría, informes de errores ni datos de uso
+398	Tu IP real queda oculta para WebRTC
+399	Se bloquean los pings de rastreo de enlaces
+400	Sin llamadas en segundo plano a servicios de Google
+401	Las pestañas privadas no dejan rastro
+402	También avisos de cookies y dominios de malware
+403	Impedir el rastreo entre sitios
+404	Los sitios no pueden seguirte con cookies de terceros
+405	Quitar el rastreo de los enlaces
+406	Elimina utm_, fbclid, gclid y similares de las direcciones
+407	Ocultar de dónde vienes
+408	Otros sitios solo ven el dominio, nunca la página completa
+409	Bloquear ventanas emergentes
+410	Ventanas que se abren sin un clic
+411	Global Privacy Control
+412	Pide a los sitios que no vendan ni compartan tus datos
+413	Enviar “No rastrear”
+414	Protección contra huella digital
+415	Impide que los sitios reconozcan tu PC por sus gráficos, audio y hardware
+416	Rastreo
+417	DNS cifrado
+418	Quad9 (Suiza)
+419	Mullvad, con bloqueo de anuncios
+420	Desactivado (usar el DNS de Windows)
+421	Oculta los sitios que visitas a tu red y a tu proveedor de internet
+422	No volver nunca a DNS sin cifrar
+423	Las páginas no cargan en lugar de filtrar datos. Puede fallar en algunas redes del trabajo o de clase
+424	Dejar de olvidar
+425	Ocultar un elemento de esta página
+426	Elegir…
+427	Haz clic en banners, ventanas superpuestas o barras laterales para quitarlos para siempre. También en el menú del botón derecho
+428	Mis filtros
+429	Una regla por línea, en formato Adblock Plus / uBlock, p. ej. ||example.com^ o example.com##.banner
+430	Bloqueo de contenido
+431	Probar HTTPS primero
+432	Usa una conexión segura cuando el sitio la ofrece
+433	Reproducción automática
+434	Esperar a que interactúe
+435	Seguridad
+436	Borrar el historial al cerrar Aura
+437	Borrar cookies y datos de sitios al cerrar Aura
+438	Cerrarás sesión en los sitios cada vez
+439	Cookies
+440	Cierra tu sesión en los sitios
+441	Almacenamiento de sitios
+442	Datos sin conexión guardados y service workers
+443	Caché
+444	Imágenes y archivos guardados para cargar las páginas más rápido
+445	Borrar todo…
+446	Borrar todo
+447	Cookies, datos de sitios, caché e historial
+448	Tus datos
+449	Guardadas en este PC, cifradas por Windows, desbloqueadas con Windows Hello
+450	Windows Hello está listo en este PC
+451	Windows Hello no está configurado, así que Aura te pide confirmación
+452	Ofrecer guardar contraseñas
+453	Aura pregunta después de iniciar sesión. Nunca en pestañas privadas
+454	Pedir Windows Hello antes de rellenar
+455	Las contraseñas se cifran con tu cuenta de Windows y nunca salen de este PC ni se sincronizan.
+456	Ningún sitio ha preguntado aún
+457	Volver a bloquear
+458	¿Restablecer el contador de bloqueos?
+459	Suscribirse a una lista de filtros
+460	Borrar datos de navegación…
+461	Dormir pestañas inactivas
+462	Tras 5 minutos
+463	Tras 10 minutos
+464	Tras 20 minutos
+465	Tras 1 hora
+466	Tras 4 horas
+467	Tras 12 horas
+468	Tras un día
+469	Tras una semana
+470	Las pestañas dormidas no usan memoria
+471	Cerrar pestañas olvidadas
+472	Las pestañas fijadas y las carpetas se conservan
+473	Ralentizar pestañas en segundo plano
+474	Las pestañas ocultas ejecutan temporizadores con menos frecuencia para ahorrar CPU. Las que no ves no dibujan nada
+475	Minirreproductor
+476	Botón para sacar vídeos
+477	Apunta a un vídeo para ver el botón Sacar, como en Edge
+478	Haz clic derecho en una pestaña y elige Mantener despierta para excluirla.
+479	Modo juego
+480	Cuando cambias a un juego, Aura baja su prioridad y duerme pestañas
+481	Detectar juegos a pantalla completa
+482	Activa el modo juego aunque Aura siga abierto en otra pantalla
+483	Pausar vídeos y música cuando empieza un juego
+484	Aceleración por hardware
+485	Desactívala para dejar la GPU a los juegos. Requiere reiniciar
+486	Desplazamiento suave
+487	Requiere reiniciar
+488	Juegos
+489	Dormir
+490	Toques de cera
+491	Letras a mano, botones garabateados y un poco de textura de papel
+492	Cristal
+493	Cristal adaptable
+494	La ventana toma los colores de la página en la que estás
+495	Reducir movimiento
+496	Desactiva las animaciones de la interfaz
+497	Oscurecer páginas que siguen claras
+498	En modo oscuro. Requiere reiniciar
+499	Zoom predeterminado
+500	Ctrl + y Ctrl − lo cambian por sitio
+501	Páginas
+502	Fondo de la nueva pestaña
+503	Modo oscuro
+504	Oscurecer este sitio aunque no tenga tema oscuro
+505	Elementos ocultos
+506	Elegir un elemento…
+507	Mostrar de nuevo
+508	Nada oculto. Elige algo de la página para ocultarlo, como un banner o una barra lateral.
+509	Tu CSS
+510	Restablecer sitio
+511	Sitios que visitaste, para que la barra de direcciones los sugiera
+512	Pestañas abiertas
+513	Se cargan al hacer clic en ellas
+514	Elegir archivo…
+515	Expórtalas primero: en Chrome o Edge abre Configuración › Contraseñas › Exportar y elige ese archivo
+516	Traer tus datos
+517	Sincronizando mediante
+518	Sincronizar mediante una carpeta
+519	Elige una carpeta de OneDrive o Dropbox para compartir espacios y marcadores entre PC
+520	Sincronización
+521	Sin cuenta de Aura ni servidores de Aura: tus datos solo van donde tú los pones.
+522	Elige una carpeta de OneDrive, Dropbox o iCloud Drive
+523	No se encontró nada para importar
+524	No se encontró historial nuevo. Si ese navegador está abierto, ciérralo e inténtalo de nuevo.
+525	No se encontraron pestañas abiertas. Si ese navegador está abierto, ciérralo e inténtalo de nuevo.
+526	Importar desde otro navegador…
+527	Aura está actualizado
+528	No se pudieron buscar actualizaciones
+529	Aún no comprobado
+530	Actualizaciones
+531	Reiniciar para actualizar
+532	Actualizar automáticamente
+533	Se descarga en segundo plano y se instala al cerrar Aura
+534	Recorrido de bienvenida
+535	Mostrar de nuevo
+536	Repetir la configuración inicial
+537	Software
+538	Ver todos los atajos y crear los tuyos
+539	Teclado
+540	Buscar en el historial
+541	Borrar la última hora
+542	Borrar todo el historial…
+543	¿Borrar todo el historial?
+544	Buscar marcadores
+545	¿Devolver todos los atajos a como venían en Aura?
+546	Usa Ctrl o Alt con una tecla, o una tecla F.
+547	Teclas fijas
+548	Empezar de nuevo
+549	Restablecer todo
+550	Devolver todos los atajos a como venían en Aura
+551	Pulsa Esc mientras grabas para cancelar. Si eliges un atajo que usa otra acción, esa acción lo pierde.
+552	Te damos la bienvenida a Aura
+553	Hazlo tuyo
+554	Los cambios se ven al momento. Puedes ajustarlos luego en Configuración.
+555	Sigue a Windows
+556	Luminoso y ligero
+557	Cómodo de noche
+558	Color de tu primer espacio
+559	¿Dónde quieres las pestañas?
+560	Pulsa Ctrl+Shift+S para cambiar cuando quieras.
+561	Los anuncios rebotan
+562	Nada de tu navegación sale de este equipo a menos que tú lo envíes.
+563	Las páginas cargan más rápido y te siguen menos.
+564	Buscar con
+565	Recomendado
+566	Trae tus marcadores
+567	Cópialos del navegador que usabas antes. Tu navegador anterior no se modifica.
+568	No se encontró ninguno
+569	Abrir enlaces en Aura
+570	Windows abrirá su página Aplicaciones predeterminadas para que elijas Aura.
+571	Establecer como predeterminado…
+572	Todo listo
+573	Añadir a marcadores
+574	Abrir en una ventana nueva
+575	Abre primero un sitio web y luego añádelo como panel
+576	Añadir el sitio actual como panel
+577	Añadir este sitio como panel
+578	Las descargas van directamente a tu carpeta Descargas.
+579	Hacer predeterminado…
+580	Dirección DoH
+581	Aún no hay sitios
+582	Importar desde CSV…
+583	Ninguno
+584	Ninguna pestaña despierta
+585	Reiniciar Aura
+586	Imagen…
+587	Comprobar ahora
+588	Carpeta vacía
+589	Un navegador tranquilo y privado para Windows. Los anuncios y rastreadores se bloquean desde la primera página que abres.
+590	Las pestañas se apilan a la izquierda, con espacio para títulos largos.
+591	Pestañas clásicas en la parte superior de la ventana.
+592	Algunos atajos que vale la pena conocer:
+593	Omitir configuración
+594	Empezar
+595	Empezar a navegar
+596	Idioma del sistema
+597	Haz clic en el candado de la barra de direcciones de un sitio y activa “Olvidar este sitio al cerrarlo”
+598	Olvidar al cerrar
+599	Aura elimina las cookies y los datos de estos sitios poco después de cerrar su última pestaña.
+600	Siempre activo
+601	No se pueden desactivar.
+602	Inicia sesión en un sitio y Aura te ofrecerá guardarla
+603	Los sitios donde elegiste “Nunca” aparecen aquí
+604	Nunca guardar para
+605	Por defecto
+606	Los sitios que permites o bloqueas aparecen aquí
+607	Anuncios permitidos en
+608	Un vídeo en reproducción flota en una ventana pequeña al cambiar de pestaña o minimizar Aura
+609	Una ventana translúcida
+610	Prueba uBlock Origin Lite, Bitwarden o Dark Reader
+611	Las extensiones pueden ver las páginas que visitas. Añade solo las que sean de confianza.
+612	Aura lee los archivos del otro navegador en este PC y no sube nada. Si una importación no encuentra nada, cierra ese navegador e inténtalo de nuevo. Las cookies no se copian, así que tendrás que iniciar sesión en los sitios una vez.
+613	Nada coincide.
+614	El historial se queda en este PC. Aún no hay nada.
+615	Pulsa el nuevo atajo…
+616	Predeterminado del sitio
+617	rastreadores y anuncios bloqueados
+618	Señal antigua; la mayoría de los sitios la ignora
+619	Suscribirse a una lista de filtros…
+620	No se permite nada sin preguntarte antes. La pantalla completa y el bloqueo del puntero (para juegos) siempre están permitidos.
+621	bloqueados hoy
+622	Mostrar barra lateral
+623	Pulsa Ctrl+D en cualquier página para añadirla a marcadores.
+624	Sitios
+625	Dormir todas las pestañas en segundo plano
+626	Ctrl 1–9 elige una pestaña, Ctrl Shift 1–9 un espacio. Ctrl + y Ctrl – hacen zoom, F5 recarga, F11 es pantalla completa.
+627	{1} de {2} · {3}%
+628	{1} de {2}
+629	{1} · puede hacer cambios en tu PC
+630	Detenida en {1}
+631	Descargado: {1}
+632	1 pestaña
+633	{1} pestañas
+634	{1} bloqueados
+635	Cerrar {1} pestañas
+636	Busca con {1} o escribe un sitio web
+637	desde {1}
+638	Desde {1} · {2} de {3} protecciones activas
+639	Memoria · {1} en uso
+640	Color de “{1}”
+641	{1} anuncios y rastreadores bloqueados
+642	{1} · Encontrada en filtraciones de datos ({2}×)
+643	{1} comprobadas
+644	{1} · Usa una contraseña distinta en cada sitio
+645	Guardadas · {1}
+646	Este sitio no tiene una conexión segura
+647	{host} no admite HTTPS. Cualquiera en tu red podría ver o cambiar lo que envías y recibes aquí, incluidas las contraseñas.
+648	Volver
+649	Continuar a {host} (no seguro)
+650	El modo solo HTTPS está activado. Puedes desactivarlo en Configuración › Privacidad y seguridad.
+651	Modo solo HTTPS
+652	Abre todos los sitios de forma segura y avisa antes de abrir uno que no puede. Los sitios de tu propia red no se ven afectados
+653	{n} pestañas duplicadas cerradas
+654	No hay pestañas duplicadas
+655	Grupo
+656	Cerrar pestañas duplicadas
+657	Capturar página completa
+658	Copiado al portapapeles
+659	Captura guardada
+660	Dibujar
+661	Flecha
+662	Recuadro
+663	Resaltar
+664	Texto
+665	Grosor de línea
+666	Capturar página completa
+667	Guardar como…
+668	Captura de pantalla
+669	Abrir con…
+670	Buscar contraseñas filtradas
+671	Solo los primeros 5 caracteres de una copia codificada de cada contraseña van a Have I Been Pwned. Tus contraseñas nunca salen de este PC.
+672	No se pudo contactar con el servicio de comprobación
+673	Comprueba tu conexión e inténtalo de nuevo
+674	Cambiar
+675	No se encontraron contraseñas filtradas
+676	Contraseñas repetidas
+677	Comprobación de contraseñas
+678	(sin nombre de usuario)
+679	Preguntar
+680	Dispositivos MIDI
+681	Dispositivos HID
+682	Dispositivos USB

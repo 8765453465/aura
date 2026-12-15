@@ -1,0 +1,682 @@
+1	Persoonlijk
+2	Babyblauw
+3	Lavendel
+4	Mint
+5	Perzik
+6	Blos
+7	Boter
+8	Lila
+9	Aqua
+10	Grafiet
+11	Kleur
+12	Instellingen
+13	Geschiedenis
+14	Downloads
+15	Bladwijzers
+16	Tabbladen
+17	Openen
+18	Annuleren
+19	Sluiten
+20	Verwijderen
+21	Verwijderen
+22	Naam wijzigen…
+23	Opslaan
+24	Bewerken
+25	Klaar
+26	Volgende
+27	Doorgaan
+28	Terug
+29	Vooruit
+30	Opnieuw laden
+31	Tonen
+32	Herstellen
+33	Wissen
+34	Stoppen
+35	Meer
+36	Zoeken
+37	Naam
+38	Map
+39	Ruimte
+40	Ruimtes
+41	Venster
+42	Opnieuw starten
+43	Hervatten
+44	Bijwerken
+45	Leeg
+46	Onbekend
+47	Beschikbaar
+48	Gecontroleerd
+49	Huidig
+50	Slapend
+51	Vandaag
+52	Gisteren
+53	Nooit
+54	Automatisch
+55	Licht
+56	Donker
+57	Sepia
+58	Kleiner
+59	Lettertype
+60	Toestaan
+61	Blokkeren
+62	Toegestaan
+63	Geblokkeerd
+64	Onthouden
+65	Enter
+66	Ongedaan maken
+67	Opnieuw
+68	Knippen
+69	Kopiëren
+70	Plakken
+71	Alles selecteren
+72	Plakken als platte tekst
+73	Standaard
+74	Alles
+75	Laden…
+76	Controleren…
+77	Zijbalk
+78	Bovenaan
+79	Nieuw tabblad
+80	Nieuw tabblad
+81	Tabblad sluiten
+82	Gesloten tabblad heropenen
+83	Gesloten tabblad heropenen
+84	Nieuw privétabblad
+85	Nieuw privétabblad
+86	Volgend tabblad
+87	Vorig tabblad
+88	Tabbladen in alle ruimtes zoeken
+89	Tabbladen in alle ruimtes zoeken
+90	Tabbladen zoeken
+91	Gesplitste weergave
+92	Gesplitste weergave
+93	Surfen
+94	Adresbalk
+95	Zoeken op pagina
+96	Zoeken op pagina
+97	Lezer
+98	Zwevende video
+99	Zwevende video
+100	Een video laten zweven
+101	Opslaan
+102	Deze pagina als bladwijzer opslaan
+103	Toevoegen aan leeslijst
+104	Leeslijst
+105	Zijbalk verbergen
+106	De zijbalk verbergen
+107	Zijbalk / tabbladen bovenaan
+108	Bladwijzerbalk
+109	Bladwijzerbalk
+110	Ontwikkelaarstools
+111	Inspecteren
+112	Naar tabblad gaan
+113	Nieuw tabblad of zoekopdracht
+114	Inzoomen
+115	Uitzoomen
+116	Werkelijke grootte
+117	Link openen in nieuw tabblad
+118	Link openen in gesplitste weergave
+119	Linkvoorbeeld
+120	Link openen in privétabblad
+121	Link kopiëren
+122	Afbeelding openen in nieuw tabblad
+123	Afbeelding opslaan…
+124	Afbeelding kopiëren
+125	Afbeeldingsadres kopiëren
+126	Pagina vastleggen
+127	Pagina vertalen
+128	Openen in gesplitste weergave
+129	Losmaken
+130	Dupliceren
+131	Adres kopiëren
+132	Wakker houden
+133	Nu laten slapen
+134	Geluid aan
+135	Dempen
+136	Naar map verplaatsen
+137	Nieuwe map…
+138	Nieuwe map
+139	Mapnaam
+140	Uit map halen
+141	Naar ruimte verplaatsen
+142	Tabbladen hieronder sluiten
+143	Andere tabbladen sluiten
+144	Vastgezet tabblad herstellen
+145	Openen in nieuw tabblad
+146	Openen in privétabblad
+147	Openen in een tabblad
+148	Openen in een tabblad
+149	Bladwijzer hernoemen
+150	Element verbergen…
+151	Element op pagina verbergen…
+152	Site toevoegen als zijpaneel
+153	Huidige pagina als paneelstart gebruiken
+154	Paneel verwijderen
+155	Paneel sluiten
+156	Pop-up geblokkeerd
+157	Pagina vastgelegd
+158	Bladwijzer verwijderd
+159	Bladwijzer opgeslagen
+160	Werkt na opnieuw starten
+161	Geschiedenis gewist
+162	Cookies, sitegegevens, cache en geschiedenis gewist
+163	Extensie geladen voor deze sessie
+164	Kon niet laden:
+165	Achtergrondtabbladen slapen
+166	Aura werd onverwacht afgesloten. Je tabbladen en ruimtes zijn hersteld.
+167	Updates zijn niet ingesteld voor deze build
+168	Updates werken in de geïnstalleerde app
+169	Kan de updateserver niet bereiken
+170	Klik op iets om het te verbergen · Esc om te annuleren
+171	Verborgen op deze site
+172	Er is geen video op deze pagina om te laten zweven
+173	Deze site staat zwevende video niet toe
+174	Open een pagina om die op te slaan
+175	Staat al in je leeslijst
+176	Opgeslagen in leeslijst, offline beschikbaar
+177	Opgeslagen in leeslijst
+178	Wachtwoord opgeslagen, beschermd door Windows
+179	Klik eerst in het inlogformulier
+180	Sterk wachtwoord ingevuld en gekopieerd. Aura biedt aan het op te slaan.
+181	Wachtwoord gekopieerd. Het wordt over 30 seconden van het klembord gewist.
+182	Dit bestand lijkt geen wachtwoordexport
+183	De lezer is niet beschikbaar voor deze pagina
+184	Sitegegevens gewist
+185	Toestemming hersteld
+186	Cookies gewist
+187	Siteopslag gewist
+188	Cache gewist
+189	Deze pagina werkt niet meer
+190	Aura hield al het andere draaiende.
+191	Tonen in map
+192	Kon feed niet laden
+193	Download voltooid
+194	Dit bestand is verplaatst of verwijderd
+195	Geannuleerd
+196	Verbinding verbroken · opnieuw proberen…
+197	Gestopt. Probeer het opnieuw te downloaden.
+198	Nog niets gedownload
+199	Map Downloads openen
+200	Alle downloads bekijken
+201	kan je pc wijzigen
+202	een onbekende site
+203	{name} openen?
+204	Dit bestand kan programma's uitvoeren en je pc wijzigen. Het komt van {host}. Open het alleen als je die site vertrouwt.
+205	Klaar · {size} · klik om te openen
+206	Klaar · {size} · kan je pc wijzigen
+207	Gestopt bij {size} · klik om te hervatten
+208	Map Downloads
+209	Nieuwe live map…
+210	Nieuwe live map
+211	Nieuwe live map (RSS)
+212	Nieuwe ruimte…
+213	Nieuwe ruimte
+214	Nieuwe ruimte
+215	Tabbladen bovenaan
+216	Tabbladen bovenaan / opzij
+217	Eigen cookies en logins
+218	Deelt cookies en logins
+219	Cookies en gegevens van deze ruimte wissen…
+220	Ruimte hernoemen
+221	Ruimte verwijderen
+222	Map hernoemen
+223	Feed vernieuwen
+224	Alles als gelezen markeren
+225	Map verwijderen (tabbladen houden)
+226	Map verwijderen en tabbladen sluiten
+227	Deze ruimte bewerken
+228	Ruimte-opties
+229	Naam, bijv. Werk
+230	Blijf ingelogd bij dezelfde sites. Extensies werken hier.
+231	Opnieuw beginnen
+232	Eigen cookies, logins en sitegegevens, gescheiden van alle andere ruimtes. Extensies werken hier niet.
+233	Dit kan niet ongedaan worden gemaakt.
+234	Sleep om het formaat te wijzigen
+235	Extensies
+236	Extensie
+237	Volledige toegang
+238	Deze extensies kunnen informatie zien en wijzigen op sites die je bezoekt.
+239	Nog geen extensies
+240	Voeg ze toe vanuit de Chrome Web Store. Ze werken net als in Chrome.
+241	Losmaken van werkbalk
+242	Vastzetten op werkbalk
+243	Opties
+244	Bekijken in Chrome Web Store
+245	Verwijderen uit Aura
+246	Extensies beheren
+247	Meer extensies zoeken
+248	Extensies ophalen…
+249	Extensies ophalen
+250	Kies een uitgepakte extensiemap
+251	Deze extensie verwijderen?
+252	Klik bij een extensie op “Toevoegen aan Chrome”
+253	Uitgepakte extensie laden
+254	Kiezen…
+255	Voor ontwikkelaars
+256	Effen
+257	Dageraad
+258	Oceaan
+259	Bos
+260	Zonsondergang
+261	Klok
+262	Favorieten
+263	Meest bezocht
+264	Meest bezocht
+265	Recent bezocht
+266	Recent bezocht
+267	Privacyrapport
+268	Privacyrapport
+269	Achtergrond
+270	Afbeelding kiezen…
+271	Afbeeldingen
+272	Goedenacht
+273	Goedemorgen
+274	Goedemiddag
+275	Goedenavond
+276	Startpagina aanpassen
+277	Privé surfen
+278	Er worden geen geschiedenis, cookies of sitegegevens bewaard
+279	Gescheiden van je gewone tabbladen en logins
+280	Alles wordt gewist als het laatste privétabblad sluit
+281	Niets over jou verlaat deze pc
+282	Privé — zoek of typ een website
+283	Zoek of typ een website
+284	Beveiligde verbinding
+285	Niet beveiligd
+286	Geen resultaten
+287	Camera en microfoon
+288	Locatie
+289	Meldingen
+290	Klembord
+291	Scherm delen
+292	Seriële poorten
+293	Inactiviteitsdetectie
+294	De verbinding is beveiligd
+295	De verbinding is niet beveiligd
+296	Wat je hier verstuurt, wordt onderweg versleuteld.
+297	Wat je hier verstuurt, kan door anderen worden gelezen.
+298	Certificaat gecontroleerd door Windows.
+299	Voer geen wachtwoorden of kaartgegevens in.
+300	Geluid
+301	Gedempt op dit tabblad
+302	Toegestaan (standaard)
+303	Het tabblad slaapt
+304	Advertenties en trackers blokkeren
+305	Overal uit
+306	Deze site vergeten als ik hem sluit
+307	Verwijdert cookies en gegevens zodra geen tabblad de site nog open heeft
+308	Bescherming tegen fingerprinting
+309	Werkt na opnieuw laden
+310	Deze site aanpassen…
+311	Donkere modus, lettertypen, verborgen elementen, je eigen CSS
+312	Cookies en sitegegevens
+313	Wissen en opnieuw laden
+314	Site-instellingen
+315	Herstellen (volgende keer vragen)
+316	Deze site heeft nergens om gevraagd
+317	Terug naar 100%
+318	Alle sitemachtigingen…
+319	Blokkeren op deze site
+320	Advertenties en trackers overal blokkeren
+321	Cookies van derden verbergen
+322	Privacy-instellingen…
+323	Site-informatie
+324	Advertenties en trackers
+325	Niet toestaan
+326	Stel Windows Hello (pincode, gezicht of vingerafdruk) in via Windows-instellingen om je wachtwoorden te beschermen.
+327	Wachtwoorden
+328	Geen opgeslagen wachtwoorden voor deze site
+329	Wachtwoorden beheren
+330	Sterk wachtwoord voorstellen
+331	Opgeslagen wachtwoord invullen…
+332	Je opgeslagen wachtwoorden tonen
+333	Een opgeslagen wachtwoord kopiëren
+334	Wachtwoorden importeren (CSV van Chrome, Edge, Brave of Bitwarden)
+335	Opgeslagen wachtwoorden
+336	Versleuteld door Windows, nooit gesynchroniseerd.
+337	Nooit voor deze site
+338	Niet nu
+339	Wachtwoord kopiëren
+340	Geen opgeslagen wachtwoorden
+341	Wachtwoorden verbergen
+342	Wachtwoorden tonen…
+343	Dit opgeslagen wachtwoord verwijderen?
+344	Geheugen en slapende tabbladen
+345	Achtergrondtabbladen laten slapen
+346	Browsegegevens wissen
+347	Cookies, sitegegevens, cache en geschiedenis wissen?
+348	Glas aan/uit
+349	Snelle acties
+350	Website openen
+351	Suggesties
+352	Naar tabblad wisselen
+353	Acties
+354	Geen overeenkomende tabbladen
+355	Algemeen
+356	Privacy en beveiliging
+357	Sitemachtigingen
+358	Prestaties
+359	Weergave
+360	Sneltoetsen
+361	Sneltoetsen
+362	Importeren en synchroniseren
+363	Over Aura
+364	Sluiten (Esc)
+365	Aura is je standaardbrowser
+366	Aangepast…
+367	Taal
+368	Zoals Windows
+369	Menu's, instellingen en meldingen
+370	Als Aura opent
+371	Laatste sessie herstellen
+372	Een nieuw tabblad openen
+373	Positie van tabbladen
+374	Ctrl+Shift+S wisselt
+375	Bladwijzerbalk tonen
+376	Volledig webadres tonen
+377	In plaats van alleen de sitenaam
+378	Standaardbrowser
+379	Links uit andere apps openen in Aura
+380	Tabbladvoorbeelden
+381	Beweeg over een tabblad in de zijbalk om het te zien
+382	Panelen houden een site, zoals een chat of muziekspeler, open naast wat je aan het bekijken bent.
+383	Zoekmachine
+384	Aangepast adres
+385	Gebruik %s voor de zoektermen
+386	Zoeksuggesties
+387	Uit betekent dat er niets wordt verstuurd terwijl je typt
+388	Pagina's vertalen naar
+389	Pagina nieuw tabblad
+390	Bestanden opslaan in
+391	Wijzigen…
+392	Bij elk bestand vragen waar het moet komen
+393	Snelkoppelingen naar sites
+394	Typ een trefwoord en een spatie in de adresbalk, bijv. “yt katten”.
+395	Nieuwe sitesnelkoppeling
+396	Trefwoord, bijv. yt
+397	Geen telemetrie, crashrapporten of gebruiksgegevens
+398	Je echte IP blijft verborgen voor WebRTC
+399	Linktracking-pings worden geblokkeerd
+400	Geen achtergrondverzoeken naar Google-diensten
+401	Privétabbladen laten geen sporen achter
+402	Ook cookiemeldingen en malwaredomeinen
+403	Tracking tussen sites voorkomen
+404	Sites kunnen je niet volgen met cookies van derden
+405	Tracking uit links halen
+406	Verwijdert utm_, fbclid, gclid en dergelijke uit adressen
+407	Verbergen waar je vandaan komt
+408	Andere sites zien alleen het domein, nooit de hele pagina
+409	Pop-ups blokkeren
+410	Vensters die openen zonder klik
+411	Global Privacy Control
+412	Vraagt sites je gegevens niet te verkopen of te delen
+413	“Niet volgen” versturen
+414	Bescherming tegen fingerprinting
+415	Voorkomt dat sites je pc herkennen aan graphics, audio en hardware
+416	Tracking
+417	Versleutelde DNS
+418	Quad9 (Zwitserland)
+419	Mullvad, met advertentieblokkering
+420	Uit (Windows-DNS gebruiken)
+421	Verbergt de sites die je bezoekt voor je netwerk en provider
+422	Nooit terugvallen op onversleutelde DNS
+423	Pagina's laden liever niet dan dat ze lekken. Kan problemen geven op sommige werk- of schoolnetwerken
+424	Niet meer vergeten
+425	Een element op deze pagina verbergen
+426	Kiezen…
+427	Klik op banners, overlays of zijbalken om ze voorgoed te verwijderen. Ook in het rechtsklikmenu
+428	Mijn filters
+429	Eén regel per lijn, in Adblock Plus- / uBlock-formaat, bijv. ||example.com^ of example.com##.banner
+430	Inhoud blokkeren
+431	Eerst HTTPS proberen
+432	Gebruikt een beveiligde verbinding als de site die aanbiedt
+433	Automatisch afspelen
+434	Wachten tot ik iets doe
+435	Beveiliging
+436	Geschiedenis wissen als Aura sluit
+437	Cookies en sitegegevens wissen als Aura sluit
+438	Je wordt elke keer uitgelogd bij sites
+439	Cookies
+440	Logt je uit bij sites
+441	Siteopslag
+442	Opgeslagen offlinegegevens en service workers
+443	Cache
+444	Afbeeldingen en bestanden die pagina's sneller laden
+445	Alles wissen…
+446	Alles wissen
+447	Cookies, sitegegevens, cache en geschiedenis
+448	Jouw gegevens
+449	Opgeslagen op deze pc, versleuteld door Windows, ontgrendeld met Windows Hello
+450	Windows Hello is klaar op deze pc
+451	Windows Hello is niet ingesteld, dus Aura vraagt om bevestiging
+452	Aanbieden om wachtwoorden op te slaan
+453	Aura vraagt het nadat je inlogt. Nooit in privétabbladen
+454	Om Windows Hello vragen voor het invullen
+455	Wachtwoorden worden versleuteld met je Windows-account en verlaten deze pc nooit en worden niet gesynchroniseerd.
+456	Nog geen enkele site heeft gevraagd
+457	Weer blokkeren
+458	Blokkeerteller op nul zetten?
+459	Abonneren op een filterlijst
+460	Browsegegevens wissen…
+461	Inactieve tabbladen laten slapen
+462	Na 5 minuten
+463	Na 10 minuten
+464	Na 20 minuten
+465	Na 1 uur
+466	Na 4 uur
+467	Na 12 uur
+468	Na een dag
+469	Na een week
+470	Slapende tabbladen gebruiken geen geheugen
+471	Vergeten tabbladen sluiten
+472	Vastgezette tabbladen en mappen blijven
+473	Achtergrondtabbladen afremmen
+474	Verborgen tabbladen voeren timers minder vaak uit om CPU te sparen. Tabbladen die je niet ziet, tekenen niets
+475	Minispeler
+476	Knop om video's los te maken
+477	Wijs een video aan om de knop Losmaken te zien, zoals in Edge
+478	Klik met rechts op een tabblad en kies Wakker houden om het uit te sluiten.
+479	Gamemodus
+480	Als je naar een game wisselt, verlaagt Aura zijn prioriteit en laat het tabbladen slapen
+481	Games op volledig scherm herkennen
+482	Zet de gamemodus aan, ook als Aura op een ander scherm open blijft
+483	Video's en muziek pauzeren als een game start
+484	Hardwareversnelling
+485	Zet uit om de GPU aan games over te laten. Opnieuw starten nodig
+486	Vloeiend scrollen
+487	Opnieuw starten nodig
+488	Gaming
+489	Slapen
+490	Waskrijt-accenten
+491	Handgetekende letters, gekrabbelde knoppen en een vleugje papiertextuur
+492	Glas
+493	Adaptief glas
+494	Het venster neemt de kleuren aan van de pagina waarop je bent
+495	Minder beweging
+496	Zet animaties in de interface uit
+497	Pagina's die licht blijven donker maken
+498	In donkere modus. Opnieuw starten nodig
+499	Standaard paginazoom
+500	Ctrl + en Ctrl − wijzigen dit per site
+501	Pagina's
+502	Achtergrond van nieuw tabblad
+503	Donkere modus
+504	Deze site donker maken, ook zonder donker thema
+505	Verborgen elementen
+506	Een element kiezen…
+507	Weer tonen
+508	Niets verborgen. Kies iets op de pagina om te verbergen, zoals een banner of zijbalk.
+509	Jouw CSS
+510	Site herstellen
+511	Sites die je bezocht, zodat de adresbalk ze kan voorstellen
+512	Open tabbladen
+513	Ze laden als je erop klikt
+514	Bestand kiezen…
+515	Exporteer ze eerst: open in Chrome of Edge Instellingen › Wachtwoorden › Exporteren en kies dan dat bestand
+516	Je gegevens meenemen
+517	Synchroniseren via
+518	Synchroniseren via een map
+519	Kies een map in OneDrive of Dropbox om ruimtes en bladwijzers tussen pc's te delen
+520	Synchronisatie
+521	Geen Aura-account en geen Aura-servers: je gegevens gaan alleen waar jij ze neerzet.
+522	Kies een map in OneDrive, Dropbox of iCloud Drive
+523	Niets gevonden om te importeren
+524	Geen nieuwe geschiedenis gevonden. Als die browser open is, sluit hem en probeer het opnieuw.
+525	Geen open tabbladen gevonden. Als die browser open is, sluit hem en probeer het opnieuw.
+526	Importeren uit een andere browser…
+527	Aura is up-to-date
+528	Kon niet naar updates zoeken
+529	Nog niet gecontroleerd
+530	Updates
+531	Opnieuw starten om bij te werken
+532	Automatisch bijwerken
+533	Downloadt op de achtergrond en installeert als je Aura sluit
+534	Welkomstrondleiding
+535	Weer tonen
+536	Installatie opnieuw doorlopen
+537	Software
+538	Bekijk alle sneltoetsen en stel je eigen in
+539	Toetsenbord
+540	Geschiedenis doorzoeken
+541	Laatste uur wissen
+542	Alle geschiedenis wissen…
+543	Alle geschiedenis wissen?
+544	Bladwijzers doorzoeken
+545	Alle sneltoetsen terugzetten naar Aura's standaard?
+546	Gebruik Ctrl of Alt met een toets, of een F-toets.
+547	Vaste toetsen
+548	Opnieuw beginnen
+549	Alles herstellen
+550	Alle sneltoetsen terugzetten naar Aura's standaard
+551	Druk tijdens het opnemen op Esc om te annuleren. Kies je een sneltoets die al bij een andere actie hoort, dan verliest die actie hem.
+552	Welkom bij Aura
+553	Maak hem van jou
+554	Wijzigingen zie je meteen. Je kunt ze later aanpassen in Instellingen.
+555	Volgt Windows
+556	Licht en luchtig
+557	Prettig 's avonds
+558	Kleur van je eerste ruimte
+559	Waar wil je de tabbladen?
+560	Druk op Ctrl+Shift+S om op elk moment te wisselen.
+561	Advertenties ketsen af
+562	Niets van je surfgedrag verlaat deze computer, tenzij je het zelf verstuurt.
+563	Pagina's laden sneller en volgen je minder.
+564	Zoeken met
+565	Aanbevolen
+566	Neem je bladwijzers mee
+567	Kopieer ze uit je vorige browser. Je oude browser blijft ongewijzigd.
+568	Geen gevonden
+569	Links openen in Aura
+570	Windows opent de pagina Standaard-apps zodat je Aura kunt kiezen.
+571	Als standaard instellen…
+572	Helemaal klaar
+573	Bladwijzer maken
+574	Openen in nieuw venster
+575	Open eerst een website en voeg die dan toe als paneel
+576	Huidige site toevoegen als paneel
+577	Deze site toevoegen als paneel
+578	Downloads gaan direct naar je map Downloads.
+579	Standaard maken…
+580	DoH-adres
+581	Nog geen sites
+582	Importeren uit CSV…
+583	Geen
+584	Geen wakkere tabbladen
+585	Aura opnieuw starten
+586	Afbeelding…
+587	Nu controleren
+588	Lege map
+589	Een rustige, privé browser voor Windows. Advertenties en trackers worden vanaf de allereerste pagina geblokkeerd.
+590	Tabbladen staan links onder elkaar, met ruimte voor lange titels.
+591	Klassieke tabbladen bovenaan het venster.
+592	Een paar handige sneltoetsen:
+593	Installatie overslaan
+594	Aan de slag
+595	Beginnen met surfen
+596	Systeemtaal
+597	Klik op het slotje in de adresbalk van een site en zet “Deze site vergeten als ik hem sluit” aan
+598	Vergeten bij sluiten
+599	Aura verwijdert de cookies en gegevens van deze sites kort nadat hun laatste tabblad sluit.
+600	Altijd aan
+601	Deze kunnen niet uit.
+602	Log in op een site en Aura biedt aan het op te slaan
+603	Sites waarbij je “Nooit” koos, verschijnen hier
+604	Nooit opgeslagen voor
+605	Standaard
+606	Sites die je toestaat of blokkeert, verschijnen hier
+607	Advertenties toegestaan op
+608	Een spelende video zweeft in een klein venster als je van tabblad wisselt of Aura minimaliseert
+609	Een doorschijnend venster
+610	Probeer uBlock Origin Lite, Bitwarden of Dark Reader
+611	Extensies kunnen de pagina's zien die je bezoekt. Voeg alleen extensies toe die je vertrouwt.
+612	Aura leest de bestanden van de andere browser op deze pc en uploadt niets. Vindt een import niets, sluit die browser dan en probeer het opnieuw. Cookies worden niet gekopieerd, dus je logt één keer opnieuw in bij sites.
+613	Niets gevonden.
+614	De geschiedenis blijft op deze pc. Nog niets hier.
+615	Druk op de nieuwe sneltoets…
+616	Standaard van site
+617	trackers en advertenties geblokkeerd
+618	Ouder signaal; de meeste sites negeren het
+619	Abonneren op een filterlijst…
+620	Niets wordt toegestaan zonder het eerst te vragen. Volledig scherm en aanwijzervergrendeling (voor games) zijn altijd toegestaan.
+621	vandaag geblokkeerd
+622	Zijbalk tonen
+623	Druk op Ctrl+D op een pagina om er een bladwijzer van te maken.
+624	Sites
+625	Alle achtergrondtabbladen laten slapen
+626	Ctrl 1–9 kiest een tabblad, Ctrl Shift 1–9 een ruimte. Ctrl + en Ctrl – zoomen, F5 laadt opnieuw, F11 is volledig scherm.
+627	{1} van {2} · {3}%
+628	{1} van {2}
+629	{1} · kan je pc wijzigen
+630	Gestopt bij {1}
+631	Gedownload: {1}
+632	1 tabblad
+633	{1} tabbladen
+634	{1} geblokkeerd
+635	{1} tabbladen sluiten
+636	Zoek met {1} of typ een website
+637	sinds {1}
+638	Sinds {1} · {2} van {3} beschermingen aan
+639	Geheugen · {1} in gebruik
+640	Kleur van “{1}”
+641	{1} advertenties en trackers geblokkeerd
+642	{1} · Gevonden in datalekken ({2}×)
+643	{1} gecontroleerd
+644	{1} · Gebruik voor elke site een ander wachtwoord
+645	Opgeslagen · {1}
+646	Deze site heeft geen beveiligde verbinding
+647	{host} ondersteunt geen HTTPS. Iedereen op je netwerk kan zien of wijzigen wat je hier verstuurt en ontvangt, ook wachtwoorden.
+648	Ga terug
+649	Doorgaan naar {host} (niet beveiligd)
+650	De modus Alleen HTTPS staat aan. Je kunt hem uitzetten in Instellingen › Privacy en beveiliging.
+651	Modus Alleen HTTPS
+652	Opent elke site beveiligd en waarschuwt voordat er een opent die dat niet kan. Sites op je eigen netwerk blijven ongemoeid
+653	{n} dubbele tabbladen gesloten
+654	Geen dubbele tabbladen
+655	Groep
+656	Dubbele tabbladen sluiten
+657	Hele pagina vastleggen
+658	Gekopieerd naar klembord
+659	Schermafbeelding opgeslagen
+660	Tekenen
+661	Pijl
+662	Kader
+663	Markeren
+664	Tekst
+665	Lijndikte
+666	Hele pagina vastleggen
+667	Opslaan als…
+668	Schermafbeelding
+669	Openen met…
+670	Controleren op gelekte wachtwoorden
+671	Alleen de eerste 5 tekens van een versleutelde kopie van elk wachtwoord gaan naar Have I Been Pwned. Je wachtwoorden verlaten deze pc nooit.
+672	Kan de controledienst niet bereiken
+673	Controleer je verbinding en probeer het opnieuw
+674	Wijzigen
+675	Geen gelekte wachtwoorden gevonden
+676	Hergebruikte wachtwoorden
+677	Wachtwoordcontrole
+678	(geen gebruikersnaam)
+679	Vragen
+680	MIDI-apparaten
+681	HID-apparaten
+682	USB-apparaten

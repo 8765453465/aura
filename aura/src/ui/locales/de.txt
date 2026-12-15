@@ -1,0 +1,682 @@
+1	Persönlich
+2	Babyblau
+3	Lavendel
+4	Mint
+5	Pfirsich
+6	Rosé
+7	Butter
+8	Flieder
+9	Aqua
+10	Graphit
+11	Farbe
+12	Einstellungen
+13	Verlauf
+14	Downloads
+15	Lesezeichen
+16	Tabs
+17	Öffnen
+18	Abbrechen
+19	Schließen
+20	Löschen
+21	Entfernen
+22	Umbenennen…
+23	Speichern
+24	Bearbeiten
+25	Fertig
+26	Weiter
+27	Fortfahren
+28	Zurück
+29	Vorwärts
+30	Neu laden
+31	Anzeigen
+32	Zurücksetzen
+33	Löschen
+34	Stoppen
+35	Mehr
+36	Suchen
+37	Name
+38	Ordner
+39	Bereich
+40	Bereiche
+41	Fenster
+42	Neu starten
+43	Fortsetzen
+44	Aktualisieren
+45	Leer
+46	Unbekannt
+47	Verfügbar
+48	Überprüft
+49	Aktuell
+50	Schlafend
+51	Heute
+52	Gestern
+53	Nie
+54	Automatisch
+55	Hell
+56	Dunkel
+57	Sepia
+58	Kleiner
+59	Schrift
+60	Zulassen
+61	Blockieren
+62	Zugelassen
+63	Blockiert
+64	Merken
+65	Eingabe
+66	Rückgängig
+67	Wiederholen
+68	Ausschneiden
+69	Kopieren
+70	Einfügen
+71	Alles auswählen
+72	Als reinen Text einfügen
+73	Standard
+74	Alles
+75	Wird geladen…
+76	Wird geprüft…
+77	Seitenleiste
+78	Oben
+79	Neuer Tab
+80	Neuer Tab
+81	Tab schließen
+82	Geschlossenen Tab wieder öffnen
+83	Geschlossenen Tab wieder öffnen
+84	Neuer privater Tab
+85	Neuer privater Tab
+86	Nächster Tab
+87	Vorheriger Tab
+88	Tabs in allen Bereichen suchen
+89	Tabs in allen Bereichen suchen
+90	Tabs suchen
+91	Geteilte Ansicht
+92	Geteilte Ansicht
+93	Surfen
+94	Adressleiste
+95	Auf Seite suchen
+96	Auf Seite suchen
+97	Leseansicht
+98	Schwebendes Video
+99	Schwebendes Video
+100	Ein Video schweben lassen
+101	Speichern
+102	Diese Seite als Lesezeichen speichern
+103	Zur Leseliste hinzufügen
+104	Leseliste
+105	Seitenleiste ausblenden
+106	Seitenleiste ausblenden
+107	Seitenleiste / Tabs oben
+108	Lesezeichenleiste
+109	Lesezeichenleiste
+110	Entwicklertools
+111	Untersuchen
+112	Zum Tab wechseln
+113	Neuer Tab oder Suche
+114	Vergrößern
+115	Verkleinern
+116	Originalgröße
+117	Link in neuem Tab öffnen
+118	Link in geteilter Ansicht öffnen
+119	Linkvorschau
+120	Link in privatem Tab öffnen
+121	Link kopieren
+122	Bild in neuem Tab öffnen
+123	Bild speichern…
+124	Bild kopieren
+125	Bildadresse kopieren
+126	Seite aufnehmen
+127	Seite übersetzen
+128	In geteilter Ansicht öffnen
+129	Lösen
+130	Duplizieren
+131	Adresse kopieren
+132	Wach halten
+133	Jetzt schlafen legen
+134	Ton an
+135	Stummschalten
+136	In Ordner verschieben
+137	Neuer Ordner…
+138	Neuer Ordner
+139	Ordnername
+140	Aus Ordner entfernen
+141	In Bereich verschieben
+142	Tabs darunter schließen
+143	Andere Tabs schließen
+144	Angehefteten Tab zurücksetzen
+145	In neuem Tab öffnen
+146	In privatem Tab öffnen
+147	In Tab öffnen
+148	In Tab öffnen
+149	Lesezeichen umbenennen
+150	Element ausblenden…
+151	Element auf Seite ausblenden…
+152	Website als Seitenleisten-Panel hinzufügen
+153	Aktuelle Seite als Panel-Startseite festlegen
+154	Panel entfernen
+155	Panel schließen
+156	Pop-up blockiert
+157	Seite aufgenommen
+158	Lesezeichen entfernt
+159	Als Lesezeichen gespeichert
+160	Wirkt nach einem Neustart
+161	Verlauf gelöscht
+162	Cookies, Websitedaten, Cache und Verlauf gelöscht
+163	Erweiterung für diese Sitzung geladen
+164	Konnte nicht geladen werden:
+165	Hintergrund-Tabs schlafen
+166	Aura wurde unerwartet beendet. Deine Tabs und Bereiche sind wieder da.
+167	Updates sind für diese Version nicht eingerichtet
+168	Updates funktionieren in der installierten App
+169	Der Update-Server ist nicht erreichbar
+170	Klicke auf etwas, um es auszublenden · Esc zum Abbrechen
+171	Auf dieser Website ausgeblendet
+172	Auf dieser Seite gibt es kein Video zum Schweben
+173	Diese Website erlaubt kein schwebendes Video
+174	Öffne eine Seite, um sie zu speichern
+175	Bereits in deiner Leseliste
+176	In der Leseliste gespeichert, offline verfügbar
+177	In der Leseliste gespeichert
+178	Passwort gespeichert, geschützt durch Windows
+179	Klicke zuerst in das Anmeldeformular
+180	Starkes Passwort eingefügt und kopiert. Aura bietet an, es zu speichern.
+181	Passwort kopiert. Es wird in 30 Sekunden aus der Zwischenablage gelöscht.
+182	Diese Datei sieht nicht nach einem Passwort-Export aus
+183	Die Leseansicht ist für diese Seite nicht verfügbar
+184	Websitedaten gelöscht
+185	Berechtigung zurückgesetzt
+186	Cookies gelöscht
+187	Websitespeicher gelöscht
+188	Cache gelöscht
+189	Diese Seite funktioniert nicht mehr
+190	Aura hat alles andere am Laufen gehalten.
+191	Im Ordner anzeigen
+192	Feed konnte nicht geladen werden
+193	Download abgeschlossen
+194	Diese Datei wurde verschoben oder gelöscht
+195	Abgebrochen
+196	Verbindung unterbrochen · neuer Versuch…
+197	Angehalten. Versuche den Download erneut.
+198	Noch nichts heruntergeladen
+199	Downloads-Ordner öffnen
+200	Alle Downloads anzeigen
+201	kann Änderungen an deinem PC vornehmen
+202	eine unbekannte Website
+203	{name} öffnen?
+204	Diese Datei kann Programme ausführen und Änderungen an deinem PC vornehmen. Sie stammt von {host}. Öffne sie nur, wenn du dieser Website vertraust.
+205	Fertig · {size} · zum Öffnen klicken
+206	Fertig · {size} · kann Änderungen an deinem PC vornehmen
+207	Bei {size} angehalten · zum Fortsetzen klicken
+208	Downloads-Ordner
+209	Neuer Live-Ordner…
+210	Neuer Live-Ordner
+211	Neuer Live-Ordner (RSS)
+212	Neuer Bereich…
+213	Neuer Bereich
+214	Neuer Bereich
+215	Tabs oben
+216	Tabs oben / seitlich
+217	Eigene Cookies und Anmeldungen
+218	Teilt Cookies und Anmeldungen
+219	Cookies und Daten dieses Bereichs löschen…
+220	Bereich umbenennen
+221	Bereich löschen
+222	Ordner umbenennen
+223	Feed aktualisieren
+224	Alle als gelesen markieren
+225	Ordner löschen (Tabs behalten)
+226	Ordner löschen und Tabs schließen
+227	Diesen Bereich bearbeiten
+228	Bereichsoptionen
+229	Name, z. B. Arbeit
+230	Bei denselben Websites angemeldet bleiben. Erweiterungen funktionieren hier.
+231	Neu anfangen
+232	Eigene Cookies, Anmeldungen und Websitedaten, getrennt von allen anderen Bereichen. Erweiterungen laufen hier nicht.
+233	Das kann nicht rückgängig gemacht werden.
+234	Ziehen, um die Größe zu ändern
+235	Erweiterungen
+236	Erweiterung
+237	Vollzugriff
+238	Diese Erweiterungen können Informationen auf besuchten Websites sehen und ändern.
+239	Noch keine Erweiterungen
+240	Füge sie aus dem Chrome Web Store hinzu. Sie funktionieren wie in Chrome.
+241	Von der Symbolleiste lösen
+242	An Symbolleiste anheften
+243	Optionen
+244	Im Chrome Web Store ansehen
+245	Aus Aura entfernen
+246	Erweiterungen verwalten
+247	Weitere Erweiterungen finden
+248	Erweiterungen holen…
+249	Erweiterungen holen
+250	Entpackten Erweiterungsordner auswählen
+251	Diese Erweiterung entfernen?
+252	Klicke bei einer Erweiterung auf „Hinzufügen“
+253	Entpackte laden
+254	Auswählen…
+255	Für Entwickler
+256	Schlicht
+257	Morgengrauen
+258	Ozean
+259	Wald
+260	Sonnenuntergang
+261	Uhr
+262	Favoriten
+263	Häufig besucht
+264	Häufig besucht
+265	Kürzlich besucht
+266	Kürzlich besucht
+267	Datenschutzbericht
+268	Datenschutzbericht
+269	Hintergrundbild
+270	Bild auswählen…
+271	Bilder
+272	Gute Nacht
+273	Guten Morgen
+274	Guten Tag
+275	Guten Abend
+276	Startseite anpassen
+277	Privates Surfen
+278	Es werden kein Verlauf, keine Cookies und keine Websitedaten gespeichert
+279	Getrennt von deinen normalen Tabs und Anmeldungen
+280	Alles wird gelöscht, wenn der letzte private Tab schließt
+281	Nichts über dich verlässt diesen PC
+282	Privat – suchen oder Website eingeben
+283	Suchen oder Website eingeben
+284	Sichere Verbindung
+285	Nicht sicher
+286	Keine Treffer
+287	Kamera und Mikrofon
+288	Standort
+289	Benachrichtigungen
+290	Zwischenablage
+291	Bildschirmfreigabe
+292	Serielle Anschlüsse
+293	Inaktivitätserkennung
+294	Die Verbindung ist sicher
+295	Die Verbindung ist nicht sicher
+296	Was du hier sendest, wird bei der Übertragung verschlüsselt.
+297	Was du hier sendest, könnten andere mitlesen.
+298	Zertifikat von Windows überprüft.
+299	Gib keine Passwörter oder Kartendaten ein.
+300	Ton
+301	In diesem Tab stummgeschaltet
+302	Zugelassen (Standard)
+303	Der Tab schläft
+304	Werbung und Tracker blockieren
+305	Überall aus
+306	Diese Website beim Schließen vergessen
+307	Löscht ihre Cookies und Daten, sobald kein Tab sie mehr geöffnet hat
+308	Fingerprinting-Schutz
+309	Wirkt nach dem Neuladen
+310	Diese Website anpassen…
+311	Dunkelmodus, Schriften, ausgeblendete Elemente, eigenes CSS
+312	Cookies und Websitedaten
+313	Löschen und neu laden
+314	Website-Einstellungen
+315	Zurücksetzen (nächstes Mal fragen)
+316	Diese Website hat nichts angefragt
+317	Auf 100 % zurücksetzen
+318	Alle Website-Berechtigungen…
+319	Auf dieser Website blockieren
+320	Werbung und Tracker überall blockieren
+321	Drittanbieter-Cookies ausblenden
+322	Datenschutzeinstellungen…
+323	Website-Informationen
+324	Werbung und Tracker
+325	Nicht zulassen
+326	Richte Windows Hello (PIN, Gesicht oder Fingerabdruck) in den Windows-Einstellungen ein, um deine Passwörter zu schützen.
+327	Passwörter
+328	Keine gespeicherten Passwörter für diese Website
+329	Passwörter verwalten
+330	Starkes Passwort vorschlagen
+331	Gespeichertes Passwort einfügen…
+332	Gespeicherte Passwörter anzeigen
+333	Ein gespeichertes Passwort kopieren
+334	Passwörter importieren (CSV aus Chrome, Edge, Brave oder Bitwarden)
+335	Gespeicherte Passwörter
+336	Von Windows verschlüsselt, nie synchronisiert.
+337	Nie für diese Website
+338	Nicht jetzt
+339	Passwort kopieren
+340	Keine gespeicherten Passwörter
+341	Passwörter ausblenden
+342	Passwörter anzeigen…
+343	Dieses gespeicherte Passwort löschen?
+344	Speicher und schlafende Tabs
+345	Hintergrund-Tabs schlafen legen
+346	Browserdaten löschen
+347	Cookies, Websitedaten, Cache und Verlauf löschen?
+348	Glas ein/aus
+349	Schnellaktionen
+350	Website öffnen
+351	Vorschläge
+352	Zum Tab wechseln
+353	Aktionen
+354	Keine passenden Tabs
+355	Allgemein
+356	Datenschutz und Sicherheit
+357	Website-Berechtigungen
+358	Leistung
+359	Darstellung
+360	Tastenkürzel
+361	Tastenkürzel
+362	Importieren und synchronisieren
+363	Über Aura
+364	Schließen (Esc)
+365	Aura ist dein Standardbrowser
+366	Benutzerdefiniert…
+367	Sprache
+368	Wie Windows
+369	Menüs, Einstellungen und Meldungen
+370	Wenn Aura startet
+371	Letzte Sitzung wiederherstellen
+372	Einen neuen Tab öffnen
+373	Tab-Position
+374	Ctrl+Shift+S wechselt
+375	Lesezeichenleiste anzeigen
+376	Vollständige Webadresse anzeigen
+377	Statt nur des Website-Namens
+378	Standardbrowser
+379	Links aus anderen Apps in Aura öffnen
+380	Tab-Vorschau
+381	Bewege die Maus über einen Tab in der Seitenleiste, um ihn zu sehen
+382	Panels halten eine Website, etwa einen Chat oder Musikplayer, neben allem offen, was du gerade ansiehst.
+383	Suchmaschine
+384	Eigene Adresse
+385	Verwende %s für die Suchbegriffe
+386	Suchvorschläge
+387	Aus bedeutet: Beim Tippen wird nichts gesendet
+388	Seiten übersetzen in
+389	Neuer-Tab-Seite
+390	Dateien speichern in
+391	Ändern…
+392	Bei jeder Datei fragen, wo sie gespeichert werden soll
+393	Website-Kürzel
+394	Gib ein Stichwort und ein Leerzeichen in die Adressleiste ein, z. B. „yt katzen“.
+395	Neues Website-Kürzel
+396	Stichwort, z. B. yt
+397	Keine Telemetrie, keine Absturzberichte, keine Nutzungsdaten
+398	Deine echte IP bleibt vor WebRTC verborgen
+399	Link-Tracking-Pings werden blockiert
+400	Keine Hintergrundaufrufe an Google-Dienste
+401	Private Tabs hinterlassen keine Spuren
+402	Auch Cookie-Banner und Malware-Domains
+403	Websiteübergreifendes Tracking verhindern
+404	Websites können dir nicht mit Drittanbieter-Cookies folgen
+405	Tracking aus Links entfernen
+406	Entfernt utm_, fbclid, gclid und Ähnliches aus Adressen
+407	Verbergen, woher du kommst
+408	Andere Websites sehen nur die Domain, nie die ganze Seite
+409	Pop-ups blockieren
+410	Fenster, die sich ohne Klick öffnen
+411	Global Privacy Control
+412	Bittet Websites, deine Daten nicht zu verkaufen oder weiterzugeben
+413	„Do Not Track“ senden
+414	Fingerprinting-Schutz
+415	Verhindert, dass Websites deinen PC an Grafik, Audio und Hardware erkennen
+416	Tracking
+417	Verschlüsseltes DNS
+418	Quad9 (Schweiz)
+419	Mullvad, mit Werbeblocker
+420	Aus (Windows-DNS verwenden)
+421	Verbirgt besuchte Websites vor deinem Netzwerk und Internetanbieter
+422	Nie auf unverschlüsseltes DNS zurückfallen
+423	Seiten laden lieber nicht, als Daten preiszugeben. Kann in manchen Firmen- oder Schulnetzen stören
+424	Nicht mehr vergessen
+425	Ein Element auf dieser Seite ausblenden
+426	Auswählen…
+427	Klicke auf Banner, Overlays oder Seitenleisten, um sie dauerhaft zu entfernen. Auch im Kontextmenü
+428	Meine Filter
+429	Eine Regel pro Zeile im Adblock-Plus-/uBlock-Format, z. B. ||example.com^ oder example.com##.banner
+430	Inhaltsblockierung
+431	Zuerst HTTPS versuchen
+432	Nutzt eine sichere Verbindung, wenn die Website eine anbietet
+433	Autoplay
+434	Warten, bis ich interagiere
+435	Sicherheit
+436	Verlauf beim Schließen von Aura löschen
+437	Cookies und Websitedaten beim Schließen von Aura löschen
+438	Du wirst jedes Mal von Websites abgemeldet
+439	Cookies
+440	Meldet dich von Websites ab
+441	Websitespeicher
+442	Gespeicherte Offlinedaten und Service Worker
+443	Cache
+444	Bilder und Dateien, die Seiten schneller laden lassen
+445	Alles löschen…
+446	Alles löschen
+447	Cookies, Websitedaten, Cache und Verlauf
+448	Deine Daten
+449	Auf diesem PC gespeichert, von Windows verschlüsselt, mit Windows Hello entsperrt
+450	Windows Hello ist auf diesem PC bereit
+451	Windows Hello ist nicht eingerichtet, daher bittet Aura stattdessen um eine Bestätigung
+452	Speichern von Passwörtern anbieten
+453	Aura fragt nach der Anmeldung. Nie in privaten Tabs
+454	Vor dem Einfügen nach Windows Hello fragen
+455	Passwörter werden mit deinem Windows-Konto verschlüsselt und verlassen diesen PC nie und werden nicht synchronisiert.
+456	Noch keine Website hat gefragt
+457	Wieder blockieren
+458	Blockierzähler zurücksetzen?
+459	Eine Filterliste abonnieren
+460	Browserdaten löschen…
+461	Inaktive Tabs schlafen legen
+462	Nach 5 Minuten
+463	Nach 10 Minuten
+464	Nach 20 Minuten
+465	Nach 1 Stunde
+466	Nach 4 Stunden
+467	Nach 12 Stunden
+468	Nach einem Tag
+469	Nach einer Woche
+470	Schlafende Tabs belegen keinen Speicher
+471	Vergessene Tabs schließen
+472	Angeheftete Tabs und Ordner bleiben erhalten
+473	Hintergrund-Tabs drosseln
+474	Verborgene Tabs führen Timer seltener aus, um CPU zu sparen. Unsichtbare Tabs zeichnen gar nichts
+475	Mini-Player
+476	Pop-out-Taste bei Videos
+477	Zeige auf ein Video, um die Taste „Herauslösen“ zu sehen, wie in Edge
+478	Rechtsklicke auf einen Tab und wähle „Wach halten“, um ihn auszunehmen.
+479	Spielmodus
+480	Wenn du zu einem Spiel wechselst, senkt Aura seine Priorität und legt Tabs schlafen
+481	Vollbildspiele erkennen
+482	Schaltet den Spielmodus ein, auch wenn Aura auf einem anderen Bildschirm offen bleibt
+483	Videos und Musik pausieren, wenn ein Spiel startet
+484	Hardwarebeschleunigung
+485	Ausschalten, um die GPU den Spielen zu überlassen. Neustart nötig
+486	Weiches Scrollen
+487	Neustart nötig
+488	Gaming
+489	Schlafen
+490	Wachsmalstift-Akzente
+491	Handgezeichnete Buchstaben, gekritzelte Tasten und etwas Papierstruktur
+492	Glas
+493	Adaptives Glas
+494	Das Fenster übernimmt die Farben der aktuellen Seite
+495	Bewegung reduzieren
+496	Schaltet Animationen der Oberfläche aus
+497	Hell bleibende Seiten abdunkeln
+498	Im Dunkelmodus. Neustart nötig
+499	Standard-Zoom
+500	Ctrl + und Ctrl − ändern ihn pro Website
+501	Seiten
+502	Hintergrundbild für neue Tabs
+503	Dunkelmodus
+504	Diese Website abdunkeln, auch ohne dunkles Design
+505	Ausgeblendete Elemente
+506	Element auswählen…
+507	Wieder anzeigen
+508	Nichts ausgeblendet. Wähle etwas auf der Seite aus, etwa ein Banner oder eine Seitenleiste.
+509	Dein CSS
+510	Website zurücksetzen
+511	Besuchte Websites, damit die Adressleiste sie vorschlagen kann
+512	Offene Tabs
+513	Sie laden, wenn du sie anklickst
+514	Datei auswählen…
+515	Exportiere sie zuerst: Öffne in Chrome oder Edge Einstellungen › Passwörter › Exportieren und wähle dann diese Datei
+516	Daten übernehmen
+517	Synchronisierung über
+518	Über einen Ordner synchronisieren
+519	Wähle einen Ordner in OneDrive oder Dropbox, um Bereiche und Lesezeichen zwischen PCs zu teilen
+520	Synchronisierung
+521	Kein Aura-Konto und keine Aura-Server: Deine Daten gehen nur dorthin, wo du sie ablegst.
+522	Wähle einen Ordner in OneDrive, Dropbox oder iCloud Drive
+523	Nichts zum Importieren gefunden
+524	Kein neuer Verlauf gefunden. Wenn dieser Browser geöffnet ist, schließe ihn und versuche es erneut.
+525	Keine offenen Tabs gefunden. Wenn dieser Browser geöffnet ist, schließe ihn und versuche es erneut.
+526	Aus anderem Browser importieren…
+527	Aura ist auf dem neuesten Stand
+528	Konnte nicht nach Updates suchen
+529	Noch nicht geprüft
+530	Updates
+531	Zum Aktualisieren neu starten
+532	Automatisch aktualisieren
+533	Lädt im Hintergrund und installiert, wenn du Aura schließt
+534	Willkommenstour
+535	Wieder anzeigen
+536	Einrichtung erneut durchlaufen
+537	Software
+538	Alle Tastenkürzel ansehen und eigene festlegen
+539	Tastatur
+540	Verlauf durchsuchen
+541	Letzte Stunde löschen
+542	Gesamten Verlauf löschen…
+543	Gesamten Verlauf löschen?
+544	Lesezeichen durchsuchen
+545	Alle Tastenkürzel auf Auras Standard zurücksetzen?
+546	Verwende Ctrl oder Alt mit einer Taste oder eine F-Taste.
+547	Feste Tasten
+548	Neu beginnen
+549	Alle zurücksetzen
+550	Alle Tastenkürzel auf Auras Standard zurücksetzen
+551	Drücke beim Aufnehmen Esc zum Abbrechen. Wählst du ein Kürzel, das eine andere Aktion nutzt, verliert diese es.
+552	Willkommen bei Aura
+553	Mach es zu deinem
+554	Änderungen wirken sofort. Du kannst sie später in den Einstellungen anpassen.
+555	Folgt Windows
+556	Hell und luftig
+557	Angenehm bei Nacht
+558	Farbe deines ersten Bereichs
+559	Wo sollen die Tabs sein?
+560	Drücke Ctrl+Shift+S, um jederzeit zu wechseln.
+561	Werbung prallt ab
+562	Nichts von deinem Surfen verlässt diesen Computer, außer du sendest es.
+563	Seiten laden schneller und verfolgen dich weniger.
+564	Suchen mit
+565	Empfohlen
+566	Lesezeichen mitnehmen
+567	Kopiere sie aus deinem bisherigen Browser. Dein alter Browser bleibt unverändert.
+568	Keine gefunden
+569	Links in Aura öffnen
+570	Windows öffnet die Seite „Standard-Apps“, damit du Aura auswählen kannst.
+571	Als Standard festlegen…
+572	Alles bereit
+573	Lesezeichen
+574	In neuem Fenster öffnen
+575	Öffne zuerst eine Website und füge sie dann als Panel hinzu
+576	Aktuelle Website als Panel hinzufügen
+577	Diese Website als Panel hinzufügen
+578	Downloads landen direkt in deinem Downloads-Ordner.
+579	Als Standard festlegen…
+580	DoH-Adresse
+581	Noch keine Websites
+582	Aus CSV importieren…
+583	Keine
+584	Keine wachen Tabs
+585	Aura neu starten
+586	Bild…
+587	Jetzt prüfen
+588	Leerer Ordner
+589	Ein ruhiger, privater Browser für Windows. Werbung und Tracker werden ab der ersten Seite blockiert.
+590	Tabs stapeln sich links, mit Platz für lange Titel.
+591	Klassische Tabs oben im Fenster.
+592	Ein paar nützliche Tastenkürzel:
+593	Einrichtung überspringen
+594	Los geht’s
+595	Lossurfen
+596	Systemsprache
+597	Klicke auf einer Website auf das Schloss in der Adressleiste und aktiviere „Diese Website beim Schließen vergessen“
+598	Beim Schließen vergessen
+599	Aura löscht Cookies und Daten dieser Websites kurz nachdem ihr letzter Tab geschlossen wurde.
+600	Immer an
+601	Diese lassen sich nicht ausschalten.
+602	Melde dich bei einer Website an und Aura bietet an, das Passwort zu speichern
+603	Websites, bei denen du „Nie“ gewählt hast, erscheinen hier
+604	Nie gespeichert für
+605	Standardmäßig
+606	Websites, die du zulässt oder blockierst, erscheinen hier
+607	Werbung erlaubt auf
+608	Ein laufendes Video schwebt in einem kleinen Fenster, wenn du den Tab wechselst oder Aura minimierst
+609	Ein durchscheinendes Fenster
+610	Probiere uBlock Origin Lite, Bitwarden oder Dark Reader
+611	Erweiterungen können die Seiten sehen, die du besuchst. Füge nur vertrauenswürdige hinzu.
+612	Aura liest die Dateien des anderen Browsers auf diesem PC und lädt nichts hoch. Findet ein Import nichts, schließe den Browser und versuche es erneut. Cookies werden nicht kopiert, du meldest dich also einmal neu an.
+613	Keine Treffer.
+614	Der Verlauf bleibt auf diesem PC. Noch nichts hier.
+615	Drücke das neue Tastenkürzel…
+616	Website-Standard
+617	Tracker und Werbung blockiert
+618	Älteres Signal; die meisten Websites ignorieren es
+619	Eine Filterliste abonnieren…
+620	Nichts wird erlaubt, ohne dich vorher zu fragen. Vollbild und Mauszeigersperre (für Spiele) sind immer erlaubt.
+621	heute blockiert
+622	Seitenleiste anzeigen
+623	Drücke auf einer beliebigen Seite Ctrl+D, um ein Lesezeichen anzulegen.
+624	Websites
+625	Alle Hintergrund-Tabs schlafen legen
+626	Ctrl 1–9 wählt einen Tab, Ctrl Shift 1–9 einen Bereich. Ctrl + und Ctrl – zoomen, F5 lädt neu, F11 ist Vollbild.
+627	{1} von {2} · {3} %
+628	{1} von {2}
+629	{1} · kann Änderungen an deinem PC vornehmen
+630	Bei {1} angehalten
+631	Heruntergeladen: {1}
+632	1 Tab
+633	{1} Tabs
+634	{1} blockiert
+635	{1} Tabs schließen
+636	Mit {1} suchen oder Website eingeben
+637	seit {1}
+638	Seit {1} · {2} von {3} Schutzfunktionen aktiv
+639	Speicher · {1} belegt
+640	Farbe von „{1}“
+641	{1} Werbung und Tracker blockiert
+642	{1} · In Datenlecks gefunden ({2}×)
+643	{1} geprüft
+644	{1} · Verwende für jede Website ein anderes Passwort
+645	Gespeichert · {1}
+646	Diese Website hat keine sichere Verbindung
+647	{host} unterstützt kein HTTPS. Jeder in deinem Netzwerk könnte sehen oder ändern, was du hier sendest und empfängst, auch Passwörter.
+648	Zurück
+649	Weiter zu {host} (nicht sicher)
+650	Der Nur-HTTPS-Modus ist an. Du kannst ihn unter Einstellungen › Datenschutz und Sicherheit ausschalten.
+651	Nur-HTTPS-Modus
+652	Öffnet jede Website sicher und warnt vor einer, die das nicht kann. Websites in deinem eigenen Netzwerk bleiben unberührt
+653	{n} doppelte Tabs geschlossen
+654	Keine doppelten Tabs
+655	Gruppe
+656	Doppelte Tabs schließen
+657	Ganze Seite aufnehmen
+658	In die Zwischenablage kopiert
+659	Screenshot gespeichert
+660	Zeichnen
+661	Pfeil
+662	Rahmen
+663	Markieren
+664	Text
+665	Linienstärke
+666	Ganze Seite aufnehmen
+667	Speichern unter…
+668	Screenshot
+669	Öffnen mit…
+670	Nach geleakten Passwörtern suchen
+671	Nur die ersten 5 Zeichen einer verschlüsselten Kopie jedes Passworts gehen an Have I Been Pwned. Deine Passwörter verlassen diesen PC nie.
+672	Der Prüfdienst ist nicht erreichbar
+673	Prüfe deine Verbindung und versuche es erneut
+674	Ändern
+675	Keine geleakten Passwörter gefunden
+676	Mehrfach verwendete Passwörter
+677	Passwortprüfung
+678	(kein Benutzername)
+679	Fragen
+680	MIDI-Geräte
+681	HID-Geräte
+682	USB-Geräte

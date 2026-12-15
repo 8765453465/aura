@@ -1,0 +1,682 @@
+1	Personale
+2	Azzurro
+3	Lavanda
+4	Menta
+5	Pesca
+6	Rosa cipria
+7	Burro
+8	Lilla
+9	Acquamarina
+10	Grafite
+11	Colore
+12	Impostazioni
+13	Cronologia
+14	Download
+15	Preferiti
+16	Schede
+17	Apri
+18	Annulla
+19	Chiudi
+20	Elimina
+21	Rimuovi
+22	Rinomina…
+23	Salva
+24	Modifica
+25	Fatto
+26	Avanti
+27	Continua
+28	Indietro
+29	Avanti
+30	Ricarica
+31	Mostra
+32	Ripristina
+33	Cancella
+34	Interrompi
+35	Altro
+36	Cerca
+37	Nome
+38	Cartella
+39	Spazio
+40	Spazi
+41	Finestra
+42	Riavvia
+43	Riprendi
+44	Aggiorna
+45	Vuoto
+46	Sconosciuto
+47	Disponibile
+48	Verificato
+49	Attuale
+50	In pausa
+51	Oggi
+52	Ieri
+53	Mai
+54	Automatico
+55	Chiaro
+56	Scuro
+57	Seppia
+58	Più piccolo
+59	Carattere
+60	Consenti
+61	Blocca
+62	Consentito
+63	Bloccato
+64	Ricorda
+65	Invio
+66	Annulla
+67	Ripeti
+68	Taglia
+69	Copia
+70	Incolla
+71	Seleziona tutto
+72	Incolla come testo semplice
+73	Predefinito
+74	Tutto
+75	Caricamento…
+76	Verifica in corso…
+77	Barra laterale
+78	In alto
+79	Nuova scheda
+80	Nuova scheda
+81	Chiudi scheda
+82	Riapri scheda chiusa
+83	Riapri scheda chiusa
+84	Nuova scheda privata
+85	Nuova scheda privata
+86	Scheda successiva
+87	Scheda precedente
+88	Cerca schede in tutti gli spazi
+89	Cerca schede in tutti gli spazi
+90	Cerca schede
+91	Vista divisa
+92	Vista divisa
+93	Navigazione
+94	Barra degli indirizzi
+95	Trova nella pagina
+96	Trova nella pagina
+97	Lettura
+98	Video mobile
+99	Video mobile
+100	Far fluttuare un video
+101	Salvataggio
+102	Aggiungi questa pagina ai preferiti
+103	Aggiungi all’elenco di lettura
+104	Elenco di lettura
+105	Nascondi barra laterale
+106	Nascondi la barra laterale
+107	Barra laterale / schede in alto
+108	Barra dei preferiti
+109	Barra dei preferiti
+110	Strumenti per sviluppatori
+111	Ispeziona
+112	Vai alla scheda
+113	Nuova scheda o ricerca
+114	Ingrandisci
+115	Riduci
+116	Dimensione reale
+117	Apri link in una nuova scheda
+118	Apri link in vista divisa
+119	Anteprima link
+120	Apri link in una scheda privata
+121	Copia link
+122	Apri immagine in una nuova scheda
+123	Salva immagine…
+124	Copia immagine
+125	Copia indirizzo immagine
+126	Cattura pagina
+127	Traduci pagina
+128	Apri in vista divisa
+129	Sblocca
+130	Duplica
+131	Copia indirizzo
+132	Mantieni attiva
+133	Metti in pausa ora
+134	Riattiva audio
+135	Disattiva audio
+136	Sposta in cartella
+137	Nuova cartella…
+138	Nuova cartella
+139	Nome cartella
+140	Rimuovi dalla cartella
+141	Sposta nello spazio
+142	Chiudi schede sotto
+143	Chiudi altre schede
+144	Ripristina scheda fissata
+145	Apri in una nuova scheda
+146	Apri in una scheda privata
+147	Apri in una scheda
+148	Apri in una scheda
+149	Rinomina preferito
+150	Nascondi elemento…
+151	Nascondi elemento della pagina…
+152	Aggiungi sito come pannello laterale
+153	Usa questa pagina come home del pannello
+154	Rimuovi pannello
+155	Chiudi pannello
+156	Popup bloccato
+157	Pagina catturata
+158	Preferito rimosso
+159	Aggiunto ai preferiti
+160	Ha effetto dopo il riavvio
+161	Cronologia cancellata
+162	Cookie, dati dei siti, cache e cronologia cancellati
+163	Estensione caricata per questa sessione
+164	Impossibile caricare:
+165	Le schede in background sono in pausa
+166	Aura si è chiuso in modo imprevisto. Schede e spazi sono stati ripristinati.
+167	Gli aggiornamenti non sono configurati per questa versione
+168	Gli aggiornamenti funzionano nell’app installata
+169	Impossibile raggiungere il server degli aggiornamenti
+170	Fai clic su qualcosa per nasconderlo · Esc per annullare
+171	Nascosto su questo sito
+172	Nessun video da far fluttuare in questa pagina
+173	Questo sito non permette di far fluttuare il video
+174	Apri una pagina per salvarla
+175	Già nel tuo elenco di lettura
+176	Salvato nell’elenco di lettura, disponibile offline
+177	Salvato nell’elenco di lettura
+178	Password salvata, protetta da Windows
+179	Fai prima clic nel modulo di accesso
+180	Password sicura inserita e copiata. Aura ti proporrà di salvarla.
+181	Password copiata. Verrà cancellata dagli appunti tra 30 secondi.
+182	Questo file non sembra un’esportazione di password
+183	La modalità lettura non è disponibile per questa pagina
+184	Dati del sito cancellati
+185	Autorizzazione ripristinata
+186	Cookie cancellati
+187	Archivio dei siti cancellato
+188	Cache cancellata
+189	Questa pagina ha smesso di funzionare
+190	Aura ha mantenuto attivo tutto il resto.
+191	Mostra nella cartella
+192	Impossibile caricare il feed
+193	Download completato
+194	Il file è stato spostato o eliminato
+195	Annullato
+196	Connessione persa · nuovo tentativo…
+197	Interrotto. Prova a scaricarlo di nuovo.
+198	Ancora nessun download
+199	Apri la cartella Download
+200	Vedi tutti i download
+201	può modificare il tuo PC
+202	un sito sconosciuto
+203	Aprire {name}?
+204	Questo file può eseguire programmi e modificare il tuo PC. Proviene da {host}. Aprilo solo se ti fidi di quel sito.
+205	Fatto · {size} · fai clic per aprire
+206	Fatto · {size} · può modificare il tuo PC
+207	Interrotto a {size} · fai clic per riprendere
+208	Cartella Download
+209	Nuova cartella dinamica…
+210	Nuova cartella dinamica
+211	Nuova cartella dinamica (RSS)
+212	Nuovo spazio…
+213	Nuovo spazio
+214	Nuovo spazio
+215	Schede in alto
+216	Schede in alto / di lato
+217	Cookie e accessi propri
+218	Condivide cookie e accessi
+219	Cancella cookie e dati di questo spazio…
+220	Rinomina spazio
+221	Elimina spazio
+222	Rinomina cartella
+223	Aggiorna feed
+224	Segna tutto come letto
+225	Elimina cartella (mantieni schede)
+226	Elimina cartella e chiudi schede
+227	Modifica questo spazio
+228	Opzioni dello spazio
+229	Nome, ad es. Lavoro
+230	Resta connesso agli stessi siti. Qui le estensioni funzionano.
+231	Ricomincia da zero
+232	Cookie, accessi e dati dei siti propri, separati da tutti gli altri spazi. Qui le estensioni non funzionano.
+233	L’operazione non può essere annullata.
+234	Trascina per ridimensionare
+235	Estensioni
+236	Estensione
+237	Accesso completo
+238	Queste estensioni possono vedere e modificare informazioni sui siti che visiti.
+239	Ancora nessuna estensione
+240	Aggiungile dal Chrome Web Store. Funzionano come in Chrome.
+241	Sblocca dalla barra degli strumenti
+242	Fissa alla barra degli strumenti
+243	Opzioni
+244	Vedi nel Chrome Web Store
+245	Rimuovi da Aura
+246	Gestisci estensioni
+247	Trova altre estensioni
+248	Ottieni estensioni…
+249	Ottieni estensioni
+250	Scegli una cartella di estensione decompressa
+251	Rimuovere questa estensione?
+252	Fai clic su “Aggiungi a Chrome” su qualsiasi estensione
+253	Carica estensione decompressa
+254	Scegli…
+255	Per sviluppatori
+256	Semplice
+257	Alba
+258	Oceano
+259	Foresta
+260	Tramonto
+261	Orologio
+262	Preferiti
+263	Più visitati
+264	Più visitati
+265	Visitati di recente
+266	Visitati di recente
+267	Rapporto privacy
+268	Rapporto privacy
+269	Sfondo
+270	Scegli immagine…
+271	Immagini
+272	Buonanotte
+273	Buongiorno
+274	Buon pomeriggio
+275	Buonasera
+276	Personalizza pagina iniziale
+277	Navigazione privata
+278	Non vengono conservati cronologia, cookie o dati dei siti
+279	Separata dalle tue schede e dai tuoi accessi normali
+280	Tutto viene cancellato alla chiusura dell’ultima scheda privata
+281	Nulla su di te lascia questo PC
+282	Privato — cerca o inserisci un sito
+283	Cerca o inserisci un sito
+284	Connessione sicura
+285	Non sicuro
+286	Nessun risultato
+287	Fotocamera e microfono
+288	Posizione
+289	Notifiche
+290	Appunti
+291	Condivisione schermo
+292	Porte seriali
+293	Rilevamento inattività
+294	La connessione è sicura
+295	La connessione non è sicura
+296	Ciò che invii qui è crittografato durante il trasferimento.
+297	Ciò che invii qui potrebbe essere letto da altri.
+298	Certificato verificato da Windows.
+299	Non inserire password o dati di carte.
+300	Audio
+301	Audio disattivato in questa scheda
+302	Consentito (predefinito)
+303	La scheda è in pausa
+304	Blocca annunci e tracker
+305	Disattivato ovunque
+306	Dimentica questo sito quando lo chiudo
+307	Elimina cookie e dati quando nessuna scheda lo ha aperto
+308	Protezione dal fingerprinting
+309	Ha effetto al ricaricamento
+310	Personalizza questo sito…
+311	Modalità scura, caratteri, elementi nascosti, il tuo CSS
+312	Cookie e dati del sito
+313	Cancella e ricarica
+314	Impostazioni del sito
+315	Ripristina (chiedi la prossima volta)
+316	Questo sito non ha chiesto nulla
+317	Ripristina al 100%
+318	Tutte le autorizzazioni dei siti…
+319	Blocca su questo sito
+320	Blocca annunci e tracker ovunque
+321	Nascondi cookie di terze parti
+322	Impostazioni privacy…
+323	Informazioni sul sito
+324	Annunci e tracker
+325	Non consentire
+326	Configura Windows Hello (PIN, volto o impronta) nelle Impostazioni di Windows per proteggere le tue password.
+327	Password
+328	Nessuna password salvata per questo sito
+329	Gestisci password
+330	Suggerisci password sicura
+331	Inserisci password salvata…
+332	Mostra le password salvate
+333	Copia una password salvata
+334	Importa password (CSV da Chrome, Edge, Brave o Bitwarden)
+335	Password salvate
+336	Crittografate da Windows, mai sincronizzate.
+337	Mai per questo sito
+338	Non ora
+339	Copia password
+340	Nessuna password salvata
+341	Nascondi password
+342	Mostra password…
+343	Eliminare questa password salvata?
+344	Memoria e schede in pausa
+345	Metti in pausa le schede in background
+346	Cancella dati di navigazione
+347	Cancellare cookie, dati dei siti, cache e cronologia?
+348	Attiva/disattiva vetro
+349	Azioni rapide
+350	Apri sito
+351	Suggerimenti
+352	Passa alla scheda
+353	Azioni
+354	Nessuna scheda corrisponde
+355	Generali
+356	Privacy e sicurezza
+357	Autorizzazioni dei siti
+358	Prestazioni
+359	Aspetto
+360	Scorciatoie da tastiera
+361	Scorciatoie da tastiera
+362	Importa e sincronizza
+363	Informazioni su Aura
+364	Chiudi (Esc)
+365	Aura è il tuo browser predefinito
+366	Personalizzato…
+367	Lingua
+368	Come Windows
+369	Menu, impostazioni e messaggi
+370	All’avvio di Aura
+371	Ripristina l’ultima sessione
+372	Apri una nuova scheda
+373	Posizione delle schede
+374	Ctrl+Shift+S per cambiare
+375	Mostra barra dei preferiti
+376	Mostra l’indirizzo completo del sito
+377	Invece del solo nome del sito
+378	Browser predefinito
+379	Apri in Aura i link delle altre app
+380	Anteprime delle schede
+381	Passa il mouse su una scheda nella barra laterale per vederla
+382	I pannelli tengono un sito, come una chat o un lettore musicale, aperto accanto a ciò che stai guardando.
+383	Motore di ricerca
+384	Indirizzo personalizzato
+385	Usa %s per i termini di ricerca
+386	Suggerimenti di ricerca
+387	Disattivato significa che non viene inviato nulla mentre scrivi
+388	Traduci le pagine in
+389	Pagina nuova scheda
+390	Salva i file in
+391	Cambia…
+392	Chiedi dove salvare ogni file
+393	Scorciatoie dei siti
+394	Digita una parola chiave e uno spazio nella barra degli indirizzi, ad es. “yt gatti”.
+395	Nuova scorciatoia sito
+396	Parola chiave, ad es. yt
+397	Nessuna telemetria, rapporto di arresto anomalo o dato di utilizzo
+398	Il tuo IP reale è nascosto a WebRTC
+399	I ping di tracciamento dei link sono bloccati
+400	Nessuna chiamata in background ai servizi Google
+401	Le schede private non lasciano tracce
+402	Anche banner dei cookie e domini malware
+403	Impedisci il tracciamento tra siti
+404	I siti non possono seguirti con i cookie di terze parti
+405	Rimuovi il tracciamento dai link
+406	Toglie utm_, fbclid, gclid e simili dagli indirizzi
+407	Nascondi da dove provieni
+408	Gli altri siti vedono solo il dominio, mai la pagina completa
+409	Blocca popup
+410	Finestre che si aprono senza un clic
+411	Global Privacy Control
+412	Chiede ai siti di non vendere né condividere i tuoi dati
+413	Invia “Do Not Track”
+414	Protezione dal fingerprinting
+415	Impedisce ai siti di riconoscere il tuo PC da grafica, audio e hardware
+416	Tracciamento
+417	DNS crittografato
+418	Quad9 (Svizzera)
+419	Mullvad, con blocco annunci
+420	Disattivato (usa il DNS di Windows)
+421	Nasconde i siti che visiti alla tua rete e al provider internet
+422	Non tornare mai al DNS non crittografato
+423	Le pagine non si caricano piuttosto che esporre dati. Può creare problemi su alcune reti di lavoro o scuola
+424	Smetti di dimenticare
+425	Nascondi un elemento di questa pagina
+426	Scegli…
+427	Fai clic su banner, finestre sovrapposte o barre laterali per rimuoverli per sempre. Anche nel menu del tasto destro
+428	I miei filtri
+429	Una regola per riga, in formato Adblock Plus / uBlock, ad es. ||example.com^ o example.com##.banner
+430	Blocco dei contenuti
+431	Prova prima HTTPS
+432	Usa una connessione sicura quando il sito la offre
+433	Riproduzione automatica
+434	Aspetta che interagisca
+435	Sicurezza
+436	Cancella la cronologia alla chiusura di Aura
+437	Cancella cookie e dati dei siti alla chiusura di Aura
+438	Verrai disconnesso dai siti ogni volta
+439	Cookie
+440	Ti disconnette dai siti
+441	Archivio dei siti
+442	Dati offline salvati e service worker
+443	Cache
+444	Immagini e file conservati per caricare le pagine più velocemente
+445	Cancella tutto…
+446	Cancella tutto
+447	Cookie, dati dei siti, cache e cronologia
+448	I tuoi dati
+449	Salvate su questo PC, crittografate da Windows, sbloccate con Windows Hello
+450	Windows Hello è pronto su questo PC
+451	Windows Hello non è configurato, quindi Aura ti chiede una conferma
+452	Proponi di salvare le password
+453	Aura chiede dopo l’accesso. Mai nelle schede private
+454	Chiedi Windows Hello prima di inserire
+455	Le password sono crittografate con il tuo account Windows e non lasciano mai questo PC né vengono sincronizzate.
+456	Nessun sito ha ancora chiesto
+457	Blocca di nuovo
+458	Azzerare il contatore dei blocchi?
+459	Iscriviti a un elenco di filtri
+460	Cancella dati di navigazione…
+461	Metti in pausa le schede inattive
+462	Dopo 5 minuti
+463	Dopo 10 minuti
+464	Dopo 20 minuti
+465	Dopo 1 ora
+466	Dopo 4 ore
+467	Dopo 12 ore
+468	Dopo un giorno
+469	Dopo una settimana
+470	Le schede in pausa non usano memoria
+471	Chiudi le schede dimenticate
+472	Le schede fissate e le cartelle vengono mantenute
+473	Rallenta le schede in background
+474	Le schede nascoste eseguono i timer meno spesso per risparmiare CPU. Quelle che non vedi non disegnano nulla
+475	Mini lettore
+476	Pulsante per staccare i video
+477	Punta su un video per vedere il pulsante Stacca, come in Edge
+478	Fai clic destro su una scheda e scegli Mantieni attiva per escluderla.
+479	Modalità gioco
+480	Quando passi a un gioco, Aura abbassa la sua priorità e mette in pausa le schede
+481	Rileva i giochi a schermo intero
+482	Attiva la modalità gioco anche se Aura resta aperto su un altro schermo
+483	Metti in pausa video e musica all’avvio di un gioco
+484	Accelerazione hardware
+485	Disattivala per lasciare la GPU ai giochi. Richiede il riavvio
+486	Scorrimento fluido
+487	Richiede il riavvio
+488	Giochi
+489	Pausa
+490	Tocchi a pastello
+491	Lettere disegnate a mano, pulsanti scarabocchiati e un po’ di grana della carta
+492	Vetro
+493	Vetro adattivo
+494	La finestra prende i colori della pagina in cui ti trovi
+495	Riduci il movimento
+496	Disattiva le animazioni dell’interfaccia
+497	Scurisci le pagine che restano chiare
+498	In modalità scura. Richiede il riavvio
+499	Zoom predefinito
+500	Ctrl + e Ctrl − lo cambiano per sito
+501	Pagine
+502	Sfondo della nuova scheda
+503	Modalità scura
+504	Scurisci questo sito anche senza tema scuro
+505	Elementi nascosti
+506	Scegli un elemento…
+507	Mostra di nuovo
+508	Niente di nascosto. Scegli qualcosa nella pagina da nascondere, come un banner o una barra laterale.
+509	Il tuo CSS
+510	Ripristina sito
+511	I siti visitati, così la barra degli indirizzi può suggerirli
+512	Schede aperte
+513	Si caricano quando le apri
+514	Scegli file…
+515	Esportale prima: in Chrome o Edge apri Impostazioni › Password › Esporta, poi scegli quel file
+516	Porta qui i tuoi dati
+517	Sincronizzazione tramite
+518	Sincronizza tramite una cartella
+519	Scegli una cartella in OneDrive o Dropbox per condividere spazi e preferiti tra PC
+520	Sincronizzazione
+521	Nessun account Aura e nessun server Aura: i tuoi dati vanno solo dove li metti tu.
+522	Scegli una cartella in OneDrive, Dropbox o iCloud Drive
+523	Niente da importare
+524	Nessuna nuova cronologia trovata. Se quel browser è aperto, chiudilo e riprova.
+525	Nessuna scheda aperta trovata. Se quel browser è aperto, chiudilo e riprova.
+526	Importa da un altro browser…
+527	Aura è aggiornato
+528	Impossibile cercare aggiornamenti
+529	Non ancora verificato
+530	Aggiornamenti
+531	Riavvia per aggiornare
+532	Aggiorna automaticamente
+533	Scarica in silenzio e installa alla chiusura di Aura
+534	Tour di benvenuto
+535	Mostra di nuovo
+536	Ripeti la configurazione
+537	Software
+538	Vedi tutte le scorciatoie e crea le tue
+539	Tastiera
+540	Cerca nella cronologia
+541	Cancella l’ultima ora
+542	Cancella tutta la cronologia…
+543	Cancellare tutta la cronologia?
+544	Cerca nei preferiti
+545	Riportare tutte le scorciatoie a come erano in Aura?
+546	Usa Ctrl o Alt con un tasto, oppure un tasto F.
+547	Tasti fissi
+548	Ricomincia
+549	Ripristina tutto
+550	Riporta tutte le scorciatoie a come erano in Aura
+551	Premi Esc durante la registrazione per annullare. Se scegli una scorciatoia usata da un’altra azione, quell’azione la perde.
+552	Benvenuto in Aura
+553	Rendilo tuo
+554	Le modifiche si vedono subito. Puoi regolarle più tardi nelle Impostazioni.
+555	Segue Windows
+556	Luminoso e arioso
+557	Riposante di notte
+558	Colore del tuo primo spazio
+559	Dove vuoi le schede?
+560	Premi Ctrl+Shift+S per cambiare quando vuoi.
+561	Gli annunci rimbalzano
+562	Nulla della tua navigazione lascia questo computer, a meno che non lo invii tu.
+563	Le pagine si caricano più velocemente e ti seguono meno.
+564	Cerca con
+565	Consigliato
+566	Porta i tuoi preferiti
+567	Copiali dal browser che usavi prima. Il vecchio browser resta com’è.
+568	Nessuno trovato
+569	Apri i link in Aura
+570	Windows aprirà la pagina App predefinite per farti scegliere Aura.
+571	Imposta come predefinito…
+572	Tutto pronto
+573	Aggiungi ai preferiti
+574	Apri in una nuova finestra
+575	Apri prima un sito, poi aggiungilo come pannello
+576	Aggiungi il sito attuale come pannello
+577	Aggiungi questo sito come pannello
+578	I download vanno direttamente nella cartella Download.
+579	Rendi predefinito…
+580	Indirizzo DoH
+581	Ancora nessun sito
+582	Importa da CSV…
+583	Nessuno
+584	Nessuna scheda attiva
+585	Riavvia Aura
+586	Immagine…
+587	Verifica ora
+588	Cartella vuota
+589	Un browser tranquillo e privato per Windows. Annunci e tracker vengono bloccati dalla primissima pagina.
+590	Le schede si impilano a sinistra, con spazio per i titoli lunghi.
+591	Schede classiche nella parte superiore della finestra.
+592	Alcune scorciatoie utili:
+593	Salta la configurazione
+594	Inizia
+595	Inizia a navigare
+596	Lingua di sistema
+597	Fai clic sul lucchetto nella barra degli indirizzi di un sito e attiva “Dimentica questo sito quando lo chiudo”
+598	Dimentica alla chiusura
+599	Aura elimina cookie e dati di questi siti poco dopo la chiusura della loro ultima scheda.
+600	Sempre attive
+601	Queste non si possono disattivare.
+602	Accedi a un sito e Aura ti proporrà di salvarla
+603	Qui compaiono i siti per cui hai scelto “Mai”
+604	Mai salvate per
+605	Per impostazione predefinita
+606	Qui compaiono i siti che consenti o blocchi
+607	Annunci consentiti su
+608	Un video in riproduzione fluttua in una piccola finestra quando cambi scheda o riduci Aura a icona
+609	Una finestra traslucida
+610	Prova uBlock Origin Lite, Bitwarden o Dark Reader
+611	Le estensioni possono vedere le pagine che visiti. Aggiungi solo quelle di cui ti fidi.
+612	Aura legge i file dell’altro browser su questo PC e non carica nulla. Se un’importazione non trova nulla, chiudi quel browser e riprova. I cookie non vengono copiati, quindi dovrai accedere ai siti una volta.
+613	Nessuna corrispondenza.
+614	La cronologia resta su questo PC. Ancora niente qui.
+615	Premi la nuova scorciatoia…
+616	Predefinito del sito
+617	tracker e annunci bloccati
+618	Segnale datato; la maggior parte dei siti lo ignora
+619	Iscriviti a un elenco di filtri…
+620	Nulla è consentito senza chiedertelo prima. Schermo intero e blocco del puntatore (per i giochi) sono sempre consentiti.
+621	bloccati oggi
+622	Mostra barra laterale
+623	Premi Ctrl+D su qualsiasi pagina per aggiungerla ai preferiti.
+624	Siti
+625	Metti in pausa tutte le schede in background
+626	Ctrl 1–9 sceglie una scheda, Ctrl Shift 1–9 uno spazio. Ctrl + e Ctrl – fanno zoom, F5 ricarica, F11 è schermo intero.
+627	{1} di {2} · {3}%
+628	{1} di {2}
+629	{1} · può modificare il tuo PC
+630	Interrotto a {1}
+631	Scaricato: {1}
+632	1 scheda
+633	{1} schede
+634	{1} bloccati
+635	Chiudi {1} schede
+636	Cerca con {1} o inserisci un sito
+637	dal {1}
+638	Dal {1} · {2} protezioni su {3} attive
+639	Memoria · {1} in uso
+640	Colore di “{1}”
+641	{1} annunci e tracker bloccati
+642	{1} · Trovata in fughe di dati ({2}×)
+643	{1} verificate
+644	{1} · Usa una password diversa per ogni sito
+645	Salvate · {1}
+646	Questo sito non ha una connessione sicura
+647	{host} non supporta HTTPS. Chiunque sulla tua rete potrebbe vedere o modificare ciò che invii e ricevi qui, password comprese.
+648	Torna indietro
+649	Continua su {host} (non sicuro)
+650	La modalità solo HTTPS è attiva. Puoi disattivarla in Impostazioni › Privacy e sicurezza.
+651	Modalità solo HTTPS
+652	Apre ogni sito in modo sicuro e avvisa prima di aprirne uno che non può farlo. I siti della tua rete locale non sono interessati
+653	{n} schede duplicate chiuse
+654	Nessuna scheda duplicata
+655	Gruppo
+656	Chiudi schede duplicate
+657	Cattura pagina intera
+658	Copiato negli appunti
+659	Screenshot salvato
+660	Disegna
+661	Freccia
+662	Riquadro
+663	Evidenzia
+664	Testo
+665	Spessore linea
+666	Cattura pagina intera
+667	Salva con nome…
+668	Screenshot
+669	Apri con…
+670	Cerca password esposte
+671	Solo i primi 5 caratteri di una copia cifrata di ogni password vanno a Have I Been Pwned. Le tue password non lasciano mai questo PC.
+672	Impossibile raggiungere il servizio di verifica
+673	Controlla la connessione e riprova
+674	Cambia
+675	Nessuna password esposta trovata
+676	Password riutilizzate
+677	Controllo password
+678	(nessun nome utente)
+679	Chiedi
+680	Dispositivi MIDI
+681	Dispositivi HID
+682	Dispositivi USB
