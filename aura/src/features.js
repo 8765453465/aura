@@ -81,8 +81,11 @@ module.exports = function features(api) {
     const s = S.settings;
     const servers = s.dns === 'custom' ? [s.dnsCustom].filter(u => /^https:\/\//.test(u)) : DNS[s.dns] || [];
     const mode = s.dns === 'off' || !servers.length ? 'off' : s.dnsStrict ? 'secure' : 'automatic';
-    try { app.configureHostResolver({ enableBuiltInResolver: true, secureDnsMode: mode, secureDnsServers: servers }); } catch (e) { console.error('dns', e.message); }
+    try { app.configureHostResolver({ enableBuiltInResolver: mode !== 'off', secureDnsMode: mode, secureDnsServers: servers }); } catch (e) { console.error('dns', e.message); }
   }
+  hooks.fallbackOsDns = () => {
+    try { app.configureHostResolver({ enableBuiltInResolver: false, secureDnsMode: 'off', secureDnsServers: [] }); } catch {}
+  };
 
   // ───────────────────────── fingerprint shield ─────────────────────────
   const runKey = crypto.randomBytes(16);
@@ -433,7 +436,7 @@ class W {
   function setGaming(on, name = '') {
     if (on === gaming) return;
     gaming = on;
-    api.setPriority(on);
+    api.setPriority(on, !on);
     if (on) {
       api.sweep({ aggressive: true });
       if (S.settings.gamePauseMedia) for (const [id, r] of rt) if (r.view && r.audible) { r.view.webContents.executeJavaScript(`document.querySelectorAll('video,audio').forEach(m => m.pause())`, true).catch(() => {}); }
@@ -466,7 +469,7 @@ class W {
   function stopGameWatch() { if (watcher) { watcher.kill(); watcher = null; } if (gaming) setGaming(false); }
   let watchStop = null, watchStart = null;
   hooks.onBlur = () => { clearTimeout(watchStop); clearTimeout(watchStart); watchStart = setTimeout(startGameWatch, 4000); };
-  hooks.onFocus = () => { clearTimeout(watchStart); if (gaming) setGaming(false); clearTimeout(watchStop); watchStop = setTimeout(() => { if (watcher) { watcher.kill(); watcher = null; } }, 30000); };
+  hooks.onFocus = () => { clearTimeout(watchStart); if (gaming) setGaming(false); api.setPriority(false, true); clearTimeout(watchStop); watchStop = setTimeout(() => { if (watcher) { watcher.kill(); watcher = null; } }, 30000); };
   hooks.settingChanged = key => {
     if (key === 'gameMode' || key === 'gameDetect') { stopGameWatch(); if (!api.win()?.isFocused()) startGameWatch(); }
     if (/^dns/.test(key)) applyDns();

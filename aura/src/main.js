@@ -368,6 +368,26 @@ function wireTab(id, wc) {
   wc.on('page-favicon-updated', (e, icons) => { if (t()) { t().favicon = icons[0] || ''; if (!t().private) updateHistory(wc.getURL(), { fav: t().favicon }); push(); } });
   wc.on('did-start-loading', () => { r().loading = true; push(); });
   wc.on('did-stop-loading', () => { r().loading = false; push(); if (id === activeTabId()) ambientSoon(); });
+  // Cold-boot / fresh-PC-startup recovery: if Windows' network or Chromium's built-in DoH resolver
+  // isn't ready yet when Aura first opens, flush stale sockets, fall back to OS DNS (unless strict),
+  // and retry the page automatically instead of making the user restart Aura.
+  const NET_RETRY_CODES = new Set([-7, -21, -105, -106, -109, -118, -137, -379, -800, -801, -802, -803, -804, -805, -806]);
+  wc.on('did-fail-load', (e, code, _desc, url, isMainFrame) => {
+    if (!isMainFrame || !url || !/^https?:/.test(url) || !NET_RETRY_CODES.has(code)) return;
+    const rr = r();
+    const coldBoot = (Date.now() - appStartedAt) < 60000;
+    const tries = rr.netRetries || 0;
+    if (!coldBoot && tries >= 1) return;
+    if (tries >= 2) return;
+    rr.netRetries = tries + 1;
+    if (!S.settings.dnsStrict) H.fallbackOsDns?.();
+    wc.session.closeAllConnections().catch(() => {});
+    setTimeout(() => {
+      if (wc.isDestroyed()) return;
+      const cur = T(id);
+      if (cur && (cur.url === url || !cur.url)) wc.loadURL(url).catch(() => {});
+    }, tries === 0 ? 1200 : 2500);
+  });
   const nav = (e, url, code, _status, isMainFrame = true) => {
     if (!t() || !isMainFrame) return;
     // Aura's own pages (the HTTPS-only warning) show the site they are about and stay out of history.
@@ -384,7 +404,7 @@ function wireTab(id, wc) {
     if (!t().private && !shown) addHistory(url, wc.getTitle());
     push();
   };
-  wc.on('did-navigate', (e, url, code) => { dropPermRequests(id); nav(e, url, code); });
+  wc.on('did-navigate', (e, url, code) => { r().netRetries = 0; dropPermRequests(id); nav(e, url, code); });
   wc.on('did-navigate-in-page', (e, url, isMainFrame) => nav(null, url, undefined, null, isMainFrame));
   wc.on('audio-state-changed', e => { r().audible = e.audible; H.onAudio?.(id, e.audible); push(); });
   wc.on('render-process-gone', (e, d) => {
@@ -1754,11 +1774,15 @@ async function setupExtensions() {
 }
 
 // ───────────────────────── efficiency & game mode ─────────────────────────
+const appStartedAt = Date.now();
 let blurTimer = null, lowered = false;
-function setPriority(low) {
-  if (lowered === low) return;
+function setPriority(low, force = false) {
+  if (low && win?.isFocused()) return;
+  if (!low) clearTimeout(blurTimer);
+  if (!force && lowered === low) return;
   lowered = low;
   const prio = low ? os.constants.priority.PRIORITY_BELOW_NORMAL : os.constants.priority.PRIORITY_NORMAL;
+  try { os.setPriority(process.pid, prio); } catch {}
   for (const m of app.getAppMetrics()) { try { os.setPriority(m.pid, prio); } catch {} }
 }
 function sweep({ aggressive = false } = {}) {
@@ -2313,7 +2337,9 @@ function createWindow() {
   });
   win.on('minimize', () => H.onMinimize?.());
   win.on('restore', () => H.onRestore?.());
-  win.on('focus', () => { clearTimeout(blurTimer); setPriority(false); H.onFocus?.(); ui('active', { on: true }); ambientSoon(); });
+  win.on('focus', () => { clearTimeout(blurTimer); setPriority(false, true); H.onFocus?.(); ui('active', { on: true }); ambientSoon(); });
+  win.on('restore', () => { clearTimeout(blurTimer); setPriority(false, true); H.onFocus?.(); });
+  win.on('show', () => { clearTimeout(blurTimer); setPriority(false, true); });
   win.on('closed', () => { store.flush(); historyStore.flush(); app.quit(); });
 }
 
