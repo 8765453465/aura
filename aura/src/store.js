@@ -6,16 +6,36 @@ class JsonFile {
   constructor(file, defaults) {
     this.file = file;
     this.timer = null;
+    this.writing = false;
+    this.dirty = false;
     let data = {};
     try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
     this.data = merge(structuredClone(defaults), data);
   }
   save(delay = 400) {
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.flush(), delay);
+    this.timer = setTimeout(() => this.flushAsync(), delay);
+  }
+  async flushAsync() {
+    clearTimeout(this.timer);
+    if (this.writing) { this.dirty = true; return; }
+    this.writing = true;
+    this.dirty = false;
+    const tmp = this.file + '.tmp';
+    try {
+      const payload = JSON.stringify(this.serialize ? this.serialize() : this.data);
+      await fs.promises.mkdir(path.dirname(this.file), { recursive: true });
+      await fs.promises.writeFile(tmp, payload);
+      await fs.promises.rename(tmp, this.file);
+    } catch (e) { console.error('save failed', e); }
+    finally {
+      this.writing = false;
+      if (this.dirty) { this.dirty = false; this.flushAsync(); }
+    }
   }
   flush() {
     clearTimeout(this.timer);
+    this.dirty = false;
     const tmp = this.file + '.tmp';
     try {
       fs.mkdirSync(path.dirname(this.file), { recursive: true });

@@ -180,15 +180,20 @@ let pushTimer = null;
 // State goes to the interface at most ~30 times a second; background counters
 // (blocked requests) wait longer so they never compete with scrolling.
 let lastSent = '';
+const ENGINE_NAMES = Object.fromEntries(Object.entries(ENGINES).map(([k, v]) => [k, v.name]));
+let shortcutDefsCache = null;
+let extListCache = null;
+function invalidateExtCache() { extListCache = null; }
 function push(delay = 33) {
   if (pushTimer) return;
   pushTimer = setTimeout(() => {
     pushTimer = null;
     if (!shellView) return;
-    const snap = JSON.stringify(snapshot());
+    const out = snapshot();
+    const snap = JSON.stringify(out);
     if (snap === lastSent) return;
     lastSent = snap;
-    shellView.webContents.send('state', JSON.parse(snap));
+    shellView.webContents.send('state', out);
     store.save(1500);
   }, delay);
 }
@@ -209,13 +214,13 @@ function snapshot() {
     };
   }
   const out = {
-    settings: S.settings, lang: tr.lang || 'en', engines: Object.fromEntries(Object.entries(ENGINES).map(([k, v]) => [k, v.name])),
+    settings: S.settings, lang: tr.lang || 'en', engines: ENGINE_NAMES,
     spaces: S.spaces, activeSpaceId: S.activeSpaceId, tabs, activeTabId: activeTabId(),
     bookmarks: S.bookmarks, split, focusedSplit, fullscreenTabId, peek: peek && { url: peek.url, title: peek.title },
     downloads: downloads.map(d => ({ ...d, item: undefined })), blockedTotal: blockedTotals.session, stats: S.stats,
     canClose: closedStack.length > 0, maximized: win?.isMaximized(), dark: nativeTheme.shouldUseDarkColors,
-    extensions: allExtensionsList(),
-    shortcutDefs: SHORTCUTS.map(({ id, group, label, def }) => ({ id, group, label, def })),
+    extensions: extListCache || (extListCache = allExtensionsList()),
+    shortcutDefs: shortcutDefsCache || (shortcutDefsCache = SHORTCUTS.map(({ id, group, label, def }) => ({ id, group, label, def }))),
     platform: process.platform, versions: { chrome: process.versions.chrome, electron: process.versions.electron, app: app.getVersion() },
   };
   H.snapshot?.(out);
@@ -721,18 +726,18 @@ function addHistory(url, title) {
   else if (last && last.url === url) { last.t = Date.now(); last.title = title || last.title; }
   else items.push({ url, title: title || '', t: Date.now() });
   if (items.length > 20000) items.splice(0, items.length - 20000);
-  historyStore.save(2000);
+  historyStore.save(10000);
 }
 function updateHistory(url, patch) {
   const items = historyStore.data.items;
   for (let i = items.length - 1; i >= Math.max(0, items.length - 8); i--) {
-    if (items[i].url === url) { Object.assign(items[i], patch); historyStore.save(2000); return; }
+    if (items[i].url === url) { Object.assign(items[i], patch); historyStore.save(10000); return; }
   }
 }
 function updateHistoryTitle(url, title) {
   const items = historyStore.data.items;
   for (let i = items.length - 1; i >= Math.max(0, items.length - 5); i--) {
-    if (items[i].url === url) { items[i].title = title; historyStore.save(2000); return; }
+    if (items[i].url === url) { items[i].title = title; historyStore.save(10000); return; }
   }
 }
 const favByOrigin = new Map();
@@ -770,9 +775,12 @@ let ambientLast = '', ambientBusy = false;
 async function sampleAmbient() {
   if (!shellView || ambientBusy) return;
   const t = T(activeTabId());
-  const v = t && rt.get(t.id)?.view;
+  const r = t && rt.get(t.id);
+  const v = r?.view;
   const busy = !win?.isFocused() || win.isMinimized() || modalOpen || fullscreenTabId;
   if (busy && S.settings.adaptiveGlass) return;
+  // Don't stall video playback with periodic GPU readbacks; ambientSoon() still samples on load/tab switch.
+  if (r?.audible && ambientLast) { ambientNext = Date.now() + 12000; return; }
   const want = !busy && v && v.getVisible() && (S.settings.adaptiveGlass || S.settings.tabPreviews);
   const data = !want ? '' : await (async () => {
     ambientBusy = true;
@@ -780,13 +788,13 @@ async function sampleAmbient() {
       const b = v.getBounds(); const img = await v.webContents.capturePage({ x: 0, y: 0, width: b.width, height: b.height });
       if (img.isEmpty()) return '';
       H.thumb?.(t.id, img);
-      return S.settings.adaptiveGlass ? img.resize({ width: 32, quality: 'good' }).toDataURL() : '';
+      return S.settings.adaptiveGlass ? 'data:image/jpeg;base64,' + img.resize({ width: 32, quality: 'good' }).toJPEG(60).toString('base64') : '';
     }
     catch { return ''; } finally { ambientBusy = false; }
   })();
-  // Same picture again: look less often (2 s → up to 8 s) until something changes.
+  // Same picture again: back off quickly (5 s → 10 s → 20 s) to keep GPU/CPU idle.
   ambientSame = data === ambientLast ? Math.min(ambientSame + 1, 6) : 0;
-  ambientNext = Date.now() + (ambientSame < 2 ? 2000 : ambientSame < 4 ? 4000 : 8000);
+  ambientNext = Date.now() + (ambientSame < 2 ? 5000 : ambientSame < 4 ? 10000 : 20000);
   if (data === ambientLast) return;
   ambientLast = data;
   ui('ambient', { data });
@@ -1739,8 +1747,9 @@ async function setupExtensions() {
       try { browseSession.extensions.removeExtension(id); } catch {}
     }
   }
-  browseSession.extensions.on('extension-loaded', () => push());
-  browseSession.extensions.on('extension-unloaded', () => push());
+  browseSession.extensions.on('extension-loaded', () => { invalidateExtCache(); push(); });
+  browseSession.extensions.on('extension-unloaded', () => { invalidateExtCache(); push(); });
+  invalidateExtCache();
   push();
 }
 
@@ -1926,7 +1935,7 @@ const commands = {
   extMenu: rect => {
     const exts = browseSession.extensions.getAllExtensions();
     const pins = S.settings.pinnedExtensions;
-    const togglePin = id => { S.settings.pinnedExtensions = pins.includes(id) ? S.settings.pinnedExtensions.filter(x => x !== id) : [...S.settings.pinnedExtensions, id]; push(); };
+    const togglePin = id => { S.settings.pinnedExtensions = pins.includes(id) ? S.settings.pinnedExtensions.filter(x => x !== id) : [...S.settings.pinnedExtensions, id]; invalidateExtCache(); push(); };
     const optionsOf = e => e.manifest?.options_ui?.page || e.manifest?.options_page;
     popup([
       { header: true, label: 'Extensions' },
@@ -2034,6 +2043,7 @@ const commands = {
   pinExtension: id => {
     const pins = S.settings.pinnedExtensions || [];
     S.settings.pinnedExtensions = pins.includes(id) ? pins.filter(x => x !== id) : [...pins, id];
+    invalidateExtCache();
     push();
   },
   toggleExtension: async id => {
@@ -2056,6 +2066,7 @@ const commands = {
         } catch (e) { toast('Could not enable: ' + e.message); }
       }
     }
+    invalidateExtCache();
     push();
   },
   openExtensionOptions: id => {
@@ -2068,6 +2079,7 @@ const commands = {
     S.settings.pinnedExtensions = (S.settings.pinnedExtensions || []).filter(x => x !== id);
     try { const { uninstallExtension } = require('electron-chrome-web-store'); await uninstallExtension(id, { session: browseSession }); }
     catch { try { browseSession.extensions.removeExtension(id); } catch {} }
+    invalidateExtCache();
     push();
   },
   loadUnpacked: async () => {
@@ -2095,7 +2107,7 @@ const commands = {
     updateMemory();
     return Object.values(S.tabs).map(t => ({ id: t.id, title: t.title || t.url, favicon: t.favicon, mem: rt.get(t.id)?.mem || 0, sleeping: !rt.get(t.id)?.view })).sort((a, b) => b.mem - a.mem);
   },
-  sleepAll: () => { const vis = new Set([activeTabId(), split?.a, split?.b]); for (const id of rt.keys()) if (!vis.has(id) && !T(id)?.keepAwake) sleepTab(id); toast('Background tabs are asleep'); },
+  sleepAll: () => { const vis = new Set([activeTabId(), split?.a, split?.b]); for (const id of rt.keys()) if (!vis.has(id) && !T(id)?.keepAwake) sleepTab(id); browseSession?.clearCodeCaches({}).catch(() => {}); toast('Background tabs are asleep'); },
   restart: () => { store.flush(); app.relaunch(); app.exit(0); },
   siteMenu: rect => {
     const id = activeTabId(), t = T(id);
@@ -2357,8 +2369,7 @@ app.whenReady().then(async () => {
 
   createWindow();
   nativeTheme.on('updated', () => { applyTitleBar(); push(); });
-  await setupExtensions();
-  setupAdblock();
+  await Promise.all([setupExtensions(), setupAdblock()]);
   H.onReady?.();
 
   setInterval(() => { sweep(); }, 30000);
