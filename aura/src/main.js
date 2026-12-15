@@ -364,14 +364,27 @@ function wireTab(id, wc) {
     push();
   });
   wc.on('page-favicon-updated', (e, icons) => { if (t()) { t().favicon = icons[0] || ''; if (!t().private) updateHistory(wc.getURL(), { fav: t().favicon }); push(); } });
-  wc.on('did-start-loading', () => { r().loading = true; push(); });
-  wc.on('did-stop-loading', () => { r().loading = false; push(); if (id === activeTabId()) ambientSoon(); });
+  wc.on('did-start-loading', () => {
+    const rr = r();
+    rr.loading = true;
+    armStallWatchdog(id, wc);
+    push();
+  });
+  wc.on('did-stop-loading', () => {
+    const rr = r();
+    rr.loading = false;
+    clearStallWatchdog(id);
+    push();
+    if (id === activeTabId()) ambientSoon();
+  });
   // Cold-boot / fresh-PC-startup recovery: if Windows' network or Chromium's built-in DoH resolver
   // isn't ready yet when Aura first opens, flush stale sockets, fall back to OS DNS (unless strict),
   // and retry the page automatically instead of making the user restart Aura.
   const NET_RETRY_CODES = new Set([-7, -21, -105, -106, -109, -118, -137, -379, -800, -801, -802, -803, -804, -805, -806]);
   wc.on('did-fail-load', (e, code, _desc, url, isMainFrame) => {
-    if (!isMainFrame || !url || !/^https?:/.test(url) || !NET_RETRY_CODES.has(code)) return;
+    if (!isMainFrame) return;
+    clearStallWatchdog(id);
+    if (!url || !/^https?:/.test(url) || !NET_RETRY_CODES.has(code)) return;
     const rr = r();
     const coldBoot = (Date.now() - appStartedAt) < 60000;
     const tries = rr.netRetries || 0;
@@ -402,7 +415,7 @@ function wireTab(id, wc) {
     if (!t().private && !shown) addHistory(url, wc.getTitle());
     push();
   };
-  wc.on('did-navigate', (e, url, code) => { r().netRetries = 0; dropPermRequests(id); nav(e, url, code); });
+  wc.on('did-navigate', (e, url, code) => { r().netRetries = 0; r().stallRetries = 0; clearStallWatchdog(id); dropPermRequests(id); nav(e, url, code); });
   wc.on('did-navigate-in-page', (e, url, isMainFrame) => nav(null, url, undefined, null, isMainFrame));
   wc.on('audio-state-changed', e => { r().audible = e.audible; H.onAudio?.(id, e.audible); push(); });
   wc.on('render-process-gone', (e, d) => {
@@ -416,7 +429,7 @@ function wireTab(id, wc) {
   wc.on('context-menu', (e, params) => pageMenu(id, wc, params));
   wc.on('enter-html-full-screen', () => { fullscreenTabId = id; win.setFullScreen(true); layout(); push(); });
   wc.on('leave-html-full-screen', () => { fullscreenTabId = null; win.setFullScreen(false); layout(); push(); });
-  wc.on('dom-ready', () => { if (/^https?:|^file:/.test(wc.getURL())) { wc.insertCSS(SCROLLBAR_CSS).catch(() => {}); paperBackdrop(id, wc); } H.domReady?.(wc); });
+  wc.on('dom-ready', () => { clearStallWatchdog(id); if (/^https?:|^file:/.test(wc.getURL())) { wc.insertCSS(SCROLLBAR_CSS).catch(() => {}); paperBackdrop(id, wc); } H.domReady?.(wc); });
   // Each new page starts on the dark backdrop (no white flash in dark mode)…
   wc.on('did-start-navigation', d => { if (d.isMainFrame && !d.isSameDocument) rt.get(id)?.view?.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#1c1c1e' : '#ffffff'); });
   wc.on('will-navigate', (e, url) => {
@@ -424,7 +437,7 @@ function wireTab(id, wc) {
     const clean = cleanUrl(url);
     if (clean !== url) { e.preventDefault(); wc.loadURL(clean); }
   });
-  wc.on('destroyed', () => wcToTab.delete(wc.id));
+  wc.on('destroyed', () => { clearStallWatchdog(id); netStage.delete(wc.id); wcToTab.delete(wc.id); });
 }
 
 const gestures = new Map(); // webContents.id -> last real user input
@@ -1436,10 +1449,72 @@ function siteOf(host) {
   return parts.slice(two ? -3 : -2).join('.');
 }
 
+// ───────────────────────── stall watchdog & diagnostics ─────────────────────────
+// Tracks main-frame request stages per webContentsId so if a cold-start / DoH / socket
+// stall leaves a tab stuck at ~60% with no did-fail-load, Aura logs the exact stuck stage
+// to %APPDATA%\Aura\net-stall.log and auto-recovers without needing an app restart.
+const netStage = new Map(); // wc.id -> { stage, url, t, status, err }
+function logStall(entry) {
+  try {
+    const file = path.join(USER_DATA, 'net-stall.log');
+    fs.promises.appendFile(file, JSON.stringify(entry) + '\n').catch(() => {});
+  } catch {}
+}
+function clearStallWatchdog(id) {
+  const rr = rt.get(id);
+  if (rr?.stallTimer) { clearTimeout(rr.stallTimer); rr.stallTimer = null; }
+}
+function armStallWatchdog(id, wc) {
+  clearStallWatchdog(id);
+  const rr = rt.get(id);
+  const cur = T(id);
+  const targetUrl = wc.getURL() || cur?.url || '';
+  if (!rr || !/^https?:/i.test(targetUrl)) return;
+  const st = netStage.get(wc.id);
+  if (st && st.stage === 'responseStarted' && Date.now() - st.t < 5000) return;
+  rr.stallTimer = setTimeout(async () => {
+    rr.stallTimer = null;
+    if (wc.isDestroyed() || !rr.loading) return;
+    const latest = netStage.get(wc.id);
+    if (latest && latest.stage === 'responseStarted') return;
+    const url = cur?.url || wc.getURL() || targetUrl;
+    if (!/^https?:/i.test(url)) return;
+    const tries = rr.stallRetries || 0;
+    const entry = {
+      ts: new Date().toISOString(),
+      uptimeMs: Date.now() - appStartedAt,
+      tryNum: tries + 1,
+      url,
+      stage: latest?.stage || 'none',
+      stageAgeMs: latest ? Date.now() - latest.t : null,
+      lastErr: latest?.err || null,
+      dns: S.settings.dns,
+      dnsStrict: !!S.settings.dnsStrict,
+      adblock: !!S.settings.adblock,
+      extCount: browseSession ? browseSession.extensions.getAllExtensions().length : 0,
+    };
+    logStall(entry);
+    if (tries >= 2) return;
+    rr.stallRetries = tries + 1;
+    if (!S.settings.dnsStrict) H.fallbackOsDns?.();
+    try { await wc.session.forceReloadProxyConfig(); } catch {}
+    try { await wc.session.closeAllConnections(); } catch {}
+    if (wc.isDestroyed()) return;
+    try { wc.stop(); } catch {}
+    setTimeout(() => {
+      if (wc.isDestroyed()) return;
+      wc.loadURL(url).catch(() => {});
+    }, 250);
+  }, 6000);
+}
+
 function hardenSession(sess) {
   sess.setUserAgent(UA);
   sess.setSpellCheckerEnabled(false);
   sess.webRequest.onBeforeSendHeaders((details, cb) => {
+    if (details.resourceType === 'mainFrame' && details.webContentsId) {
+      netStage.set(details.webContentsId, { stage: 'beforeSendHeaders', url: details.url, t: Date.now() });
+    }
     const h = details.requestHeaders || {};
     try {
       if (S.settings.gpc) h['Sec-GPC'] = '1';
@@ -1457,6 +1532,23 @@ function hardenSession(sess) {
       }
     } catch {}
     cb({ requestHeaders: h });
+  });
+  sess.webRequest.onSendHeaders(details => {
+    if (details.resourceType === 'mainFrame' && details.webContentsId) {
+      netStage.set(details.webContentsId, { stage: 'sendHeaders', url: details.url, t: Date.now() });
+    }
+  });
+  sess.webRequest.onResponseStarted(details => {
+    if (details.resourceType === 'mainFrame' && details.webContentsId) {
+      netStage.set(details.webContentsId, { stage: 'responseStarted', url: details.url, status: details.statusCode, t: Date.now() });
+      const tid = wcToTab.get(details.webContentsId);
+      if (tid) clearStallWatchdog(tid);
+    }
+  });
+  sess.webRequest.onErrorOccurred(details => {
+    if (details.resourceType === 'mainFrame' && details.webContentsId) {
+      netStage.set(details.webContentsId, { stage: 'error', url: details.url, err: details.error, t: Date.now() });
+    }
   });
   const ALWAYS = new Set(['fullscreen', 'pointerLock', 'keyboardLock', 'clipboard-sanitized-write', 'window-management']);
   const ASK = new Set(['media', 'geolocation', 'notifications', 'midi', 'midiSysex', 'clipboard-read', 'display-capture', 'idle-detection', 'speaker-selection', 'hid', 'serial', 'usb']);
@@ -1658,6 +1750,22 @@ async function setupAdblock() {
       };
       return inject({ frameId: event.frameId, processId: event.processId, senderFrame: frame, sender: target }, url, msg);
     };
+    // Guard Ghostery's webRequest hooks so an exception can never swallow a callback and freeze a page load.
+    const origBeforeReq = blocker.onBeforeRequest;
+    blocker.onBeforeRequest = (details, callback) => {
+      if (details.resourceType === 'mainFrame' && details.webContentsId) {
+        netStage.set(details.webContentsId, { stage: 'beforeRequest', url: details.url, t: Date.now() });
+      }
+      let called = false;
+      const safeCb = res => { if (!called) { called = true; callback(res); } };
+      try { origBeforeReq(details, safeCb); } catch { safeCb({}); }
+    };
+    const origHeadersRec = blocker.onHeadersReceived;
+    blocker.onHeadersReceived = (details, callback) => {
+      let called = false;
+      const safeCb = res => { if (!called) { called = true; callback(res); } };
+      try { origHeadersRec(details, safeCb); } catch { safeCb({}); }
+    };
     blocker.on('request-blocked', req => {
       blockedTotals.session++; S.stats.blocked++;
       const id = wcToTab.get(req.tabId);
@@ -1758,8 +1866,13 @@ async function setupExtensions() {
     if (process.env.AURA_DEBUG && process.env.AURA_EXT) browseSession.extensions.loadExtension(process.env.AURA_EXT).catch(e => console.error('dev ext', e.message));
   } catch (e) { console.error('extensions failed', e); }
   try {
-    const { installChromeWebStore } = require('electron-chrome-web-store');
-    await installChromeWebStore({ session: browseSession, autoUpdate: true });
+    const { installChromeWebStore, updateExtensions } = require('electron-chrome-web-store');
+    // Defer extension update checks by 60s so hot-reloading an extension never disrupts initial boot navigations.
+    await installChromeWebStore({ session: browseSession, autoUpdate: false });
+    setTimeout(() => {
+      updateExtensions(browseSession).catch(() => {});
+      setInterval(() => updateExtensions(browseSession).catch(() => {}), 6 * 3600000);
+    }, 60000);
   } catch (e) { console.error('web store failed', e); }
   // Keep extensions the user turned off disabled across restarts.
   const disabled = S.settings.disabledExtensions || {};
