@@ -118,8 +118,6 @@ if (S.settings.blockThirdPartyCookies) features.push('ThirdPartyStoragePartition
 app.commandLine.appendSwitch('enable-features', features.join(','));
 if (S.settings.smoothScrolling) app.commandLine.appendSwitch('enable-smooth-scrolling');
 app.commandLine.appendSwitch('disable-features', 'BackForwardCache,InterestFeedContentSuggestions,MediaRouter,OptimizationHints,PrivacySandboxSettings4,Translate,SpareRendererForSitePerProcess,AutofillServerCommunication,CertificateTransparencyComponentUpdater,HeavyAdPrivacyMitigations,GlobalMediaControls,AutofillEnableAccountWalletStorage');
-app.commandLine.appendSwitch('js-flags', '--max-old-space-size=192 --optimize-for-size');
-app.commandLine.appendSwitch('renderer-process-limit', '6');
 app.commandLine.appendSwitch('disk-cache-size', String(50 * 1024 * 1024));
 if (!S.settings.hardwareAcceleration) app.disableHardwareAcceleration();
 
@@ -1442,20 +1440,22 @@ function hardenSession(sess) {
   sess.setUserAgent(UA);
   sess.setSpellCheckerEnabled(false);
   sess.webRequest.onBeforeSendHeaders((details, cb) => {
-    const h = details.requestHeaders;
-    if (S.settings.gpc) h['Sec-GPC'] = '1';
-    if (S.settings.dnt) h.DNT = '1';
-    if (S.settings.trimReferrer && h.Referer) {
-      try { const r = new URL(h.Referer); if (siteOf(r.hostname) !== siteOf(hostOf(details.url))) h.Referer = r.origin + '/'; } catch { delete h.Referer; }
-    }
-    if (S.settings.blockThirdPartyCookies && details.resourceType !== 'mainFrame' && h.Cookie) {
-      let top = '';
-      const tid = wcToTab.get(details.webContentsId);
-      top = tid ? (S.tabs[tid]?.url || '') : '';
-      if (!top) { try { top = WebContents.fromId(details.webContentsId)?.getURL() || ''; } catch {} }
-      const a = siteOf(hostOf(top)), b = siteOf(hostOf(details.url));
-      if (a && b && a !== b) delete h.Cookie;
-    }
+    const h = details.requestHeaders || {};
+    try {
+      if (S.settings.gpc) h['Sec-GPC'] = '1';
+      if (S.settings.dnt) h.DNT = '1';
+      if (S.settings.trimReferrer && h.Referer) {
+        try { const r = new URL(h.Referer); if (siteOf(r.hostname) !== siteOf(hostOf(details.url))) h.Referer = r.origin + '/'; } catch { delete h.Referer; }
+      }
+      if (S.settings.blockThirdPartyCookies && details.resourceType !== 'mainFrame' && h.Cookie) {
+        let top = '';
+        const tid = wcToTab.get(details.webContentsId);
+        top = tid ? (S.tabs[tid]?.url || '') : '';
+        if (!top) { try { top = WebContents.fromId(details.webContentsId)?.getURL() || ''; } catch {} }
+        const a = siteOf(hostOf(top)), b = siteOf(hostOf(details.url));
+        if (a && b && a !== b) delete h.Cookie;
+      }
+    } catch {}
     cb({ requestHeaders: h });
   });
   const ALWAYS = new Set(['fullscreen', 'pointerLock', 'keyboardLock', 'clipboard-sanitized-write', 'window-management']);
