@@ -47,6 +47,66 @@ try {
   } });
 } catch {}
 
+// ───────── "real Chrome" identity ─────────
+// Aura already sends a clean Chrome User-Agent and Sec-CH-UA headers, but the
+// JavaScript navigator.userAgentData still lists only "Chromium" — not "Google
+// Chrome". Google's sign-in reads that API directly and refuses with "this
+// browser may not be secure". Add the Google Chrome brand so pages see a normal
+// Chrome. (Values are derived from the UA Aura already presents.)
+try {
+  if (contextBridge.executeInMainWorld) contextBridge.executeInMainWorld({ func: () => {
+    try {
+      const proto = Object.getPrototypeOf(navigator);
+      const desc = Object.getOwnPropertyDescriptor(proto, 'userAgentData');
+      const probe = navigator.userAgentData;
+      if (!desc || !desc.get || !probe || !Array.isArray(probe.brands)) return;
+      if (probe.brands.some(b => b.brand === 'Google Chrome')) return;        // already real Chrome
+      let major = (probe.brands.find(b => /Chromium/i.test(b.brand)) || {}).version;
+      if (!major) { const m = /Chrome\/(\d+)/.exec(navigator.userAgent); major = m && m[1]; }
+      if (!major) return;
+      const grease = probe.brands.find(b => !/Chromium/i.test(b.brand)) || { brand: 'Not/A)Brand', version: '8' };
+      const brands = () => [
+        { brand: grease.brand, version: grease.version },
+        { brand: 'Chromium', version: major },
+        { brand: 'Google Chrome', version: major },
+      ];
+      const full = (/(Chrome\/)(\d+\.\d+\.\d+\.\d+)/.exec(navigator.userAgent) || [])[2] || (major + '.0.0.0');
+      const fullList = () => [
+        { brand: grease.brand, version: grease.version + '.0.0.0' },
+        { brand: 'Chromium', version: full },
+        { brand: 'Google Chrome', version: full },
+      ];
+      // navigator.userAgentData returns a fresh object each read, so patch the
+      // prototype getter to hand back a proxy that reports the Google Chrome brand.
+      let cached = null;
+      Object.defineProperty(proto, 'userAgentData', {
+        configurable: true, enumerable: desc.enumerable,
+        get() {
+          const real = desc.get.call(this);
+          if (!real) return real;
+          if (!cached) cached = new Proxy(real, {
+            get(t, p, r) {
+              if (p === 'brands') return brands();
+              if (p === 'toJSON') return () => ({ brands: brands(), mobile: t.mobile, platform: t.platform });
+              if (p === 'getHighEntropyValues') return hints => t.getHighEntropyValues(hints).then(res => {
+                try {
+                  if ('brands' in res) res.brands = brands();
+                  if ('fullVersionList' in res) res.fullVersionList = fullList();
+                  if ('uaFullVersion' in res) res.uaFullVersion = full;
+                } catch {}
+                return res;
+              });
+              const v = Reflect.get(t, p, t);
+              return typeof v === 'function' ? v.bind(t) : v;
+            },
+          });
+          return cached;
+        },
+      });
+    } catch {}
+  } });
+} catch {}
+
 // ───────── peek & pop-up blocker ─────────
 window.addEventListener('click', e => {
   if (!e.altKey || e.button !== 0 || e.ctrlKey || e.shiftKey) return;
