@@ -91,8 +91,18 @@ module.exports = function features(api) {
   // ───────────────────────── fingerprint shield ─────────────────────────
   const runKey = crypto.randomBytes(16);
   // ───────────────────────── pop-out button & floating state ─────────────────────────
+  // Keep PiP video tabs unthrottled in the background so Chromium never suspends the decoder / turns PiP black.
+  function syncPipThrottle(r) {
+    try { r?.view?.webContents.setBackgroundThrottling(r.pip ? false : !!S.settings.throttleBackground); } catch {}
+  }
   ipcMain.on('aura:pipButton', e => { e.returnValue = S.settings.pipButton !== false; });
-  ipcMain.on('aura:pip', (e, on) => { const r = rt.get(api.tabOfWc(e.sender)); if (r) { r.pip = !!on; if (!on) r.autoPip = false; } });
+  ipcMain.on('aura:pip', (e, on) => {
+    const r = rt.get(api.tabOfWc(e.sender));
+    if (!r) return;
+    r.pip = !!on;
+    if (!on) r.autoPip = false;
+    syncPipThrottle(r);
+  });
 
   const FP_AUTH_EXEMPT = /(^|\.)(accounts\.google\.com|accounts\.youtube\.com|login\.microsoftonline\.com|login\.live\.com|appleid\.apple\.com)$/i;
   ipcMain.on('aura:fp', (e, host) => {
@@ -234,20 +244,39 @@ module.exports = function features(api) {
     if (!v || v.disablePictureInPicture || document.pictureInPictureElement) return false;
     try { await v.requestPictureInPicture(); return true; } catch { return false; } })()`;
   const PIP_OFF = `document.pictureInPictureElement ? document.exitPictureInPicture().then(() => true, () => false) : false`;
-  // Leaving Aura (minimising) floats a playing video too; coming back docks it again.
+  // Leaving Aura (minimising) floats a playing video too; coming back docks ONLY if Aura auto-floated it.
+  // A video the user popped out manually (r.autoPip === false) stays floating until the user closes it.
   hooks.onMinimize = () => {
     const r = rt.get(activeTabId());
-    if (S.settings.autoPip && r?.view && r.audible) r.view.webContents.executeJavaScript(PIP_ON, true).then(ok => { if (ok) { r.pip = true; r.autoPip = true; } }).catch(() => {});
+    if (S.settings.autoPip && r?.view && r.audible && !r.pip) {
+      r.view.webContents.setBackgroundThrottling(false);
+      r.view.webContents.executeJavaScript(PIP_ON, true).then(ok => {
+        if (ok) { r.pip = true; r.autoPip = 'minimize'; syncPipThrottle(r); }
+        else syncPipThrottle(r);
+      }).catch(() => syncPipThrottle(r));
+    }
   };
   hooks.onRestore = () => {
     const r = rt.get(activeTabId());
-    if (r?.view && r.autoPip) { r.autoPip = false; r.pip = false; r.view.webContents.executeJavaScript(PIP_OFF, true).catch(() => {}); }
+    if (r?.view && r.autoPip === 'minimize') {
+      r.autoPip = false; r.pip = false; syncPipThrottle(r);
+      r.view.webContents.executeJavaScript(PIP_OFF, true).catch(() => {});
+    }
   };
   hooks.onActivated = (prevId, id) => {
     const prev = prevId && prevId !== id && rt.get(prevId);
-    if (S.settings.autoPip && prev?.view && prev.audible) prev.view.webContents.executeJavaScript(PIP_ON, true).then(ok => { if (ok) prev.pip = true; }).catch(() => {});
+    if (S.settings.autoPip && prev?.view && prev.audible && !prev.pip) {
+      prev.view.webContents.setBackgroundThrottling(false);
+      prev.view.webContents.executeJavaScript(PIP_ON, true).then(ok => {
+        if (ok) { prev.pip = true; prev.autoPip = 'tab'; syncPipThrottle(prev); }
+        else syncPipThrottle(prev);
+      }).catch(() => syncPipThrottle(prev));
+    }
     const r = rt.get(id);
-    if (r?.view && r.pip) { r.pip = false; r.view.webContents.executeJavaScript(PIP_OFF, true).catch(() => {}); }
+    if (prevId && prevId !== id && r?.view && r.autoPip === 'tab') {
+      r.autoPip = false; r.pip = false; syncPipThrottle(r);
+      r.view.webContents.executeJavaScript(PIP_OFF, true).catch(() => {});
+    }
   };
   commands.floatVideo = async () => {
     const id = activeTabId(), r = rt.get(id), wc = r?.view?.webContents;
@@ -259,8 +288,8 @@ module.exports = function features(api) {
       if (!v) return 'none';
       try { await v.requestPictureInPicture(); if (v.paused) v.play().catch(() => {}); return 'on'; } catch { return 'fail'; }
     })()`, true).catch(() => 'fail');
-    if (res === 'on') r.pip = true;
-    if (res === 'off') r.pip = false;
+    if (res === 'on') { r.pip = true; r.autoPip = false; syncPipThrottle(r); }
+    if (res === 'off') { r.pip = false; r.autoPip = false; syncPipThrottle(r); }
     if (res === 'none') toast('No video on this page to float');
     if (res === 'fail') toast('This site doesn’t allow floating its video');
   };
@@ -441,7 +470,7 @@ class W {
     api.setPriority(on, !on);
     if (on) {
       api.sweep({ aggressive: true });
-      if (S.settings.gamePauseMedia) for (const [id, r] of rt) if (r.view && r.audible) { r.view.webContents.executeJavaScript(`document.querySelectorAll('video,audio').forEach(m => m.pause())`, true).catch(() => {}); }
+      if (S.settings.gamePauseMedia) for (const [id, r] of rt) if (r.view && r.audible && !r.pip) { r.view.webContents.executeJavaScript(`document.querySelectorAll('video,audio').forEach(m => m.pause())`, true).catch(() => {}); }
       ui('toast', { text: `Game mode on for ${name || 'your game'}: Aura is staying out of the way` });
     }
     push();

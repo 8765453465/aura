@@ -838,8 +838,8 @@ async function sampleAmbient() {
   const v = r?.view;
   const busy = !win?.isFocused() || win.isMinimized() || modalOpen || fullscreenTabId;
   if (busy && S.settings.adaptiveGlass) return;
-  // Don't stall video playback with periodic GPU readbacks; ambientSoon() still samples on load/tab switch.
-  if (r?.audible && ambientLast) { ambientNext = Date.now() + 12000; return; }
+  // Don't stall video playback or PiP with periodic GPU readbacks; ambientSoon() still samples on load/tab switch.
+  if (r?.pip || (r?.audible && ambientLast)) { ambientNext = Date.now() + 12000; return; }
   const want = !busy && v && v.getVisible() && (S.settings.adaptiveGlass || S.settings.tabPreviews);
   const data = !want ? '' : await (async () => {
     ambientBusy = true;
@@ -1440,7 +1440,7 @@ const RESTART_KEYS = ['darkenPages', 'hardwareAcceleration'];
 function setSetting(key, value) {
   setImmediate(() => H.settingChanged?.(key));
   if (key === 'language') setImmediate(applyLang);
-  if (key === 'throttleBackground') for (const r of rt.values()) r.view?.webContents.setBackgroundThrottling(!!value);
+  if (key === 'throttleBackground') for (const r of rt.values()) r.view?.webContents.setBackgroundThrottling(r.pip ? false : !!value);
   if (key === 'defaultZoom') for (const [tid, r] of rt) if (r.view && !(hostOf(T(tid)?.url) in S.zoom)) r.view.webContents.setZoomLevel(value);
   if (key === 'adblockAllow' && blocker) {
     const gone = S.settings.adblockAllow.filter(h => !value.includes(h));
@@ -2351,7 +2351,7 @@ const commands = {
     updateMemory();
     return Object.values(S.tabs).map(t => ({ id: t.id, title: t.title || t.url, favicon: t.favicon, mem: rt.get(t.id)?.mem || 0, sleeping: !rt.get(t.id)?.view })).sort((a, b) => b.mem - a.mem);
   },
-  sleepAll: () => { const vis = new Set([activeTabId(), split?.a, split?.b]); for (const id of rt.keys()) if (!vis.has(id) && !T(id)?.keepAwake) sleepTab(id); browseSession?.clearCodeCaches({}).catch(() => {}); toast('Background tabs are asleep'); },
+  sleepAll: () => { const vis = new Set([activeTabId(), split?.a, split?.b]); for (const [id, r] of rt) if (!vis.has(id) && !T(id)?.keepAwake && !r.pip) sleepTab(id); browseSession?.clearCodeCaches({}).catch(() => {}); toast('Background tabs are asleep'); },
   restart: () => { store.flush(); app.relaunch(); app.exit(0); },
   siteMenu: rect => {
     const id = activeTabId(), t = T(id);
@@ -2561,7 +2561,11 @@ function createWindow() {
     H.onBlur?.(); ui('active', { on: false });
     if (!S.settings.gameMode) return;
     clearTimeout(blurTimer);
-    blurTimer = setTimeout(() => { setPriority(true); sweep({ aggressive: true }); }, 15000);
+    blurTimer = setTimeout(() => {
+      const hasPip = [...rt.values()].some(r => r.pip);
+      if (!hasPip) setPriority(true);
+      sweep({ aggressive: true });
+    }, 15000);
   });
   win.on('minimize', () => H.onMinimize?.());
   win.on('restore', () => H.onRestore?.());
